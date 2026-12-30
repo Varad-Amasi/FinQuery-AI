@@ -1001,9 +1001,6 @@ export default function App() {
                     transition={{ duration: 0.3 }}
                   >
                     <MobileWelcomePhotos />
-                    <span className="hero-kicker">
-                      <span className="kicker-dot" /> money made clear
-                    </span>
                     <h1>
                       <span className="mask-line">
                         <motion.span
