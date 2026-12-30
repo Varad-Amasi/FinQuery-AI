@@ -64,7 +64,10 @@ def baseline(case, passages):
             "evidence": {i: p for i, p in enumerate(passages, 1)},
         }
     )
-    raw = generate(prompt, SYSTEM)
+    try:
+        raw = generate(prompt, SYSTEM)
+    except Exception:
+        return {"action": "error"}, []
     try:
         out = json.loads(raw)
         ids = out.get("ids", [])
@@ -204,8 +207,21 @@ def run(variant):
         metrics["financial_" + metric] = (
             f"{sum(r[metric] for r in results if r['category'] in FIN)}/30"
         )
+    unsupported_rows = [r for r in results if r["category"] == "unsupported"]
+    unsupported_hallucinated = sum(
+        1 for r in unsupported_rows if r["action"] == "answer" or r["value"] not in (None, "")
+    )
+    fin_wrong_numeric = sum(
+        1 for r in results if r["category"] in FIN and not r["numeric"]
+    )
+    failed = sum(1 for r in results if r["action"] in ("invalid", "error", None))
     metrics.update(
+        succeeded=len(results) - failed,
+        failed=failed,
+        unsupported_hallucinated=unsupported_hallucinated,
+        hallucination_rate=f"{unsupported_hallucinated}/{len(unsupported_rows)} unsupported; {fin_wrong_numeric}/30 wrong financial",
         warmup_s=round(cold, 3),
+        avg_ms=round(statistics.mean(times), 3),
         median_ms=round(statistics.median(times), 3),
         p95_ms=times[math.ceil(len(times) * 0.95) - 1],
     )
