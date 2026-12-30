@@ -75,6 +75,46 @@ test('upload, review, cite and delete an annual report',async({page})=>{
  await page.getByRole('button',{name:'Delete',exact:true}).click()
  await expect(page.locator('article')).toContainText('removed')
 })
+test('stop, regenerate, copy, bookmark and delete a chat',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write'])
+ await page.goto('/')
+ const field=page.getByLabel('Ask FinQuery')
+ await field.fill('Compare Infosys and TCS net profit margin for FY25')
+ // Simulate a slow final network delivery. The real API already committed the answer.
+ let release!:()=>void
+ const buffered=new Promise<void>(done=>{release=done})
+ let completed!:()=>void
+ const committed=new Promise<void>(done=>{completed=done})
+ await page.route('**/api/chat',async route=>{
+  const response=await route.fetch()
+  completed()
+  await buffered
+  await route.fulfill({response}).catch(()=>{})
+ },{times:1})
+ await field.press('Enter')
+ await committed
+ await Promise.all([page.waitForResponse(r=>r.url().includes('/cancel/')),page.getByLabel('Stop generation').click()])
+ release()
+ await expect(page.locator('article')).toContainText('incomplete')
+ await page.reload()
+ await expect(page.locator('article')).toContainText('incomplete')
+ await page.getByLabel('Regenerate response').click()
+ await expect(page.locator('table')).toContainText('19.11%')
+ await page.getByLabel('Copy response').click()
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('16.41%')
+ await page.getByLabel('Save chat').click()
+ await page.getByLabel('Remove bookmark').click()
+ await page.locator('.history.selected .more').click()
+ await page.getByText('Delete',{exact:true}).click()
+ await page.getByRole('button',{name:'Delete',exact:true}).click()
+ await expect(page.locator('h1')).toBeVisible()
+ await page.getByText('Settings',{exact:true}).click()
+ await page.getByLabel('Appearance').selectOption('dark')
+ await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+ await page.getByLabel('Appearance').selectOption('light')
+ await expect(page.locator('html')).toHaveAttribute('data-theme','light')
+})
+
 for(const width of [390,768,1440])test('responsive navigation, theme and calculator '+width,async({page})=>{
  await page.setViewportSize({width,height:844})
  await page.goto('/')
@@ -101,3 +141,5 @@ for(const width of [390,768,1440])test('responsive navigation, theme and calcula
  await page.getByLabel('Toggle theme').click()
  await expect(page.locator('html')).toHaveAttribute('data-theme','light')
 })
+
+

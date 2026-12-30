@@ -264,9 +264,10 @@ def store_answer(data,result,rid):
         if not one(q,"SELECT id FROM threads WHERE id=?",(tid,)):
             return
         args=(tid,"assistant",result["body"],json.dumps({k:v for k,v in result.items() if k!="body"}),data.request_id)
-        mid=q("INSERT OR IGNORE INTO messages(thread,role,body,payload,request) VALUES(?,?,?,?,?)",args).lastrowid
-        if not mid:
+        inserted=q("INSERT OR IGNORE INTO messages(thread,role,body,payload,request) VALUES(?,?,?,?,?)",args)
+        if not inserted.rowcount:
             return
+        mid=inserted.lastrowid
         for s in result.get("sources",[]):
             q("INSERT INTO citations VALUES(?,?,?,?,?)",(mid,s["report"],s["page"],s.get("fact"),s.get("chunk")))
         for c in result.get("calculations",[]):
@@ -275,6 +276,28 @@ def store_answer(data,result,rid):
 
 def event(kind,**values):
     return json.dumps(dict(type=kind,**values),ensure_ascii=False)+"\n"
+
+active_requests={}
+STOPPED="Generation stopped. Response incomplete."
+
+@app.post("/api/threads/{tid}/cancel/{request_id}")
+def cancel(tid:str,request_id:str):
+    active=active_requests.get((tid,request_id))
+    if active:
+        stop,data,ctx,rid=active
+        stop.set()
+        store_answer(data,{"body":STOPPED,"context":ctx},rid)
+    # The browser may be rendering fragments after the server's final commit.
+    with db() as q:
+        last=one(q,"SELECT * FROM messages WHERE thread=? ORDER BY id DESC LIMIT 1",(tid,))
+        if last and last["request"]==request_id and last["role"]=="assistant" and last["body"]!=STOPPED:
+            prev=one(q,"SELECT payload FROM messages WHERE thread=? AND role='assistant' AND id<? ORDER BY id DESC LIMIT 1",(tid,last["id"]))
+            ctx=json.loads(prev["payload"]).get("context",{}) if prev else {}
+            q("DELETE FROM citations WHERE message=?",(last["id"],))
+            q("DELETE FROM calculations WHERE message=?",(last["id"],))
+            q("UPDATE messages SET body=?,payload=? WHERE id=?",(STOPPED,json.dumps({"context":ctx}),last["id"]))
+            q("UPDATE threads SET context=? WHERE id=?",(json.dumps(ctx),tid))
+    return {"stopped":bool(active)}
 
 @app.post("/api/chat")
 def chat(data:Chat):
@@ -300,8 +323,11 @@ def chat(data:Chat):
             q("""UPDATE threads SET title=CASE WHEN title='New chat' THEN ? ELSE title END,report=?,updated=? WHERE id=?""",
               (data.question[:60],rid,time.time(),tid))
     use_model=settings()["use_model"]
+    stop=threading.Event()
+    key=(tid,data.request_id)
+    if not prior:
+        active_requests[key]=(stop,data,ctx,rid)
     async def stream():
-        stop=threading.Event()
         saved=bool(prior)
         try:
             yield event("status",text="Checking sources…")
@@ -310,11 +336,15 @@ def chat(data:Chat):
             else:
                 task=asyncio.create_task(asyncio.to_thread(answer,data.question,ctx,rid,stop,use_model))
                 while not task.done():
+                    if stop.is_set():
+                        return
                     await asyncio.wait([task],timeout=2)
                     if not task.done():
                         yield event("status",text="Reading evidence…")
                 result=task.result()
             for fragment in re.findall(r"\S+\s*|\s+",result["body"]):
+                if stop.is_set():
+                    return
                 yield event("answer",text=fragment)
                 await asyncio.sleep(.012)
             if not saved:
@@ -327,9 +357,12 @@ def chat(data:Chat):
             yield event("error",text="Unable to complete this response. Please retry.")
         finally:
             stop.set()
+            if not prior:
+                active_requests.pop(key,None)
             if not saved:
-                store_answer(data,{"body":"Generation stopped. Response incomplete.","context":ctx},rid)
-    return StreamingResponse(stream(),media_type="application/x-ndjson")
+                store_answer(data,{"body":STOPPED,"context":ctx},rid)
+    return StreamingResponse(stream(),media_type="application/x-ndjson",
+                             headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
 
 if (ROOT/"frontend/dist").exists():
     app.mount("/",StaticFiles(directory=ROOT/"frontend/dist",html=True),name="frontend")

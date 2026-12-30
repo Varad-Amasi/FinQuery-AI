@@ -114,3 +114,24 @@ def test_public_retrieval():
     assert len({h["excerpt"] for h in hits})==len(hits)
     assert any(h["page"]==31 for h in hits)
     assert not retrieval.retrieve("revenue","tcs",year=2099)
+
+def test_stop_after_commit(client):
+    tid=client.post("/api/threads",json={}).json()["id"]
+    ask(client,tid,"Infosys FY25 revenue growth",request_id="old")
+    assert client.post("/api/threads/"+tid+"/cancel/old").status_code==200
+    last=client.get("/api/threads/"+tid).json()["messages"][-1]
+    assert "incomplete" in last["body"]
+    with db() as q:
+        for table in ("citations","calculations"):
+            assert not one(q,"SELECT * FROM "+table+" WHERE message=?",(last["id"],))
+    assert ask(client,tid,"Infosys FY25 revenue growth",regenerate=True)["kind"]=="verified"
+
+def test_every_verified_row_maps_to_correct_label():
+    from backend.documents import METRICS
+    from backend.db import rows
+    with db() as q:
+        for fact in rows(q,"SELECT * FROM facts WHERE report IN ('infosys','tcs')"):
+            label=METRICS[fact["metric"]]
+            if fact["report"]=="tcs":
+                label={"owners profit":"shareholders of the company","profit":"profit for the year"}.get(fact["metric"],label)
+            assert fact["excerpt"].lower().startswith(label)

@@ -28,7 +28,7 @@ export default function App(){
  const [copied,copy]=useState(-1),[formula,calculate]=useState('net profit margin')
  const [search,find]=useState(''),[results,showResults]=useState<Thread[]>([])
  const file=useRef<HTMLInputElement>(null),input=useRef<HTMLTextAreaElement>(null),scroller=useRef<HTMLDivElement>(null)
- const abort=useRef<AbortController|null>(null),follow=useRef(true)
+ const abort=useRef<AbortController|null>(null),follow=useRef(true),cancelPath=useRef('')
  const selected=docs.find(d=>d.id===report),active=threads.find(t=>t.id===id),empty=!messages.length
  const reload=async()=>{setDocs(await api('reports'));setThreads(await api('threads'))}
  const load=async(tid:string)=>{
@@ -96,13 +96,20 @@ export default function App(){
  history.pushState({},'','?chat='+tid);setId(tid)
  }
  let text=''
- await stream({thread_id:tid,question,request_id:crypto.randomUUID(),report_ids:report?[report]:[],regenerate:retry},controller.signal,(kind,value)=>{
+ const request_id=crypto.randomUUID()
+ cancelPath.current='threads/'+tid+'/cancel/'+request_id
+ await stream({thread_id:tid,question,request_id,report_ids:report?[report]:[],regenerate:retry},controller.signal,(kind,value)=>{
  if(kind==='status')status(String(value))
  if(kind==='answer'){text+=value;update({body:text})}
  if(kind==='done'){update(value as Message);context((value as Message&{context:Context}).context||{})}
  })
  }catch(e){update({body:controller.signal.aborted?'Generation stopped. Response incomplete.':String(e)})}
- finally{status('');abort.current=null;reload().catch(()=>{});input.current?.focus()}
+ finally{status('');abort.current=null;cancelPath.current='';reload().catch(()=>{});input.current?.focus()}
+ }
+ async function stopGeneration(){
+ const path=cancelPath.current
+ abort.current?.abort()
+ if(path)await api(path,'POST').catch(e=>warn(String(e)))
  }
  async function attach(f?:File){
  if(!f)return
@@ -182,7 +189,7 @@ export default function App(){
  <input ref={file} hidden type="file" accept=".pdf,application/pdf" onChange={e=>{attach(e.target.files?.[0]);e.target.value=''}}/>
  <button className="tool" disabled={!!busy||progress>=0} onClick={()=>file.current?.click()}><Paperclip/> Attach PDF</button>
  <button className="tool" onClick={()=>{calculate('net profit margin');panel('Calculator')}}><Calc/> Calculator</button>
- {busy?<Icon cls="send" label="Stop generation" onClick={()=>abort.current?.abort()}><Square fill="currentColor"/></Icon>:<Icon cls="send" label="Send message" disabled={!draft.trim()||progress>=0} onClick={()=>submit()}><ArrowUp/></Icon>}
+ {busy?<Icon key="stop" cls="send" label="Stop generation" onClick={stopGeneration}><Square fill="currentColor"/></Icon>:<Icon key="send" cls="send" label="Send message" disabled={!draft.trim()||progress>=0} onClick={()=>submit()}><ArrowUp/></Icon>}
  </div></div>
  {empty?<div className="prompts">{prompts.map(([q,I])=><button disabled={progress>=0} key={q} onClick={()=>pick(q)}><I/>{q.slice(0,-1)}</button>)}</div>:!!ctx.companies?.length&&<p className="context">{ctx.companies.join(' + ')} · {ctx.scope} · {ctx.years?.map(y=>'FY'+y).join(' / ')}</p>}
  </div></div>
