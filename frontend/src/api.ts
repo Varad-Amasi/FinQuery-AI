@@ -102,7 +102,9 @@ export function upload(file: File, progress: (n: number) => void): Promise<Repor
     body.append('file', file);
     const request = new XMLHttpRequest();
     request.open('POST', '/api/reports');
-    request.upload.onprogress = (e) => progress(Math.round((20 * e.loaded) / e.total));
+    request.upload.onprogress = (e) => {
+      if (e.lengthComputable && e.total > 0) progress(Math.round((20 * e.loaded) / e.total));
+    };
     request.onload = () => {
       try {
         const r = JSON.parse(request.responseText);

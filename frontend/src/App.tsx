@@ -165,6 +165,8 @@ export default function App() {
   const follow = useRef(true);
   const cancelPath = useRef('');
   const dragDepth = useRef(0);
+  const prefsRef = useRef<Prefs>(prefs);
+  prefsRef.current = prefs;
 
   const selected = docs.find((d) => d.id === report);
   const active = threads.find((t) => t.id === id);
@@ -189,7 +191,7 @@ export default function App() {
 
     const applyTheme = () => {
       document.documentElement.dataset.theme = nextTheme;
-      preferences({ ...prefs, theme: nextTheme });
+      preferences((prev) => ({ ...prev, theme: nextTheme }));
     };
 
     if (!prefersReduced && typeof doc.startViewTransition === 'function') {
@@ -199,7 +201,8 @@ export default function App() {
     } else {
       applyTheme();
     }
-    api<Prefs>('settings', 'PUT', { ...prefs, theme: nextTheme })
+    const payload = { ...prefsRef.current, theme: nextTheme };
+    api<Prefs>('settings', 'PUT', payload)
       .then(preferences)
       .catch((err) => warn(formatFriendlyError(String(err))));
   };
@@ -561,7 +564,7 @@ export default function App() {
       !m.chart &&
       (!m.calculations || m.calculations.length === 0) &&
       m.sources &&
-      m.sources.length >= 1 &&
+      m.sources.length === 1 &&
       Boolean(m.sources[0].original || m.sources[0].value);
     const isCalcCard =
       !isStreaming && !m.chart && Boolean(m.calculations && m.calculations.length === 1);

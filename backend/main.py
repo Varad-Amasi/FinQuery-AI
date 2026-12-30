@@ -129,12 +129,14 @@ def preferences(data: Settings):
 
 @app.get("/api/threads")
 def threads(search: str = ""):
+    escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    pattern = "%" + escaped + "%"
     with db() as q:
         return rows(
             q,
-            """SELECT id,title,updated,saved,report FROM threads WHERE title LIKE ?
-        OR EXISTS(SELECT 1 FROM messages m WHERE m.thread=threads.id AND m.body LIKE ?) ORDER BY updated DESC""",
-            ("%" + search + "%",) * 2,
+            """SELECT id,title,updated,saved,report FROM threads WHERE title LIKE ? ESCAPE '\\'
+        OR EXISTS(SELECT 1 FROM messages m WHERE m.thread=threads.id AND m.body LIKE ? ESCAPE '\\') ORDER BY updated DESC""",
+            (pattern, pattern),
         )
 
 

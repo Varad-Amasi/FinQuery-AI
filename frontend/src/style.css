@@ -2014,6 +2014,31 @@ article {
   margin: 9px 0;
 }
 
+.prose ul,
+.prose ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li {
+  margin: 4px 0;
+}
+
+.prose code {
+  font-size: 0.9em;
+  background: var(--soft);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
 .prose strong {
   font-weight: 700;
 }
@@ -2311,6 +2336,28 @@ form label {
   }
   .hero-editorial {
     margin-bottom: 14px;
+  }
+}
+
+@media (max-height: 680px) {
+  .collage-rail {
+    height: min(440px, 78vh);
+  }
+  .piece-portrait {
+    top: 8px;
+    width: 138px;
+  }
+  .piece-rupees {
+    bottom: 10px;
+    width: 118px;
+  }
+  .piece-calc {
+    top: 10px;
+    width: 146px;
+  }
+  .piece-notes {
+    bottom: 10px;
+    width: 120px;
   }
 }
 

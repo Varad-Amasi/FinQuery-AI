@@ -335,3 +335,20 @@ def test_qa_pipeline_audit_upgrades():
     assert "ebitda" in answer("wat is ebitda")["body"].lower()
     prev_yr = answer("What about the previous year?", answer("Infosys FY25 consolidated revenue")["context"])
     assert prev_yr["kind"] == "verified" and "1,53,670" in prev_yr["body"]
+
+
+def test_search_wildcard_escaping_and_why_dedupe(client, monkeypatch):
+    tid = client.post("/api/threads", json={"title": "Revenue Check"}).json()["id"]
+    assert tid not in [r["id"] for r in client.get("/api/threads?search=%").json()]
+    assert tid not in [r["id"] for r in client.get("/api/threads?search=_").json()]
+    assert tid in [r["id"] for r in client.get("/api/threads?search=Revenue").json()]
+    client.delete("/api/threads/" + tid)
+
+    import backend.answers as ans
+
+    base_source = ans.answer("Infosys FY25 consolidated revenue growth")["sources"][0]
+    monkeypatch.setattr(ans, "retrieve", lambda *a, **kw: [dict(base_source, excerpt="Growth driven by demand.")])
+    monkeypatch.setattr(ans, "grounded", lambda *a, **kw: ("Demand drove growth.", [dict(base_source, excerpt="Growth driven by demand.")]))
+    res = ans.answer("Why did Infosys revenue grow in FY25?", use_model=True)
+    keys = [(s.get("report"), s.get("page"), s.get("chunk"), s.get("fact")) for s in res["sources"]]
+    assert len(keys) == len(set(keys))

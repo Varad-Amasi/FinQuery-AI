@@ -243,42 +243,72 @@ function InteractiveEmiControls({
   onChange: (d: Detail) => void;
 }) {
   const scaleMult = initial.scale === 'crore' ? 10000000 : initial.scale === 'lakh' ? 100000 : 1;
-  const initPrincipal = Math.round(
-    (Number((initial.inputs.principal || '500000').replace(/,/g, '')) || 500000) * scaleMult,
+  const initPrincipal = Math.max(
+    1000,
+    Math.round((Number((initial.inputs.principal || '500000').replace(/,/g, '')) || 500000) * scaleMult),
   );
-  const initRate = Number((initial.inputs.rate || '10').replace(/,/g, '')) || 10;
-  const initYears = Math.max(
+  const initRate = Math.max(0, Math.min(100, Number((initial.inputs.rate || '10').replace(/,/g, '')) || 10));
+  const initMonths = Math.max(
     1,
-    Math.min(30, Math.round((Number((initial.inputs.months || '60').replace(/,/g, '')) || 60) / 12)),
+    Math.min(360, Math.round(Number((initial.inputs.months || '60').replace(/,/g, '')) || 60)),
   );
+  const stepMonths = initMonths % 12 === 0 ? 12 : 1;
 
   const [principal, setPrincipal] = useState(initPrincipal);
   const [rate, setRate] = useState(initRate);
-  const [years, setYears] = useState(initYears);
+  const [months, setMonths] = useState(initMonths);
   const [live, setLive] = useState<Detail>(initial);
   const [tuned, setTuned] = useState(false);
 
   useEffect(() => {
+    setPrincipal(initPrincipal);
+    setRate(initRate);
+    setMonths(initMonths);
+    setLive(initial);
+    setTuned(false);
+  }, [initial, initPrincipal, initRate, initMonths]);
+
+  useEffect(() => {
     if (!tuned) return;
+    let alive = true;
     const timer = window.setTimeout(() => {
       api<Detail>('calculations', 'POST', {
         name: 'emi',
-        inputs: { principal: String(principal), rate: String(rate), months: String(years * 12) },
+        inputs: { principal: String(principal), rate: String(rate), months: String(months) },
         scale: 'rupees',
       })
         .then((next) => {
+          if (!alive) return;
           setLive(next);
           onChange(next);
         })
         .catch(() => {});
     }, 120);
-    return () => window.clearTimeout(timer);
-  }, [principal, rate, years, tuned, onChange]);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [principal, rate, months, tuned, onChange]);
 
+  const livePrincipal = Math.round(
+    (Number((live.inputs.principal || String(principal)).replace(/,/g, '')) || principal) *
+      (live.scale === 'crore' ? 10000000 : live.scale === 'lakh' ? 100000 : 1),
+  );
+  const liveMonths = Math.max(
+    1,
+    Math.round(Number((live.inputs.months || String(months)).replace(/,/g, '')) || months),
+  );
   const emiNum = Number(live.value || '0');
-  const totalPay = emiNum * years * 12;
-  const totalInterest = Math.max(0, totalPay - principal);
-  const principalPct = totalPay > 0 ? (principal / totalPay) * 100 : 50;
+  const totalPay = emiNum * liveMonths;
+  const totalInterest = Math.max(0, totalPay - livePrincipal);
+  const principalPct = totalPay > 0 ? (livePrincipal / totalPay) * 100 : 50;
+  const minPrincipal = Math.min(50000, initPrincipal);
+  const maxPrincipal = Math.max(10000000, initPrincipal);
+  const maxRate = Math.max(24, Math.ceil(initRate));
+  const durationLabel =
+    months % 12 === 0
+      ? `${months / 12} ${months === 12 ? 'year' : 'years'}`
+      : `${months} ${months === 1 ? 'month' : 'months'}`;
 
   return (
     <div className="fq-interactive-box">
@@ -295,7 +325,7 @@ function InteractiveEmiControls({
       </div>
       <div className="fq-split-legend tabular-nums">
         <span>
-          <i className="dot-p" /> Principal: <strong>₹{formatIndian(principal, 0)}</strong>
+          <i className="dot-p" /> Principal: <strong>₹{formatIndian(livePrincipal, 0)}</strong>
         </span>
         <span>
           <i className="dot-i" /> Interest: <strong>₹{formatIndian(totalInterest, 0)}</strong>
@@ -315,8 +345,8 @@ function InteractiveEmiControls({
           </span>
           <input
             type="range"
-            min={50000}
-            max={10000000}
+            min={minPrincipal}
+            max={maxPrincipal}
             step={50000}
             value={principal}
             onChange={(e) => {
@@ -331,8 +361,8 @@ function InteractiveEmiControls({
           </span>
           <input
             type="range"
-            min={4}
-            max={24}
+            min={0}
+            max={maxRate}
             step={0.5}
             value={rate}
             onChange={(e) => {
@@ -343,16 +373,16 @@ function InteractiveEmiControls({
         </label>
         <label>
           <span>
-            Duration <strong className="tabular-nums">{years} {years === 1 ? 'year' : 'years'}</strong>
+            Duration <strong className="tabular-nums">{durationLabel}</strong>
           </span>
           <input
             type="range"
-            min={1}
-            max={30}
-            step={1}
-            value={years}
+            min={stepMonths === 12 ? 12 : 1}
+            max={Math.max(360, initMonths)}
+            step={stepMonths}
+            value={months}
             onChange={(e) => {
-              setYears(Number(e.target.value));
+              setMonths(Number(e.target.value));
               setTuned(true);
             }}
           />

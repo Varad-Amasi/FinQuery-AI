@@ -837,7 +837,15 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
                 if explanation:
                     text, used = explanation
                     result["body"] += "\n\n**Report commentary** · " + text
-                    result["sources"].extend(used)
+                    seen = {
+                        (s.get("report"), s.get("page"), s.get("chunk"), s.get("fact"))
+                        for s in result["sources"]
+                    }
+                    for s in used:
+                        key = (s.get("report"), s.get("page"), s.get("chunk"), s.get("fact"))
+                        if key not in seen:
+                            seen.add(key)
+                            result["sources"].append(s)
                     result["model"] = MODEL
         return result, {"expected_companies": resolved["companies"] if result["kind"] == "verified" else None}
 

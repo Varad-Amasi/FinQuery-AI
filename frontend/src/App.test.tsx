@@ -141,3 +141,20 @@ it('uses pp for percentage comparison leads and hides issuer quick actions on up
   expect(screen.getByText(/leads by 0\.07 pp\./)).toBeTruthy();
   expect(screen.queryByText(/Infosys FY25 overview/)).toBeNull();
 });
+it('renders full body text when verified response carries multiple sources without a chart', async () => {
+  vi.mocked(stream).mockImplementationOnce(async (_, __, update) =>
+    update('done', {
+      role: 'assistant',
+      kind: 'verified',
+      body: '**Infosys** · Consolidated\n\nRevenue was **₹1,62,990 crore**.\n\n**Report commentary** · Demand remained resilient.',
+      sources: [
+        { report: 'infosys', page: 31, name: 'Infosys.pdf', section: 'Board report', excerpt: '1,62,990', company: 'Infosys', metric: 'revenue', value: '162990', unit: 'crore', year: 2025, scope: 'consolidated' },
+        { report: 'infosys', page: 42, name: 'Infosys.pdf', section: 'MD&A', excerpt: 'Demand remained resilient.', company: 'Infosys' },
+      ],
+    }),
+  );
+  const user = userEvent.setup();
+  render(<App />);
+  await user.type(screen.getByLabelText('Ask FinQuery'), 'Why did Infosys revenue grow?{Enter}');
+  expect(await screen.findByText(/Demand remained resilient\./)).toBeTruthy();
+});

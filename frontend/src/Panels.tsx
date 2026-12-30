@@ -264,6 +264,14 @@ export function Documents({
       .then(list)
       .catch((e) => warn(e.message));
   };
+  const parseBox = (raw?: Review['box']) => {
+    if (!raw || typeof raw !== 'string') return raw;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return undefined;
+    }
+  };
   const view = (d: Report, f?: Review) =>
     preview({
       ...f,
@@ -272,7 +280,7 @@ export function Documents({
       section: f?.section || '',
       excerpt: f?.excerpt || '',
       page: f?.page || 1,
-      box: typeof f?.box === 'string' ? JSON.parse(f.box) : f?.box,
+      box: parseBox(f?.box),
     });
   if (doc)
     return (
