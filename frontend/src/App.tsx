@@ -13,6 +13,7 @@ import {
   Copy,
   Ellipsis,
   FileText,
+  Files,
   Layers,
   Menu,
   Moon,
@@ -30,7 +31,6 @@ import {
   Trash2,
   Upload,
   X,
-  Files,
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import Markdown from 'react-markdown';
@@ -55,52 +55,53 @@ import {
   QuickActions,
   introLine,
 } from './Cards';
+import { FinBadge, FinMascot } from './Mascot';
 import { Calculator, Documents, Icon, Modal, Settings } from './Panels';
 
 const Chart = lazy(() => import('./Chart'));
 const Pdf = lazy(() => import('./Pdf'));
 
-const STARTERS = [
+const BENTO_STARTERS = [
   {
     id: 'breakdown',
-    label: "Break down a company's finances.",
-    sub: 'Infosys revenue, profit, assets & growth',
+    tag: 'Reports',
+    label: 'Break down the numbers.',
+    sub: 'Infosys FY25 revenue, profit & growth',
     query: "Analyse Infosys's financial performance.",
     icon: ChartNoAxesCombined,
-    tone: 'starter-violet',
+    tone: 'bento-lime',
   },
   {
     id: 'compare',
-    label: 'Compare two companies.',
-    sub: 'Infosys vs TCS revenue growth',
+    tag: 'Head-to-head',
+    label: 'Put two companies head-to-head.',
+    sub: 'Infosys vs TCS',
     query: 'Compare Infosys and TCS revenue growth.',
     icon: Columns2,
-    tone: 'starter-lime',
-  },
-  {
-    id: 'ratio',
-    label: 'Calculate a financial ratio.',
-    sub: 'Margins, EMI, SIP, CAGR & more',
-    query: 'Calculate the net profit margin.',
-    icon: Percent,
-    tone: 'starter-white',
+    tone: 'bento-violet',
   },
   {
     id: 'concept',
-    label: 'Explain a financial concept.',
-    sub: 'Plain-English EBITDA with an example',
+    tag: 'Explainer',
+    label: 'Make finance make sense.',
+    sub: 'EBITDA & profit waterfalls',
     query: 'Explain EBITDA in simple terms.',
     icon: BookOpen,
-    tone: 'starter-lavender',
+    tone: 'bento-sky',
+  },
+  {
+    id: 'calc',
+    tag: 'Math & EMI',
+    label: 'Crunch the numbers for me.',
+    sub: 'EMI sliders, SIP, CAGR, margins & ratios',
+    query: 'Calculate the net profit margin.',
+    icon: Percent,
+    tone: 'bento-coral',
   },
 ] as const;
 
 const mobile = () => window.matchMedia('(max-width:768px)').matches;
 const current = () => new URLSearchParams(location.search).get('chat') || '';
-
-function Mark({ size = 32 }: { size?: number }) {
-  return <img alt="" src="/mark.svg" width={size} height={size} className="brand-mark" />;
-}
 
 function groupThreads(list: Thread[]) {
   const now = new Date();
@@ -108,7 +109,7 @@ function groupThreads(list: Thread[]) {
   const groups: { label: string; items: Thread[] }[] = [
     { label: 'Today', items: [] },
     { label: 'Yesterday', items: [] },
-    { label: 'Previous 7 days', items: [] },
+    { label: 'Past 7 days', items: [] },
     { label: 'Earlier', items: [] },
   ];
   for (const t of list) {
@@ -262,7 +263,7 @@ export default function App() {
     const el = input.current;
     if (el) {
       el.style.height = 'auto';
-      el.style.height = Math.min(190, el.scrollHeight) + 'px';
+      el.style.height = Math.min(180, el.scrollHeight) + 'px';
     }
   }, [draft]);
 
@@ -396,7 +397,8 @@ export default function App() {
         d = await api('reports/' + d.id);
         showProgress(20 + Math.floor(d.progress * 0.8));
       }
-      if (d.status !== 'ready') throw Error(d.error || "This report couldn't be processed. Try uploading a text-based PDF.");
+      if (d.status !== 'ready')
+        throw Error(d.error || "This report couldn't be processed. Try uploading a text-based PDF.");
       await choose(d);
     } catch (e) {
       warn(formatFriendlyError(String(e)));
@@ -504,7 +506,7 @@ export default function App() {
       return (
         <div className="fq-loading" role="status">
           <span className="fq-loading-dot" />
-          <span>{busy || 'Preparing your answer…'}</span>
+          <span>{busy || 'Thinking through the numbers…'}</span>
         </div>
       );
     }
@@ -533,7 +535,6 @@ export default function App() {
     }
 
     if (isCalcCard) {
-      // Preserve every backend note, total-interest summary, contradiction warning or commentary paragraph.
       const extraNotes = m.body
         .split(/\n\n+/)
         .slice(1)
@@ -581,9 +582,9 @@ export default function App() {
           {intro && <p className="fq-intro">{intro}</p>}
           <motion.div
             className="fq-card fq-compare-card"
-            initial={{ opacity: 0, y: 12, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+            initial={{ opacity: 0, y: 14, rotate: -0.25 }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
           >
             <ComparisonSummary
               label={m.chart.label}
@@ -611,7 +612,7 @@ export default function App() {
                 </Markdown>
               </div>
             )}
-            <Suspense fallback={<div className="fq-chart-skeleton">Preparing chart…</div>}>
+            <Suspense fallback={<div className="fq-chart-skeleton">Drawing chart…</div>}>
               <Chart data={m.chart} />
             </Suspense>
             {!!m.calculations?.length && <CalcDetails details={m.calculations} />}
@@ -627,7 +628,7 @@ export default function App() {
 
     return (
       <>
-        <div className="prose">
+        <div className="prose fq-plain-card">
           <Markdown
             skipHtml
             remarkPlugins={[remarkGfm]}
@@ -645,7 +646,7 @@ export default function App() {
           </Markdown>
         </div>
         {m.chart && (
-          <Suspense fallback={<div className="fq-chart-skeleton">Preparing chart…</div>}>
+          <Suspense fallback={<div className="fq-chart-skeleton">Drawing chart…</div>}>
             <Chart data={m.chart} />
           </Suspense>
         )}
@@ -665,7 +666,6 @@ export default function App() {
         onDragLeave={onDragLeave}
         onDrop={onDrop}
       >
-        <div className="noise-layer" aria-hidden="true" />
         <AnimatePresence>
           {dragging && (
             <motion.div
@@ -677,19 +677,21 @@ export default function App() {
             >
               <div className="drop-card">
                 <Upload />
-                <strong>Drop your PDF report here</strong>
-                <span>Text-based annual reports up to 25 MB</span>
+                <strong>Drop that PDF right here!</strong>
+                <span>Text-based reports up to 25 MB</span>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
         {open && <button aria-label="Dismiss menu" className="scrim" onClick={() => toggle(false)} />}
+
+        {/* Bold dark-ink neo-brutalist command sidebar */}
         <aside inert={!open}>
           <div className="side">
             <div className="brand">
-              <Mark size={30} />
-              <div className="wordmark">
+              <FinBadge size={30} />
+              <div className="wordmark-sticker">
                 finquery<span className="dot">.</span>
               </div>
               <Icon label="Collapse sidebar" onClick={() => toggle(false)}>
@@ -701,22 +703,28 @@ export default function App() {
                 <SquarePen />
                 New chat
               </button>
-              <button
-                className="row"
-                onClick={() => {
-                  find('');
-                  panel('Search chats');
-                }}
-              >
-                <Search />
-                Search chats
-              </button>
-              <button className="row" onClick={() => panel('Financial documents')}>
+              <div className="nav-grid">
+                <button
+                  className="nav-tile"
+                  onClick={() => {
+                    find('');
+                    panel('Search chats');
+                  }}
+                >
+                  <Search />
+                  <span>Search chats</span>
+                </button>
+                <button className="nav-tile" onClick={() => panel('Saved conversations')}>
+                  <Bookmark />
+                  <span>Saved conversations</span>
+                </button>
+              </div>
+              <button className="row side-link" onClick={() => panel('Financial documents')}>
                 <Files />
                 Financial documents
               </button>
               <button
-                className="row"
+                className="row side-link"
                 onClick={() => {
                   calculate('net profit margin');
                   panel('Calculator');
@@ -725,11 +733,8 @@ export default function App() {
                 <Calc />
                 Financial tools
               </button>
-              <button className="row" onClick={() => panel('Saved conversations')}>
-                <Bookmark />
-                Saved conversations
-              </button>
             </nav>
+
             <div className="recent flex-1 min-h-0">
               <div className="scroll">
                 {grouped.length ? (
@@ -740,18 +745,23 @@ export default function App() {
                     </div>
                   ))
                 ) : (
-                  <p className="sub px-3 pt-6">Your conversations will show up here.</p>
+                  <div className="side-empty">
+                    <span>Start asking.</span>
+                    <small>Your threads stay saved locally.</small>
+                  </div>
                 )}
               </div>
             </div>
-            <button className="row" onClick={() => panel('Settings')}>
+
+            <button className="row side-link" onClick={() => panel('Settings')}>
               <Settings2 />
               Settings
             </button>
             <div className="profile">
               <span>LU</span>
               <div>
-                Local user<small>Money made clear.</small>
+                Local user
+                <small>Money made clear.</small>
               </div>
             </div>
           </div>
@@ -801,7 +811,7 @@ export default function App() {
                 )}
               </div>
             </div>
-            <div className="flex gap-1 ml-auto items-center">
+            <div className="flex gap-2 ml-auto items-center">
               {active && (
                 <Icon
                   label={active.saved ? 'Remove bookmark' : 'Save chat'}
@@ -841,16 +851,16 @@ export default function App() {
                       <motion.div
                         key={i}
                         className="bubble"
-                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        initial={{ opacity: 0, y: 10, rotate: 0.5 }}
+                        animate={{ opacity: 1, y: 0, rotate: 0 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
                       >
                         {m.body}
                       </motion.div>
                     ) : (
                       <article key={i}>
                         <div className="byline">
-                          <Mark size={24} />
+                          <FinBadge size={26} />
                           <span className="wordmark-sm">
                             finquery<span className="dot">.</span>
                           </span>
@@ -868,23 +878,24 @@ export default function App() {
                             <Calc /> Open calculator
                           </button>
                         )}
-                        {m.kind !== 'definition' && (m.reference || (m.sources && m.sources.length > 0)) && (
-                          <div className="sources">
-                            {m.reference && (
-                              <a className="chip" target="_blank" rel="noreferrer" href={m.reference.url}>
-                                <BookOpen />
-                                {m.reference.name}
-                                <ArrowUpRight />
-                              </a>
-                            )}
-                            {m.sources?.map((s, j) => (
-                              <button key={j} className="chip" onClick={() => sourceLink(s)}>
-                                <FileText />
-                                {s.company || s.name} {s.year ? 'FY' + s.year : ''} · p. {s.page}
-                              </button>
-                            ))}
-                          </div>
-                        )}
+                        {m.kind !== 'definition' &&
+                          (m.reference || (m.sources && m.sources.length > 0)) && (
+                            <div className="sources">
+                              {m.reference && (
+                                <a className="chip" target="_blank" rel="noreferrer" href={m.reference.url}>
+                                  <BookOpen />
+                                  {m.reference.name}
+                                  <ArrowUpRight />
+                                </a>
+                              )}
+                              {m.sources?.map((s, j) => (
+                                <button key={j} className="chip" onClick={() => sourceLink(s)}>
+                                  <FileText />
+                                  {s.company || s.name} {s.year ? 'FY' + s.year : ''} · p. {s.page}
+                                </button>
+                              ))}
+                            </div>
+                          )}
                         {i === messages.length - 1 && m.body && !busy && (
                           <QuickActions
                             message={m}
@@ -933,27 +944,31 @@ export default function App() {
 
             <div className="measure relative">
               {empty && (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                  className="intro"
-                >
-                  <div className="welcome-badge">
-                    <Mark size={38} />
-                    <span className="wordmark-lg">
-                      finquery<span className="dot">.</span>
+                <section className="hero-split" aria-label="Welcome to FinQuery AI">
+                  <motion.div
+                    className="hero-copy"
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <span className="hero-kicker">
+                      <span className="kicker-dot" /> finquery. · verified finance AI
                     </span>
+                    <h1>
+                      Money <span className="hl-lime">talks.</span>
+                      <br />
+                      Let’s make
+                      <br />
+                      sense of <span className="hl-coral">it.</span>
+                    </h1>
+                    <p className="hero-sub">
+                      Annual reports, real ratios, zero guesswork. Ask in plain English and check every single source.
+                    </p>
+                  </motion.div>
+                  <div className="hero-art">
+                    <FinMascot size={208} mood={busy ? 'thinking' : 'happy'} />
                   </div>
-                  <h1>
-                    Let’s make sense
-                    <br />
-                    of <span className="lime-underline">money</span>.
-                  </h1>
-                  <p className="intro-sub">
-                    Ask about finance, explore company reports or break down the numbers.
-                  </p>
-                </motion.div>
+                </section>
               )}
 
               {!empty && down && (
@@ -1024,7 +1039,7 @@ export default function App() {
                   rows={1}
                   aria-label="Ask FinQuery"
                   ref={input}
-                  placeholder="Ask me anything about finance..."
+                  placeholder="Ask me anything about money, companies, or PDFs..."
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                       e.preventDefault();
@@ -1078,29 +1093,28 @@ export default function App() {
               </div>
 
               {empty ? (
-                <div className="starters" aria-label="Suggested questions">
-                  {STARTERS.map((s, idx) => {
+                <div className="bento-starters" aria-label="Suggested questions">
+                  {BENTO_STARTERS.map((s, idx) => {
                     const I = s.icon;
                     return (
                       <motion.button
                         key={s.id}
                         type="button"
                         disabled={progress >= 0}
-                        className={'starter ' + s.tone}
-                        initial={{ opacity: 0, y: 12 }}
+                        className={'bento-card ' + s.tone}
+                        initial={{ opacity: 0, y: 14 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: 0.06 * idx, ease: [0.16, 1, 0.3, 1] }}
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.985 }}
+                        transition={{ duration: 0.28, delay: 0.06 * idx, ease: [0.16, 1, 0.3, 1] }}
                         onClick={() => pick(s.query)}
                       >
-                        <span className="starter-icon">
-                          <I />
-                        </span>
-                        <span className="starter-copy">
-                          <strong>{s.label}</strong>
-                          <small>{s.sub}</small>
-                        </span>
+                        <div className="bento-top">
+                          <span className="bento-tag">{s.tag}</span>
+                          <span className="bento-icon">
+                            <I />
+                          </span>
+                        </div>
+                        <strong>{s.label}</strong>
+                        <small>{s.sub}</small>
                       </motion.button>
                     );
                   })}
