@@ -1,0 +1,45 @@
+export type Thread={id:string,title:string,saved:number,report?:string}
+export type Report={id:string,name:string,company?:string,url?:string,pages:number,status:string,error?:string,progress:number,verified:number}
+export type Source={report:string,page:number,year?:number,scope?:string,section:string,excerpt:string,name:string,company?:string,box?:number[],label?:string}
+export type Detail={name:string,inputs:Record<string,string>,steps:string[],formula:string,result:string,scale:string,year?:number,company?:string}
+export type ChartData={points:{name:string,value:number}[],unit:string,label:string,line:boolean}
+export type Message={role:'user'|'assistant',body:string,sources?:Source[],reference?:{name:string,url:string},chart?:ChartData,calculations?:Detail[],model?:string,calculator?:string,kind?:string}
+export type Context={companies?:string[],scope?:string,years?:number[]}
+export type Prefs={theme:'light'|'dark'|'system',use_model:boolean}
+export type Review=Source & {id:number,metric:string,value:string,unit:string,status:string,original:string}
+export async function api<T>(path:string,method='GET',data?:unknown):Promise<T>{
+ const form=data instanceof FormData
+ const res=await fetch('/api/'+path,{method,headers:form?{}:{'Content-Type':'application/json'},body:form?data:JSON.stringify(data)})
+ const result=await res.json()
+ if(!res.ok) throw Error(typeof result.detail==='string'?result.detail:result.detail?.[0]?.msg||'Invalid request')
+ return result
+}
+export function upload(file:File,progress:(n:number)=>void):Promise<Report>{
+ return new Promise((resolve,reject)=>{
+ const body=new FormData();body.append('file',file)
+ const request=new XMLHttpRequest()
+ request.open('POST','/api/reports')
+ request.upload.onprogress=e=>progress(Math.round(20*e.loaded/e.total))
+ request.onload=()=>{try{const r=JSON.parse(request.responseText);if(request.status===202)resolve(r);else reject(Error(r.detail))}catch{reject(Error('Upload failed'))}}
+ request.onerror=()=>reject(Error('Upload interrupted'))
+ request.send(body)
+ })
+}
+export async function stream(data:unknown,signal:AbortSignal,update:(type:string,v:string|Message)=>void){
+ const res=await fetch('/api/chat',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!res.ok)throw Error((await res.json()).detail||'Request failed')
+ const reader=res.body!.pipeThrough(new TextDecoderStream()).getReader()
+ let buffer=''
+ while(true){
+  const r=await reader.read()
+  if(r.done)break
+  buffer+=r.value
+  const parts=buffer.split('\n');buffer=parts.pop()!
+  for(const line of parts){
+   if(!line)continue
+   const e=JSON.parse(line)
+   if(e.type==='error')throw Error(e.text)
+   update(e.type,e.message??e.text)
+  }
+ }
+}
