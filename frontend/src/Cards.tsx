@@ -9,13 +9,14 @@ import {
   ChevronDown,
   Columns2,
   FileText,
+  Layers,
+  SlidersHorizontal,
   TrendingDown,
   TrendingUp,
-  Layers,
 } from 'lucide-react';
-import type { Context, Detail, Message, Source } from './api';
+import { api, type Context, type Detail, type Message, type Source } from './api';
 
-const SPRING = { type: 'spring' as const, stiffness: 360, damping: 32, mass: 0.9 };
+const SPRING = { type: 'spring' as const, stiffness: 390, damping: 28, mass: 0.85 };
 
 const METRIC_LABELS: Record<string, string> = {
   revenue: 'Revenue from operations',
@@ -96,7 +97,7 @@ export function AnimatedNumber({ display, raw }: { display: string; raw?: string
     const hasLeadingMinusBeforePrefix = display.startsWith('-') && prefix === '';
     const decMatch = display.replace(/,/g, '').match(/\.(\d+)/);
     const decimals = decMatch ? decMatch[1].length : 0;
-    const duration = 380;
+    const duration = 360;
     const start = performance.now();
     let frame = 0;
 
@@ -113,11 +114,7 @@ export function AnimatedNumber({ display, raw }: { display: string; raw?: string
         maximumFractionDigits: decimals,
       });
       const sign = val < 0 ? '-' : '';
-      setText(
-        hasLeadingMinusBeforePrefix
-          ? sign + body + suffix
-          : prefix + sign + body + suffix,
-      );
+      setText(hasLeadingMinusBeforePrefix ? sign + body + suffix : prefix + sign + body + suffix);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -132,12 +129,12 @@ export function AnimatedNumber({ display, raw }: { display: string; raw?: string
 }
 
 export function introLine(m: Message): string | null {
-  if (m.kind === 'definition') return 'Here’s the idea in simple terms.';
-  if (m.kind === 'calculation') return 'Let’s break down the numbers.';
+  if (m.kind === 'definition') return 'Plain English, no textbook fluff.';
+  if (m.kind === 'calculation') return 'Crunched the exact numbers for you.';
   if (m.kind === 'verified') {
-    if (m.chart && m.chart.points.length >= 2) return 'Let’s see how they stack up.';
-    if (m.calculations?.length) return 'The numbers tell an interesting story.';
-    return 'Here’s what the financial report tells us.';
+    if (m.chart && m.chart.points.length >= 2) return 'Time to put these numbers head-to-head.';
+    if (m.calculations?.length) return 'Here is what the math actually says.';
+    return 'Pulled straight from the annual report.';
   }
   return null;
 }
@@ -149,38 +146,38 @@ export function MetricCard({
   source: Source;
   onOpenSource: (s: Source) => void;
 }) {
-  // Prefer the verified/corrected `value` over raw extracted `original` text.
-  const display = source.value
-    ? formatDecimalIndian(source.value, 2)
-    : source.original || '—';
+  // Prefer verified/corrected `value` over raw extracted `original`.
+  const display = source.value ? formatDecimalIndian(source.value, 2) : source.original || '—';
   const label = (source.metric && METRIC_LABELS[source.metric]) || source.metric || 'Reported value';
   return (
     <motion.div
       className="fq-card fq-metric-card"
-      initial={{ opacity: 0, y: 12, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 14, rotate: -0.4 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={SPRING}
     >
-      <div className="fq-card-top">
-        <span className="fq-eyebrow">{label}</span>
+      <div className="fq-metric-ribbon">
+        <span className="fq-ribbon-label">{label}</span>
         <div className="fq-tags">
-          {source.scope && <span className="fq-tag">{source.scope}</span>}
-          {source.year && <span className="fq-tag fq-tag-violet">FY{source.year}</span>}
+          {source.scope && <span className="fq-stamp">{source.scope}</span>}
+          {source.year && <span className="fq-stamp fq-stamp-ink">FY{source.year}</span>}
         </div>
       </div>
-      <div className="fq-metric-row">
-        <span className="fq-display-value">
-          <AnimatedNumber display={`₹${display}`} raw={source.value} />
-        </span>{' '}
-        <span className="fq-unit">{source.unit || 'crore'}</span>
-      </div>
-      <div className="fq-card-foot">
-        <span className="fq-company-name">{source.company || source.name}</span>
-        <button type="button" className="fq-source-inline" onClick={() => onOpenSource(source)}>
-          <FileText />
-          {source.section || 'Report'} · p. {source.page}
-          {source.label ? ` (printed ${source.label})` : ''}
-        </button>
+      <div className="fq-metric-body">
+        <div className="fq-metric-row">
+          <span className="fq-display-value">
+            <AnimatedNumber display={`₹${display}`} raw={source.value} />
+          </span>{' '}
+          <span className="fq-unit">{source.unit || 'crore'}</span>
+        </div>
+        <div className="fq-card-foot">
+          <span className="fq-company-name">{source.company || source.name}</span>
+          <button type="button" className="fq-source-inline" onClick={() => onOpenSource(source)}>
+            <FileText />
+            {source.section || 'Report'} · p. {source.page}
+            {source.label ? ` (printed ${source.label})` : ''}
+          </button>
+        </div>
       </div>
     </motion.div>
   );
@@ -238,6 +235,133 @@ export function CalcDetails({ details }: { details: Detail[] }) {
   );
 }
 
+function InteractiveEmiControls({
+  initial,
+  onChange,
+}: {
+  initial: Detail;
+  onChange: (d: Detail) => void;
+}) {
+  const scaleMult = initial.scale === 'crore' ? 10000000 : initial.scale === 'lakh' ? 100000 : 1;
+  const initPrincipal = Math.round(
+    (Number((initial.inputs.principal || '500000').replace(/,/g, '')) || 500000) * scaleMult,
+  );
+  const initRate = Number((initial.inputs.rate || '10').replace(/,/g, '')) || 10;
+  const initYears = Math.max(
+    1,
+    Math.min(30, Math.round((Number((initial.inputs.months || '60').replace(/,/g, '')) || 60) / 12)),
+  );
+
+  const [principal, setPrincipal] = useState(initPrincipal);
+  const [rate, setRate] = useState(initRate);
+  const [years, setYears] = useState(initYears);
+  const [live, setLive] = useState<Detail>(initial);
+  const [tuned, setTuned] = useState(false);
+
+  useEffect(() => {
+    if (!tuned) return;
+    const timer = window.setTimeout(() => {
+      api<Detail>('calculations', 'POST', {
+        name: 'emi',
+        inputs: { principal: String(principal), rate: String(rate), months: String(years * 12) },
+        scale: 'rupees',
+      })
+        .then((next) => {
+          setLive(next);
+          onChange(next);
+        })
+        .catch(() => {});
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [principal, rate, years, tuned, onChange]);
+
+  const emiNum = Number(live.value || '0');
+  const totalPay = emiNum * years * 12;
+  const totalInterest = Math.max(0, totalPay - principal);
+  const principalPct = totalPay > 0 ? (principal / totalPay) * 100 : 50;
+
+  return (
+    <div className="fq-interactive-box">
+      <div className="fq-interactive-head">
+        <span>
+          <SlidersHorizontal /> Tweak the numbers live
+        </span>
+        {tuned && <span className="fq-live-dot">Backend Decimal</span>}
+      </div>
+
+      <div className="fq-split-bar" aria-label="Principal vs interest breakdown">
+        <div className="fq-split-principal" style={{ width: `${principalPct}%` }} />
+        <div className="fq-split-interest" style={{ width: `${100 - principalPct}%` }} />
+      </div>
+      <div className="fq-split-legend tabular-nums">
+        <span>
+          <i className="dot-p" /> Principal: <strong>₹{formatIndian(principal, 0)}</strong>
+        </span>
+        <span>
+          <i className="dot-i" /> Interest: <strong>₹{formatIndian(totalInterest, 0)}</strong>
+        </span>
+      </div>
+      {tuned && (
+        <div className="fq-live-emi tabular-nums">
+          <span>Updated EMI</span>
+          <strong>{live.result} / mo</strong>
+        </div>
+      )}
+
+      <div className="fq-sliders">
+        <label>
+          <span>
+            Loan amount <strong className="tabular-nums">₹{formatIndian(principal, 0)}</strong>
+          </span>
+          <input
+            type="range"
+            min={50000}
+            max={10000000}
+            step={50000}
+            value={principal}
+            onChange={(e) => {
+              setPrincipal(Number(e.target.value));
+              setTuned(true);
+            }}
+          />
+        </label>
+        <label>
+          <span>
+            Interest rate <strong className="tabular-nums">{rate.toFixed(1)}%</strong>
+          </span>
+          <input
+            type="range"
+            min={4}
+            max={24}
+            step={0.5}
+            value={rate}
+            onChange={(e) => {
+              setRate(Number(e.target.value));
+              setTuned(true);
+            }}
+          />
+        </label>
+        <label>
+          <span>
+            Duration <strong className="tabular-nums">{years} {years === 1 ? 'year' : 'years'}</strong>
+          </span>
+          <input
+            type="range"
+            min={1}
+            max={30}
+            step={1}
+            value={years}
+            onChange={(e) => {
+              setYears(Number(e.target.value));
+              setTuned(true);
+            }}
+          />
+        </label>
+      </div>
+    </div>
+  );
+}
+
 export function CalculationCard({
   detail,
   allDetails,
@@ -247,39 +371,43 @@ export function CalculationCard({
   allDetails: Detail[];
   sources?: Source[];
 }) {
-  const num = detail.value !== undefined ? Number(detail.value) : NaN;
+  const [liveDetail, setLiveDetail] = useState<Detail>(detail);
+  useEffect(() => setLiveDetail(detail), [detail]);
+  const active = liveDetail;
+  const num = active.value !== undefined ? Number(active.value) : NaN;
   const isMovement =
-    detail.name.includes('growth') || detail.name === 'margin change' || detail.name === 'absolute change';
+    active.name.includes('growth') ||
+    active.name === 'margin change' ||
+    active.name === 'absolute change';
   const negative = Number.isFinite(num) && num < 0;
   const positive = Number.isFinite(num) && num > 0 && isMovement;
-  const toneClass = negative ? 'fq-tone-lavender' : positive ? 'fq-tone-lime' : 'fq-tone-violet';
+  const toneClass = negative ? 'fq-tone-coral' : positive ? 'fq-tone-lime' : 'fq-tone-violet';
   const scope = sources?.[0]?.scope;
   const years = sources?.length
     ? Array.from(new Set(sources.map((s) => s.year).filter(Boolean))).sort()
-    : detail.year
-      ? [detail.year]
+    : active.year
+      ? [active.year]
       : [];
-  const headline = detail.result;
-  const prev = detail.inputs.previous;
-  const curr = detail.inputs.current;
+  const prev = active.inputs.previous;
+  const curr = active.inputs.current;
 
   return (
     <motion.div
       className="fq-card fq-calc-card"
-      initial={{ opacity: 0, y: 12, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 14, rotate: -0.35 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={SPRING}
     >
       <div className={'fq-calc-hero ' + toneClass}>
         <div className="fq-card-top">
           <span className="fq-eyebrow">
-            {detail.company ? `${detail.company} · ` : ''}
-            {formatTitle(detail.name)}
+            {active.company ? `${active.company} · ` : ''}
+            {formatTitle(active.name)}
           </span>
           <div className="fq-tags">
-            {scope && <span className="fq-tag-hero">{scope}</span>}
+            {scope && <span className="fq-stamp-hero">{scope}</span>}
             {years.length > 0 && (
-              <span className="fq-tag-hero">
+              <span className="fq-stamp-hero">
                 {years.length > 1 ? `FY${years[0]} → FY${years[years.length - 1]}` : `FY${years[0]}`}
               </span>
             )}
@@ -287,27 +415,32 @@ export function CalculationCard({
         </div>
         <div className="fq-calc-result-row">
           <span className="fq-display-value">
-            <AnimatedNumber display={headline} raw={detail.value} />
+            <AnimatedNumber display={active.result} raw={active.value} />
           </span>
           {isMovement && Number.isFinite(num) && (
             <span className="fq-delta-badge">
               {negative ? <TrendingDown /> : <TrendingUp />}
-              {negative ? 'Decline' : 'Increase'}
+              {negative ? 'Down' : 'Up'}
             </span>
           )}
         </div>
         {prev && curr && (
           <p className="fq-operand-line tabular-nums">
-            {prev} → {curr} {detail.scale === 'percent' ? '%' : detail.scale}
+            {prev} → {curr} {active.scale === 'percent' ? '%' : active.scale}
           </p>
         )}
       </div>
+
+      {detail.name === 'emi' && !sources?.length && (
+        <InteractiveEmiControls initial={detail} onChange={setLiveDetail} />
+      )}
+
       <div className="fq-calc-meta">
         <div className="fq-formula-pill">
           <CalcIcon />
-          <span>{detail.formula}</span>
+          <span>{active.formula}</span>
         </div>
-        <CalcDetails details={allDetails} />
+        <CalcDetails details={liveDetail === detail ? allDetails : [liveDetail]} />
       </div>
     </motion.div>
   );
@@ -319,6 +452,87 @@ export function parseConcept(body: string) {
   const definition = (parts[1] || '').trim();
   const exampleRaw = (parts[2] || '').replace(/^\*\*Illustration\*\*\s*·?\s*/, '').trim();
   return { term, definition, example: exampleRaw };
+}
+
+function ConceptVisual({ title, body }: { title: string; body: string }) {
+  const low = (title + ' ' + body).toLowerCase();
+  if (low.includes('shared numerical example') && body.includes('₹200') && body.includes('₹80')) {
+    const bars = [
+      { label: 'Revenue', amount: '₹200', pct: 100, cls: 'wf-violet' },
+      { label: 'Gross profit (−₹120 COGS)', amount: '₹80', pct: 40, cls: 'wf-sky' },
+      { label: 'Net profit (−₹50 opex & tax)', amount: '₹30', pct: 15, cls: 'wf-lime' },
+    ];
+    return (
+      <div className="fq-waterfall" aria-label="Revenue to net profit breakdown">
+        <span className="fq-wf-kicker">Visual breakdown · ₹200 example</span>
+        {bars.map((b) => (
+          <div key={b.label} className="fq-wf-row">
+            <div className="fq-wf-meta">
+              <span>{b.label}</span>
+              <strong className="tabular-nums">{b.amount}</strong>
+            </div>
+            <div className="fq-wf-track">
+              <motion.div
+                className={'fq-wf-fill ' + b.cls}
+                initial={{ width: 0 }}
+                animate={{ width: `${b.pct}%` }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (low.includes('balance sheet relationship') && body.includes('₹500')) {
+    return (
+      <div className="fq-eq-box" aria-label="Assets equals liabilities plus equity">
+        <div className="fq-eq-cell wf-lime">
+          <small>Assets</small>
+          <strong className="tabular-nums">₹500</strong>
+        </div>
+        <span className="fq-eq-op">=</span>
+        <div className="fq-eq-cell wf-coral">
+          <small>Liabilities</small>
+          <strong className="tabular-nums">₹200</strong>
+        </div>
+        <span className="fq-eq-op">+</span>
+        <div className="fq-eq-cell wf-violet">
+          <small>Equity</small>
+          <strong className="tabular-nums">₹300</strong>
+        </div>
+      </div>
+    );
+  }
+  if (low.includes('how they step down') && body.includes('₹120')) {
+    const bars = [
+      { label: 'EBITDA', amount: '₹120', pct: 100, cls: 'wf-violet' },
+      { label: 'Operating profit (−₹20 D&A)', amount: '₹100', pct: 83, cls: 'wf-sky' },
+      { label: 'Net profit (−₹30 interest & tax)', amount: '₹70', pct: 58, cls: 'wf-lime' },
+    ];
+    return (
+      <div className="fq-waterfall" aria-label="EBITDA to net profit breakdown">
+        <span className="fq-wf-kicker">Step-down view · ₹120 example</span>
+        {bars.map((b) => (
+          <div key={b.label} className="fq-wf-row">
+            <div className="fq-wf-meta">
+              <span>{b.label}</span>
+              <strong className="tabular-nums">{b.amount}</strong>
+            </div>
+            <div className="fq-wf-track">
+              <motion.div
+                className={'fq-wf-fill ' + b.cls}
+                initial={{ width: 0 }}
+                animate={{ width: `${b.pct}%` }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return null;
 }
 
 export function ConceptCard({
@@ -336,8 +550,8 @@ export function ConceptCard({
     return (
       <motion.div
         className="fq-card fq-concept-card"
-        initial={{ opacity: 0, y: 12, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={{ opacity: 0, y: 14, rotate: 0.3 }}
+        animate={{ opacity: 1, y: 0, rotate: 0 }}
         transition={SPRING}
       >
         <div className="fq-concept-head">
@@ -352,6 +566,7 @@ export function ConceptCard({
           )}
         </div>
         <h3 className="fq-concept-term">{title}</h3>
+        <ConceptVisual title={title} body={body} />
         <div className="prose fq-concept-multi">
           <Markdown skipHtml remarkPlugins={[remarkGfm]}>
             {rest}
@@ -364,13 +579,13 @@ export function ConceptCard({
   return (
     <motion.div
       className="fq-card fq-concept-card"
-      initial={{ opacity: 0, y: 12, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 14, rotate: 0.3 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={SPRING}
     >
       <div className="fq-concept-head">
         <span className="fq-concept-kicker">
-          <BookOpen /> Financial concept
+          <BookOpen /> Concept card
         </span>
         {reference && (
           <a className="fq-ref-link" target="_blank" rel="noreferrer" href={reference.url}>
@@ -383,7 +598,7 @@ export function ConceptCard({
       <p className="fq-concept-def">{definition}</p>
       {example && (
         <div className="fq-concept-example">
-          <span className="fq-example-label">Example</span>
+          <span className="fq-example-label">Quick example</span>
           <p>{example}</p>
         </div>
       )}
@@ -410,24 +625,49 @@ export function ComparisonSummary({
   const runner = sorted[1];
   const diff = Math.abs(top.value - runner.value);
   const equal = diff < 0.0001;
+  const unitSuffix = unit === '%' || unit === 'pp' ? ' pp' : unit === '×' ? '×' : ' ' + unit;
+
   return (
-    <div className="fq-compare-head">
-      <div>
-        <span className="fq-eyebrow">
-          {label} {scope ? `· ${scope}` : ''}
-          {years?.length ? ` · ${years.map((y) => 'FY' + y).join(' vs ')}` : ''}
-        </span>
-        <p className="fq-compare-verdict">
-          {equal
-            ? 'Both reported figures are equal.'
-            : `${top.name} leads by ${formatIndian(diff, 2)}${unit === '%' ? ' pp' : unit === '×' || unit === 'pp' ? (unit === 'pp' ? ' pp' : unit) : ' ' + unit}.`}
-        </p>
+    <div className="fq-h2h">
+      <div className="fq-compare-head">
+        <div>
+          <span className="fq-eyebrow">
+            {label} {scope ? `· ${scope}` : ''}
+            {years?.length ? ` · ${years.map((y) => 'FY' + y).join(' vs ')}` : ''}
+          </span>
+          <p className="fq-compare-verdict">
+            {equal ? 'Dead heat — equal reported values.' : `${top.name} leads by ${formatIndian(diff, 2)}${unitSuffix}.`}
+          </p>
+        </div>
+        {!equal && (
+          <span className="fq-leader-pill">
+            <TrendingUp />
+            Leader
+          </span>
+        )}
       </div>
-      {!equal && (
-        <span className="fq-leader-pill">
-          <TrendingUp />
-          {top.name}
-        </span>
+      {points.length === 2 && (
+        <div className="fq-vs-grid">
+          <div className={'fq-vs-side ' + (points[0].value >= points[1].value ? 'vs-violet' : 'vs-cream')}>
+            <small>{points[0].name}</small>
+            <strong className="tabular-nums">
+              {formatIndian(points[0].value, 2)}
+              {unit === '%' || unit === '×' ? unit : ''}
+            </strong>
+            {unit !== '%' && unit !== '×' && <span className="fq-vs-unit">{unit}</span>}
+          </div>
+          <span className="fq-vs-badge" aria-hidden="true">
+            VS
+          </span>
+          <div className={'fq-vs-side ' + (points[1].value > points[0].value ? 'vs-violet' : 'vs-sky')}>
+            <small>{points[1].name}</small>
+            <strong className="tabular-nums">
+              {formatIndian(points[1].value, 2)}
+              {unit === '%' || unit === '×' ? unit : ''}
+            </strong>
+            {unit !== '%' && unit !== '×' && <span className="fq-vs-unit">{unit}</span>}
+          </div>
+        </div>
       )}
     </div>
   );
@@ -463,9 +703,15 @@ export function QuickActions({
     const year = ctx.years?.[0];
     const otherScope = ctx.scope === 'consolidated' ? 'standalone' : 'consolidated';
 
-    if (isSingle && !ctx.operation && ctx.metric === 'revenue' && year === 2025 && (company === 'Infosys' || company === 'TCS')) {
+    if (
+      isSingle &&
+      !ctx.operation &&
+      ctx.metric === 'revenue' &&
+      year === 2025 &&
+      (company === 'Infosys' || company === 'TCS')
+    ) {
       actions.push({
-        label: 'How did it grow?',
+        label: 'Break it down',
         icon: TrendingUp,
         onClick: () => onAsk('How much did it grow?'),
       });
@@ -486,14 +732,14 @@ export function QuickActions({
     }
     if (ctx.operation && ['current ratio', 'net profit margin', 'roe', 'roa'].includes(ctx.operation)) {
       actions.push({
-        label: 'What does this ratio mean?',
+        label: 'Explain it simply',
         icon: BookOpen,
         onClick: () => onAsk(`Explain ${ctx.operation} in simple terms.`),
       });
     }
     if (message.sources?.[0]) {
       actions.push({
-        label: 'Open the annual report',
+        label: 'Where did that number come from?',
         icon: FileText,
         onClick: () => onOpenSource(message.sources![0]),
       });
@@ -517,21 +763,21 @@ export function QuickActions({
     const match = Object.entries(calcMap).find(([k]) => t.includes(k));
     if (match) {
       actions.push({
-        label: 'Try the calculator',
+        label: 'Crunch the numbers',
         icon: CalcIcon,
         onClick: () => onOpenCalculator(match[1]),
       });
     }
     if (!hasUploadedReport && (t.includes('ebitda') || t.includes('margin') || t.includes('ratio'))) {
       actions.push({
-        label: 'Compare Infosys & TCS margin',
+        label: 'Compare Infosys & TCS',
         icon: Columns2,
         onClick: () => onAsk('Compare Infosys and TCS net profit margin for FY2025.'),
       });
     }
     if (!hasUploadedReport) {
       actions.push({
-        label: 'Infosys FY25 overview',
+        label: 'Show me the numbers',
         icon: TrendingUp,
         onClick: () => onAsk("Analyse Infosys's financial performance."),
       });
@@ -539,7 +785,7 @@ export function QuickActions({
   } else if (message.kind === 'calculation' && message.calculations?.[0]) {
     const name = message.calculations[0].name;
     actions.push({
-      label: 'Explain this in simple terms',
+      label: 'Explain it simply',
       icon: BookOpen,
       onClick: () => onAsk(`Explain ${name} in simple terms.`),
     });
@@ -556,7 +802,7 @@ export function QuickActions({
       className="fq-quick-actions"
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, delay: 0.08 }}
+      transition={{ duration: 0.22, delay: 0.06 }}
     >
       {actions.slice(0, 4).map((a) => {
         const Icon = a.icon;

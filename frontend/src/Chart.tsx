@@ -34,22 +34,22 @@ export default function Chart({ data }: { data: ChartData }) {
         <span className="fq-chart-title">{data.label}</span>
         <span className="fq-chart-unit">{data.unit}</span>
       </figcaption>
-      <ResponsiveContainer width="100%" height={235}>
-        <Parent data={data.points} margin={{ right: 16, left: 4, top: 14, bottom: 4 }}>
-          <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 4" />
+      <ResponsiveContainer width="100%" height={230}>
+        <Parent data={data.points} margin={{ right: 16, left: 4, top: 16, bottom: 4 }}>
+          <CartesianGrid vertical={false} stroke="var(--line-soft)" strokeDasharray="4 4" />
           {hasNegative && (
-            <ReferenceLine y={0} stroke="var(--muted)" strokeOpacity={0.45} strokeWidth={1.25} />
+            <ReferenceLine y={0} stroke="var(--ink)" strokeWidth={2} />
           )}
           <XAxis
             dataKey="name"
-            tick={{ fontSize: 12, fill: 'var(--muted)', fontWeight: 500 }}
-            axisLine={false}
+            tick={{ fontSize: 12, fill: 'var(--ink)', fontWeight: 700, fontFamily: 'var(--font-display)' }}
+            axisLine={{ stroke: 'var(--ink)', strokeWidth: 2 }}
             tickLine={false}
             interval={0}
           />
           <YAxis
             width={66}
-            tick={{ fontSize: 11, fill: 'var(--muted)' }}
+            tick={{ fontSize: 11, fill: 'var(--muted)', fontWeight: 600 }}
             tickFormatter={(v) => Number(v).toLocaleString('en-IN', { notation: 'compact' })}
             axisLine={false}
             tickLine={false}
@@ -57,14 +57,15 @@ export default function Chart({ data }: { data: ChartData }) {
           <Tooltip
             contentStyle={{
               background: 'var(--paper)',
-              border: '1px solid var(--line)',
-              borderRadius: 14,
-              boxShadow: 'var(--shadow)',
+              border: '2px solid var(--ink)',
+              borderRadius: 12,
+              boxShadow: '3px 3px 0 var(--shadow-ink)',
               color: 'var(--ink)',
               fontFamily: 'var(--font-body)',
               fontSize: 13,
+              fontWeight: 600,
             }}
-            labelStyle={{ fontWeight: 600, marginBottom: 4 }}
+            labelStyle={{ fontFamily: 'var(--font-display)', fontWeight: 800, marginBottom: 4 }}
             cursor={{ fill: 'var(--hover)' }}
             formatter={(v) =>
               Number(v).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' ' + data.unit
@@ -76,23 +77,25 @@ export default function Chart({ data }: { data: ChartData }) {
               dataKey="value"
               name={data.label}
               stroke="var(--accent)"
-              strokeWidth={3}
-              dot={{ r: 5, fill: 'var(--lime)', stroke: 'var(--accent)', strokeWidth: 2 }}
-              activeDot={{ r: 7, fill: 'var(--accent)', stroke: 'var(--lime)', strokeWidth: 2 }}
-              animationDuration={500}
+              strokeWidth={3.5}
+              dot={{ r: 6, fill: 'var(--lime)', stroke: '#14121A', strokeWidth: 2.5 }}
+              activeDot={{ r: 8, fill: 'var(--coral)', stroke: '#14121A', strokeWidth: 2.5 }}
+              animationDuration={480}
             />
           ) : (
             <Bar
               dataKey="value"
               name={data.label}
-              maxBarSize={86}
-              radius={[12, 12, 4, 4]}
-              animationDuration={500}
+              maxBarSize={92}
+              radius={[12, 12, 0, 0]}
+              stroke="var(--ink)"
+              strokeWidth={2}
+              animationDuration={480}
             >
               {data.points.map((entry, idx) => (
                 <Cell
                   key={idx}
-                  fill={entry.value === maxVal && data.points.length > 1 ? 'var(--accent)' : 'var(--bar-muted)'}
+                  fill={entry.value === maxVal && data.points.length > 1 ? 'var(--accent)' : 'var(--sky)'}
                 />
               ))}
             </Bar>
