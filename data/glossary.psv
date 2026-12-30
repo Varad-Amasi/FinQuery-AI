@@ -1,0 +1,61 @@
+term|aliases|definition|example|source
+Revenue|sales,revenue from operations|Income earned from ordinary sales or services before deducting expenses.|A shop sells ten books at ₹200 each and records ₹2,000 in revenue.|SEC
+Total income||Revenue plus other income for the reporting period.|₹100 of sales and ₹5 of interest give ₹105 of total income.|SEC
+Gross profit||Revenue less the direct cost of goods or services sold.|Sales of ₹90 less direct costs of ₹50 leave ₹40.|SEC
+Operating profit|ebit|Profit from operations after operating expenses and before interest and income tax.|Gross profit of ₹80 less ₹30 operating expenses leaves ₹50.|SEC
+Net profit|pat,profit after tax,net income|Earnings left after expenses and tax for the period.|A business earns ₹120 and incurs ₹100 including taxes, leaving ₹20.|SEC
+EBITDA|earnings before interest taxes depreciation and amortization|Earnings before interest, taxes, depreciation and amortisation. It helps compare operating performance but omits working capital and capital spending, so it differs from cash flow.|Operating profit of ₹80 plus ₹20 depreciation and amortisation gives ₹100 EBITDA.|Finance
+Balance sheet|statement of financial position|A snapshot on one date showing assets, liabilities and equity. Assets equal liabilities plus equity.|Assets of ₹100 financed with ₹40 of liabilities leave ₹60 of equity.|SEC
+Income statement|profit and loss statement,p&l|A report of revenue, expenses and profit or loss over a period.|Quarterly sales of ₹80 and expenses of ₹90 produce a ₹10 loss.|SEC
+Cash flow statement|statement of cash flows|A report of cash moving through operating, investing and financing activities over time.|₹50 from operations less ₹30 spent investing increases cash by ₹20 if financing is unchanged.|SEC
+Assets|asset,total assets|Resources controlled by an entity from which future benefits are expected.|A delivery van and a bank deposit are assets.|SEC
+Liabilities|liability,total liabilities|Present obligations that generally require transferring resources to another party.|An unpaid supplier invoice is a liability.|SEC
+Equity|shareholders equity|The owners’ residual interest in assets after liabilities.|₹500 of assets less ₹200 owed leaves ₹300 equity.|SEC
+Current assets||Resources expected to turn into cash or be consumed in the operating cycle or within a year.|Short-term customer invoices are often current assets.|SEC
+Current liabilities||Obligations expected to fall due in the operating cycle or within a year.|A bill payable next month is a current liability.|SEC
+Working capital||Current assets minus current liabilities, a short-term funding measure.|₹150 of current assets less ₹90 due leaves ₹60.|SEC
+Inventory|inventories|Goods held for sale or used in making products.|Unsold phones in a retailer’s warehouse are inventory.|SEC
+Receivables|accounts receivable|Money customers owe for goods or services already supplied.|A customer has 30 days to pay a ₹500 invoice.|SEC
+Depreciation||Allocation of the depreciable cost of a tangible asset over its useful life.|A ₹1,000 machine with no residual value depreciates by ₹200 annually over five years using straight-line allocation.|SEC
+Amortisation|amortization|Systematic allocation of a finite-life intangible asset’s cost, or gradual repayment of a loan.|A three-year licence costing ₹300 can be expensed at ₹100 per year.|Finance
+Cash flow||Net movement of cash during a period. A credit sale may create profit before the cash arrives.|Collecting ₹90 and paying ₹40 gives positive cash flow of ₹50.|SEC
+Free cash flow|fcf|A common measure of cash left from operations after capital expenditure.|Operating cash of ₹130 less equipment costs of ₹40 leaves ₹90.|Finance
+Revenue growth||Percentage change in revenue relative to a positive prior base. Use change divided by prior revenue times 100.|Sales rising from ₹100 to ₹110 grow by 10%.|Finance
+Profit growth||Percentage change in profit from a positive earlier profit.|Profit moving from ₹50 to ₹60 grows by 20%.|Finance
+Net profit margin|net margin,profit margin|Profit after tax as a percentage of revenue from operations. Divide profit by revenue and multiply by 100.|₹15 profit from ₹100 sales gives a 15% margin.|Finance
+Gross profit margin|gross margin|Gross profit divided by revenue, expressed as a percentage.|₹40 gross profit on ₹200 sales gives 20%.|Finance
+Operating profit margin|operating margin|Operating profit divided by revenue, expressed as a percentage.|₹12 operating profit on ₹100 sales gives 12%.|Finance
+Return on equity|roe|Profit relative to average shareholders’ equity for the period, usually expressed as a percentage.|₹10 profit on ₹50 average equity yields 20%.|Finance
+Return on assets|roa|Net profit divided by average assets, expressed as a percentage.|₹10 profit on ₹200 average assets gives 5%.|Finance
+Debt to equity|debt to equity ratio|Interest-bearing debt divided by equity, a measure of leverage.|Debt of ₹30 and equity of ₹60 produce a ratio of 0.5.|Finance
+Current ratio||Current assets divided by current liabilities, indicating short-term coverage.|₹120 divided by ₹60 gives coverage of 2 times.|Finance
+Quick ratio|acid test ratio|Liquid current assets divided by current liabilities. The simple calculator excludes inventory and assumes all other current assets are liquid.|₹90 in quick assets against ₹60 due gives 1.5 times coverage.|Finance
+Earnings per share|eps|Earnings available to ordinary shareholders divided by weighted average ordinary shares outstanding for basic EPS.|₹500 attributable earnings across 100 shares gives ₹5 per share.|SEC
+Price to earnings ratio|pe ratio,p/e ratio|Market price per share divided by earnings per share.|₹100 price divided by ₹5 EPS gives a multiple of 20.|Finance
+CAGR|compound annual growth rate|The constant compounded annual growth rate linking a starting and ending value. Take the annual root of their ratio and subtract one.|₹100 becoming ₹121 in two years implies 10% annualised growth.|Finance
+Return on investment|roi|Net gain divided by original investment cost, usually shown as a percentage.|Selling for ₹120 after paying ₹100 gives 20% before fees and tax.|Finance
+Interest rate|interest rates|A percentage charged for borrowing or earned on savings over a stated period.|A 5% annual simple rate on ₹100 costs ₹5 for a year.|CFPB
+Inflation||An increase in the general price level over time that reduces purchasing power.|If a representative basket rises from ₹100 to ₹105, its inflation rate is 5%.|CFPB
+Principal||Original amount borrowed or invested before interest.|Deposit ₹500 and the initial principal is ₹500.|CFPB
+Simple interest||Interest calculated only on the original principal, using principal times annual rate times years.|₹100 at 5% simple interest earns ₹10 in two years.|CFPB
+Compound interest|compounding|Interest earned on principal and accumulated interest. Compounding frequency affects the total.|At 10% compounded annually, ₹100 becomes ₹121 after two years.|Investor
+Loan|loans|Money borrowed under an agreement to repay principal and usually interest.|A borrower finances a vehicle with monthly repayments.|CFPB
+EMI|equated monthly instalment,equated monthly installment|A fixed monthly loan payment combining principal and interest for a given rate and term.|At zero interest a ₹12,000 loan over twelve months costs ₹1,000 monthly.|Finance
+Collateral||An asset pledged to secure repayment of a loan.|A home may secure a mortgage.|CFPB
+Credit score||A numerical estimate of credit risk based on borrowing history and related data.|Repeated missed payments can hurt a borrower’s score.|CFPB
+Savings account||A deposit account used to hold money and usually earn interest.|An emergency reserve can be held in savings.|CFPB
+Fixed deposit|term deposit|A bank deposit placed for a set term at an agreed rate, often with conditions on early withdrawal.|A depositor locks ₹10,000 for one year.|Investor
+Stock|stocks,shares|An ownership interest in a company that may rise or fall in value.|One of 100 equal shares represents 1% ownership.|Investor
+Bond|bonds|A debt security through which an issuer borrows from investors.|A ₹1,000 bond with a 6% annual coupon pays ₹60 a year if honoured.|Investor
+Dividend|dividends|A distribution by a company to shareholders, often paid in cash.|₹2 per share on ten shares pays ₹20.|Investor
+Market capitalisation|market cap,market capitalization|Share price multiplied by outstanding shares.|A firm with 100 shares priced at ₹20 has a ₹2,000 market value.|Investor
+Mutual fund|mutual funds|A pooled investment vehicle holding a portfolio for many investors.|A fund can own shares in several industries.|Investor
+ETF|exchange traded fund|A pooled investment whose shares trade on an exchange during market hours.|An index ETF may track a broad basket of stocks.|Investor
+Diversification||Spreading investments across different exposures to reduce concentration risk. Losses remain possible.|Holding stocks and bonds reduces dependence on one company.|Investor
+Liquidity||How readily an asset can be converted to cash without a substantial price concession.|A bank balance is generally more liquid than property.|Investor
+Volatility||The extent of variation in prices or returns over time.|A stock moving sharply each day shows high volatility.|Investor
+SIP|systematic investment plan|A method of investing a fixed sum regularly in a fund. Market returns vary.|₹500 invested each month contributes ₹6,000 in a year before returns.|AMFI
+Consolidated statements|consolidated financial statements|Group accounts combining the parent and controlled subsidiaries after eliminating internal transactions.|A sale from one group company to another is eliminated on consolidation.|Finance
+Standalone statements|standalone financial statements|Accounts for the individual legal entity without combining subsidiaries line by line.|The parent reports its own sales separately from a subsidiary’s sales.|Finance
+Financial ratios|financial ratio|Measures comparing financial statement amounts to assess profitability, liquidity or leverage.|The current ratio compares current assets with current liabilities.|Finance
+Stock market||Markets where investors trade ownership shares of listed companies.|A stock exchange matches orders from buyers and sellers.|Investor
