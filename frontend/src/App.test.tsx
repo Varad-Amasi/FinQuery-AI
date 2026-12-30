@@ -1,0 +1,54 @@
+import {render,screen,waitFor,cleanup,fireEvent} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import {it,expect,vi,afterEach,beforeEach} from 'vitest'
+import App from './App'
+import {api,stream,upload} from './api'
+
+vi.mock('./api',()=>({api:vi.fn(),stream:vi.fn(),upload:vi.fn()}))
+beforeEach(()=>{
+ window.history.replaceState({},'','/')
+ vi.stubGlobal('matchMedia',()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))
+ vi.stubGlobal('ResizeObserver',class{observe(){} disconnect(){}})
+ HTMLDialogElement.prototype.showModal=function(){this.open=true}
+ HTMLDialogElement.prototype.close=function(){this.open=false}
+ vi.mocked(api).mockImplementation(async(path,method,data)=>{
+ if(path==='settings')return data||{theme:'light',use_model:true}
+ if(path==='threads'&&method==='POST')return {id:'current'}
+ if(path==='reports/demo')return {id:'demo',status:'ready',progress:100}
+ if(path==='reports')return [{id:'demo',name:'Annual.pdf',verified:1,status:'ready'}]
+ return []
+ })
+ vi.mocked(stream).mockImplementation(async(_,__,update)=>update('done',{role:'assistant',body:'Test result'}))
+})
+afterEach(()=>{cleanup();vi.clearAllMocks()})
+it('supports multiline drafts and Enter to send',async()=>{
+ const user=userEvent.setup()
+ render(<App/>)
+ await user.type(screen.getByLabelText('Ask FinQuery'),'one{Shift>}{Enter}{/Shift}two{Enter}')
+ await screen.findByText('Test result')
+ expect(stream).toHaveBeenCalledWith(expect.objectContaining({question:'one\ntwo'}),expect.anything(),expect.anything())
+})
+it('collapses and restores navigation',async()=>{
+ render(<App/>)
+ await userEvent.click(screen.getByLabelText('Collapse sidebar'))
+ await userEvent.click(screen.getByLabelText('Open sidebar'))
+ expect(document.querySelector('aside')?.hasAttribute('inert')).toBe(false)
+})
+it('persists appearance',async()=>{
+ render(<App/>)
+ await userEvent.click(screen.getByLabelText('Toggle theme'))
+ await waitFor(()=>expect(document.documentElement.dataset.theme).toBe('dark'))
+})
+it('can attach and remove a processed report',async()=>{
+ vi.mocked(upload).mockResolvedValue({id:'demo',name:'Annual.pdf',progress:0,pages:1,status:'processing',verified:0})
+ render(<App/>)
+ fireEvent.change(document.querySelector('input[type=file]')!,{target:{files:[new File(['x'],'Annual.pdf')]}})
+ await userEvent.click(await screen.findByLabelText('Remove attachment'))
+ expect(screen.queryByLabelText('Remove attachment')).toBeNull()
+})
+it('opens calculator and validates the requested operation',async()=>{
+ vi.mocked(api).mockImplementation(async(path)=>path==='calculations'?{'net profit margin':{fields:['profit','revenue'],formula:'profit divided by revenue'}}:path==='settings'?{theme:'light',use_model:true}:[])
+ render(<App/>)
+ await userEvent.click(screen.getByText('Calculator'))
+ expect(await screen.findByText('profit divided by revenue')).toBeTruthy()
+})

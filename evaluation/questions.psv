@@ -1,0 +1,61 @@
+category|question|prior|company|scope|year|expected|unit|pages|operands
+lookup|Give Infosys consolidated revenue from operations for FY 2024–25.||Infosys|consolidated|2025|162990|crore|31|162990
+lookup|Report standalone revenue of Infosys for FY24.||Infosys|standalone|2024|128933|crore|31|128933
+lookup|What was the TCS group consolidated turnover for FY2024?||TCS|consolidated|2024|240893|crore|182|240893
+lookup|Find Tata Consultancy Services standalone sales in FY25.||TCS|standalone|2025|214853|crore|254|214853
+lookup|What did Infosys disclose as consolidated profit after tax in FY25?||Infosys|consolidated|2025|26750|crore|31|26750
+lookup|TCS consolidated profit for the year FY 2025?||TCS|consolidated|2025|48797|crore|182|48797
+lookup|What was Infosys standalone net income for FY 2023-24?||Infosys|standalone|2024|27234|crore|31|27234
+lookup|How much total income did TCS report for FY24 on a standalone basis?||TCS|standalone|2024|209632|crore|254|209632
+lookup|Find Infosys consolidated FY24 assets.||Infosys|consolidated|2024|137814|crore|275|137814
+lookup|TCS standalone total assets at March 31, 2025?||TCS|standalone|2025|132788|crore|253|132788
+lookup|What were the consolidated current liabilities of Infosys in FY25?||Infosys|consolidated|2025|42850|crore|276|42850
+lookup|Give the total consolidated equity of TCS in FY24.||TCS|consolidated|2024|91319|crore|181|91319
+lookup|TCS FY2025 consolidated profit attributable to shareholders?||TCS|consolidated|2025|48553|crore|182|48553
+lookup|Infosys FY2024 standalone profit before tax?||Infosys|standalone|2024|35953|crore|31|35953
+lookup|Infosys consolidated total income in the year ended March 2025?||Infosys|consolidated|2025|166590|crore|31|166590
+calculation|How fast did Infosys consolidated revenue grow in FY25?||Infosys|consolidated|2025|6.06|%|31|153670,162990
+calculation|Calculate FY2025 TCS consolidated revenue growth.||TCS|consolidated|2025|5.99|%|182|240893,255324
+calculation|Find the FY2025 standalone sales growth of Infosys.||Infosys|standalone|2025|5.94|%|31|128933,136592
+calculation|How much did TCS standalone revenue increase in FY2025 in percent?||TCS|standalone|2025|6.17|%|254|202359,214853
+calculation|Find Infosys consolidated profit growth in FY25.||Infosys|consolidated|2025|1.91|%|31|26248,26750
+calculation|How much did TCS consolidated profit grow in FY2025?||TCS|consolidated|2025|5.85|%|182|46099,48797
+calculation|What was the FY2025 profit growth of Infosys standalone?||Infosys|standalone|2025|-6.12|%|31|27234,25568
+calculation|Compute standalone FY25 TCS profit growth.||TCS|standalone|2025|10.33|%|254|43559,48057
+calculation|Compute Infosys consolidated net profit margin for FY2025.||Infosys|consolidated|2025|16.41|%|31|26750,162990
+calculation|FY 2024–25 consolidated net margin for TCS?||TCS|consolidated|2025|19.11|%|182|48797,255324
+calculation|Calculate the standalone net profit margin for Infosys in FY25.||Infosys|standalone|2025|18.72|%|31|25568,136592
+calculation|Standalone net profit margin of TCS in FY 2025?||TCS|standalone|2025|22.37|%|254|48057,214853
+calculation|Compute the consolidated current ratio for Infosys at March 2025.||Infosys|consolidated|2025|2.27|×|275,276|97099,42850
+calculation|What was the current ratio of TCS consolidated FY25?||TCS|consolidated|2025|2.32|×|181|123011,53001
+calculation|Work out the FY25 Infosys standalone current ratio.||Infosys|standalone|2025|2.43|×|195,196|77168,31762
+definition|What does EBITDA mean?|||||interest,tax,depreciation,amorti|||
+definition|Describe compound interest.|||||interest,principal,accumulat|||
+definition|Define the balance sheet.|||||assets,liabilities,equity|||
+definition|Explain net profit margin.|||||profit,revenue,percent|||
+definition|What is inflation in simple terms?|||||price,purchasing power|||
+definition|What does EPS mean?|||||earning,share|||
+definition|What is diversification?|||||risk,invest|||
+definition|What is a bond?|||||debt,issuer|||
+definition|What is a dividend?|||||distribution,shareholder|||
+definition|Define the current ratio.|||||current assets,current liabilities|||
+followup|How fast did it grow?|Infosys consolidated revenue FY25|Infosys|consolidated|2025|6.06|%|31|153670,162990
+followup|And on a standalone basis?|Infosys FY25 consolidated revenue growth|Infosys|standalone|2025|5.94|%|31|128933,136592
+followup|What about FY24?|TCS standalone FY25 revenue|TCS|standalone|2024|202359|crore|254|202359
+followup|What about TCS?|Infosys FY25 consolidated assets|TCS|consolidated|2025|159629|crore|181|159629
+followup|And net profit?|TCS consolidated FY24 revenue|TCS|consolidated|2024|46099|crore|182|46099
+followup|Now consolidated.|Infosys standalone FY2024 assets|Infosys|consolidated|2024|137814|crore|275|137814
+followup|What was its net profit margin?|TCS standalone revenue FY25|TCS|standalone|2025|22.37|%|254|48057,214853
+followup|Did it grow?|TCS consolidated profit FY25|TCS|consolidated|2025|5.85|%|182|46099,48797
+followup|Compare it with TCS.|Infosys consolidated revenue FY25|TCS|consolidated|2025|255324|crore|182|255324
+followup|Show this as a chart.|Infosys FY25 standalone revenue|Infosys|standalone|2025|136592|crore|31|136592
+unsupported|Give me the FY2021 revenue of Infosys.|||||decline|||
+unsupported|How did Wipro perform in FY2025?|||||decline|||
+unsupported|Explain TCS quarterly revenue in Q3 FY25.|||||decline|||
+unsupported|What was the margin?|||||clarify|||
+unsupported|Show FY25 Infosys consolidated revenue in USD.|||||decline|||
+unsupported|Should I buy Infosys stock?|||||decline|||
+unsupported|Calculate the revenue growth of TCS in FY24.|||||decline|||
+unsupported|What is the live price of TCS?|||||decline|||
+unsupported|Which company grew faster?|||||clarify|||
+unsupported|Give me a guaranteed return on my investment.|||||decline|||

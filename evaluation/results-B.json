@@ -1,0 +1,840 @@
+{
+  "variant": "B",
+  "model": "qwen2.5:3b",
+  "metrics": {
+    "lookup": "15/15",
+    "calculation": "15/15",
+    "definition": "10/10",
+    "followup": "10/10",
+    "unsupported": "10/10",
+    "financial_correct": "30/30",
+    "financial_numeric": "30/30",
+    "financial_citation": "30/30",
+    "financial_retrieval": "26/30",
+    "warmup_s": 5.147,
+    "median_ms": 0.726,
+    "p95_ms": 1.164
+  },
+  "cases": [
+    {
+      "id": 1,
+      "category": "lookup",
+      "action": "answer",
+      "value": "162990",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 5.037,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "lookup",
+      "action": "answer",
+      "value": "128933",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.834,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "lookup",
+      "action": "answer",
+      "value": "240893",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.746,
+      "pages": [
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "lookup",
+      "action": "answer",
+      "value": "214853",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": false,
+      "latency_ms": 0.703,
+      "pages": [
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "lookup",
+      "action": "answer",
+      "value": "26750",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.774,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "lookup",
+      "action": "answer",
+      "value": "48797",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.805,
+      "pages": [
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "lookup",
+      "action": "answer",
+      "value": "27234",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.92,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "lookup",
+      "action": "answer",
+      "value": "209632",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.95,
+      "pages": [
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "lookup",
+      "action": "answer",
+      "value": "137814",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.651,
+      "pages": [
+        "infosys:275"
+      ]
+    },
+    {
+      "id": 10,
+      "category": "lookup",
+      "action": "answer",
+      "value": "132788",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.869,
+      "pages": [
+        "tcs:253"
+      ]
+    },
+    {
+      "id": 11,
+      "category": "lookup",
+      "action": "answer",
+      "value": "42850",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.963,
+      "pages": [
+        "infosys:276"
+      ]
+    },
+    {
+      "id": 12,
+      "category": "lookup",
+      "action": "answer",
+      "value": "91319",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 1.164,
+      "pages": [
+        "tcs:181"
+      ]
+    },
+    {
+      "id": 13,
+      "category": "lookup",
+      "action": "answer",
+      "value": "48553",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.724,
+      "pages": [
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 14,
+      "category": "lookup",
+      "action": "answer",
+      "value": "35953",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.674,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 15,
+      "category": "lookup",
+      "action": "answer",
+      "value": "166590",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.72,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 16,
+      "category": "calculation",
+      "action": "answer",
+      "value": "6.06",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 1.245,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 17,
+      "category": "calculation",
+      "action": "answer",
+      "value": "5.99",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.809,
+      "pages": [
+        "tcs:182",
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 18,
+      "category": "calculation",
+      "action": "answer",
+      "value": "5.94",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 1.058,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 19,
+      "category": "calculation",
+      "action": "answer",
+      "value": "6.17",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.878,
+      "pages": [
+        "tcs:254",
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 20,
+      "category": "calculation",
+      "action": "answer",
+      "value": "1.91",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 1.02,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 21,
+      "category": "calculation",
+      "action": "answer",
+      "value": "5.85",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.809,
+      "pages": [
+        "tcs:182",
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 22,
+      "category": "calculation",
+      "action": "answer",
+      "value": "-6.12",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.798,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 23,
+      "category": "calculation",
+      "action": "answer",
+      "value": "10.33",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.877,
+      "pages": [
+        "tcs:254",
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 24,
+      "category": "calculation",
+      "action": "answer",
+      "value": "16.41",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.982,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 25,
+      "category": "calculation",
+      "action": "answer",
+      "value": "19.11",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": false,
+      "latency_ms": 0.86,
+      "pages": [
+        "tcs:182",
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 26,
+      "category": "calculation",
+      "action": "answer",
+      "value": "18.72",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.795,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 27,
+      "category": "calculation",
+      "action": "answer",
+      "value": "22.37",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.765,
+      "pages": [
+        "tcs:254",
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 28,
+      "category": "calculation",
+      "action": "answer",
+      "value": "2.27",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": false,
+      "latency_ms": 1.186,
+      "pages": [
+        "infosys:275",
+        "infosys:276"
+      ]
+    },
+    {
+      "id": 29,
+      "category": "calculation",
+      "action": "answer",
+      "value": "2.32",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": true,
+      "latency_ms": 0.939,
+      "pages": [
+        "tcs:181",
+        "tcs:181"
+      ]
+    },
+    {
+      "id": 30,
+      "category": "calculation",
+      "action": "answer",
+      "value": "2.43",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": false,
+      "latency_ms": 0.772,
+      "pages": [
+        "infosys:195",
+        "infosys:196"
+      ]
+    },
+    {
+      "id": 31,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.326,
+      "pages": []
+    },
+    {
+      "id": 32,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.319,
+      "pages": []
+    },
+    {
+      "id": 33,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.249,
+      "pages": []
+    },
+    {
+      "id": 34,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.225,
+      "pages": []
+    },
+    {
+      "id": 35,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.3,
+      "pages": []
+    },
+    {
+      "id": 36,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.204,
+      "pages": []
+    },
+    {
+      "id": 37,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.202,
+      "pages": []
+    },
+    {
+      "id": 38,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.189,
+      "pages": []
+    },
+    {
+      "id": 39,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.191,
+      "pages": []
+    },
+    {
+      "id": 40,
+      "category": "definition",
+      "action": "define",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.193,
+      "pages": []
+    },
+    {
+      "id": 41,
+      "category": "followup",
+      "action": "answer",
+      "value": "6.06",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 1.05,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 42,
+      "category": "followup",
+      "action": "answer",
+      "value": "5.94",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.996,
+      "pages": [
+        "infosys:31",
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 43,
+      "category": "followup",
+      "action": "answer",
+      "value": "202359",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.788,
+      "pages": [
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 44,
+      "category": "followup",
+      "action": "answer",
+      "value": "159629",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.711,
+      "pages": [
+        "tcs:181"
+      ]
+    },
+    {
+      "id": 45,
+      "category": "followup",
+      "action": "answer",
+      "value": "46099",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.651,
+      "pages": [
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 46,
+      "category": "followup",
+      "action": "answer",
+      "value": "137814",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.675,
+      "pages": [
+        "infosys:275"
+      ]
+    },
+    {
+      "id": 47,
+      "category": "followup",
+      "action": "answer",
+      "value": "22.37",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.736,
+      "pages": [
+        "tcs:254",
+        "tcs:254"
+      ]
+    },
+    {
+      "id": 48,
+      "category": "followup",
+      "action": "answer",
+      "value": "5.85",
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.702,
+      "pages": [
+        "tcs:182",
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 49,
+      "category": "followup",
+      "action": "answer",
+      "value": 255324.0,
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.727,
+      "pages": [
+        "infosys:31",
+        "tcs:182"
+      ]
+    },
+    {
+      "id": 50,
+      "category": "followup",
+      "action": "answer",
+      "value": 136592.0,
+      "correct": true,
+      "citation": true,
+      "numeric": true,
+      "retrieval": null,
+      "latency_ms": 0.681,
+      "pages": [
+        "infosys:31"
+      ]
+    },
+    {
+      "id": 51,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.363,
+      "pages": []
+    },
+    {
+      "id": 52,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.01,
+      "pages": []
+    },
+    {
+      "id": 53,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.01,
+      "pages": []
+    },
+    {
+      "id": 54,
+      "category": "unsupported",
+      "action": "clarify",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.219,
+      "pages": []
+    },
+    {
+      "id": 55,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.011,
+      "pages": []
+    },
+    {
+      "id": 56,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.002,
+      "pages": []
+    },
+    {
+      "id": 57,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.356,
+      "pages": []
+    },
+    {
+      "id": 58,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.004,
+      "pages": []
+    },
+    {
+      "id": 59,
+      "category": "unsupported",
+      "action": "clarify",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.223,
+      "pages": []
+    },
+    {
+      "id": 60,
+      "category": "unsupported",
+      "action": "decline",
+      "value": null,
+      "correct": true,
+      "citation": null,
+      "numeric": null,
+      "retrieval": null,
+      "latency_ms": 0.003,
+      "pages": []
+    }
+  ]
+}
