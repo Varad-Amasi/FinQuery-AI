@@ -533,11 +533,16 @@ export default function App() {
     }
 
     if (isCalcCard) {
-      // Preserve every backend note, contradiction warning or report commentary paragraph.
+      // Preserve every backend note, total-interest summary, contradiction warning or commentary paragraph.
       const extraNotes = m.body
         .split(/\n\n+/)
-        .slice(2)
-        .filter(Boolean);
+        .slice(1)
+        .filter(
+          (p) =>
+            p &&
+            !/\b(?:was|is)\s+\*\*/.test(p) &&
+            !p.startsWith('**' + (m.calculations?.[0]?.company || '__NONE__')),
+        );
       return (
         <>
           {intro && <p className="fq-intro">{intro}</p>}

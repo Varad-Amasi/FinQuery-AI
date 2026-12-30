@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {
   ArrowUpRight,
   BookOpen,
@@ -326,6 +328,38 @@ export function ConceptCard({
   body: string;
   reference?: { name: string; url: string };
 }) {
+  const parts = body.split(/\n\n+/);
+  const isSingle = parts.length <= 3 && (parts[2] || '').startsWith('**Illustration**');
+  if (!isSingle) {
+    const title = (parts[0] || '').replaceAll('**', '').trim();
+    const rest = parts.slice(1).join('\n\n');
+    return (
+      <motion.div
+        className="fq-card fq-concept-card"
+        initial={{ opacity: 0, y: 12, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={SPRING}
+      >
+        <div className="fq-concept-head">
+          <span className="fq-concept-kicker">
+            <BookOpen /> Financial concepts
+          </span>
+          {reference && (
+            <a className="fq-ref-link" target="_blank" rel="noreferrer" href={reference.url}>
+              {reference.name}
+              <ArrowUpRight />
+            </a>
+          )}
+        </div>
+        <h3 className="fq-concept-term">{title}</h3>
+        <div className="prose fq-concept-multi">
+          <Markdown skipHtml remarkPlugins={[remarkGfm]}>
+            {rest}
+          </Markdown>
+        </div>
+      </motion.div>
+    );
+  }
   const { term, definition, example } = parseConcept(body);
   return (
     <motion.div
