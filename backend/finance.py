@@ -187,6 +187,16 @@ def calculate(name, inputs, scale="rupees", periods=None, currency="INR", scopes
                 subs = re.sub(r"\br\b", "(" + indian(rate, 8) + ")", subs)
                 if not rate:
                     subs = f"{indian(next(iter(values.values())))} {'÷' if name == 'emi' else '×'} {values['months']} (zero interest)"
+            if name == "emi":
+                principal_inr = values["principal"] * SCALES[scale]
+                total_payment = (
+                    (value * SCALES[scale] if unit == "money" and scale != "rupees" else value)
+                    * values["months"]
+                )
+                total_interest = total_payment - principal_inr
+                steps.append(
+                    f"Total payment = {indian(total_payment, 2)} INR · Total interest paid = {indian(total_interest, 2)} INR"
+                )
             if "growth" in name:
                 steps.append(
                     "Absolute change = "
@@ -243,10 +253,11 @@ def from_question(name, text):
     if re.search(r"[$€£]|\b(usd|eur|gbp|dollars?)\b", text, re.I):
         raise ValueError("Please supply all amounts in INR. I cannot verify a currency conversion.")
     fields = RULES[name][0]
+    cleaned = re.sub(r"\bfy\s*'?\d{2,4}(?:\s*-\s*\d{2,4})?\b", "", text.lower())
     matches = list(
         re.finditer(
             r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?:\s*(crores?|lakhs?|rupees?|years?|months?|%))?",
-            text.lower(),
+            cleaned,
         )
     )
     if len(matches) != len(fields):
