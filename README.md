@@ -54,6 +54,8 @@ Try **Explain EBITDA in simple terms**, **Compare Infosys and TCS net profit mar
 | [Dataset](DATASET.md) | Report links, provenance, checksums, scope and reproducibility |
 | [API](API.md) | Request and response contracts with examples |
 | [Testing](TESTING.md) | Automated tests, evaluation results and reproduction steps |
+| [Evaluation Report](evaluation/RESULTS.md) | Paired Variant A vs Variant B benchmark results and error analysis |
+| [Demo Guide](DEMO.md) | Three-to-five-minute professor demonstration script and talking points |
 | [Evaluation questions](evaluation/questions.psv) | Sixty cases with prior turns and expected answers |
 
 For frontend development, run the API using `.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`. In a second terminal run `npm run dev` inside `frontend`. Vite proxies /api to the local server. Rerun `npm run build` after UI changes to update the production app.

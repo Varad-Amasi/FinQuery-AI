@@ -41,3 +41,26 @@ Use `--variant B` for a repeat without Qwen or `--variant A` for the local gener
 - Definitions use a short required-term checklist. Equivalent paraphrases can fail. Follow-ups are scored against the linked target after one supplied prior turn. The comparison follow-up checks the second issuer. A chart request additionally requires a chart flag. Abstention accepts either a refusal or a clarification without a value.
 - Latencies are local engine times, including model inference where invoked. They exclude browser rendering, the chat stream’s pacing, separate retrieval probes, dataset preparation and the standalone warm-up request. The 95th percentile is nearest-rank. A model already loaded by Ollama can shorten warm-up.
 - These are project regression cases. Retrieval alias and filtering changes were tested against the same sheet, so the measurements are not an independent estimate of accuracy on unseen documents. Both systems have access to the same public reports and glossary. The comparison measures a combined architectural change and does not isolate the effect of any individual component.
+
+## Verified Results Summary
+
+Full breakdown and representative errors: [evaluation/RESULTS.md](evaluation/RESULTS.md) · [results-A.json](evaluation/results-A.json) · [results-B.json](evaluation/results-B.json).
+
+| Metric | Variant A (FTS5 + Qwen2.5:3b) | Variant B (Hybrid + Facts + Decimal) |
+|---|---:|---:|
+| Lookup / Calculation | 0/15 · 0/15 | 15/15 · 15/15 |
+| Definition / Follow-up / Unsupported | 8/10 · 0/10 · 6/10 | 10/10 · 10/10 · 10/10 |
+| Financial answer / numeric / citation | 0/30 · 0/30 · 0/30 | 30/30 · 30/30 · 30/30 |
+| Required-page retrieval @ 4 | 5/30 (16.67%) | 30/30 (100.00%) |
+| Succeeded / Failed | 59 / 1 | 60 / 0 |
+| Avg / Median / P95 latency (ms) | 991.55 / 941.51 / 1,605.76 | 0.83 / 0.86 / 1.21 |
+
+Formula-aware multi-query retrieval in `backend/retrieval.py` resolved the multi-page Infosys consolidated current-ratio miss (pages 275 and 276), raising retrieval from 29/30 (96.67%) to 30/30 (100.00%).
+
+### Live Ollama & GPU Check
+
+Verified on AMD Ryzen 9 8945HS + NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM):
+
+- `qwen2.5:3b` loaded **100% GPU** (`llamacpp`, `CONTEXT 4096`, `2.2 GB` VRAM reported by `ollama ps`; GPU memory rose from 1,088 MiB to 3,245 MiB).
+- `tests.live_model` (cold start including upload, MiniLM embedding, and live generation): **passed in 4.71 s**.
+- Warm live RAG generation: **0.94–1.01 s** (TCS summary RAG, Infosys risk RAG, EBITDA tutor prompt).
