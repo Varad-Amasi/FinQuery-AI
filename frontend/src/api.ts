@@ -112,8 +112,24 @@ export async function stream(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw Error((await res.json()).detail || 'Request failed');
+  if (!res.ok) {
+    const raw = await res.text();
+    let detail = `Request failed (${res.status})`;
+    try {
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (typeof parsed.detail === 'string') detail = parsed.detail;
+    } catch {
+      // Non-JSON error body; keep status-based message.
+    }
+    throw Error(detail);
+  }
   const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+  const handle = (line: string) => {
+    if (!line.trim()) return;
+    const e = JSON.parse(line);
+    if (e.type === 'error') throw Error(e.text);
+    update(e.type, e.message ?? e.text);
+  };
   let buffer = '';
   while (true) {
     const r = await reader.read();
@@ -121,11 +137,7 @@ export async function stream(
     buffer += r.value;
     const parts = buffer.split('\n');
     buffer = parts.pop()!;
-    for (const line of parts) {
-      if (!line) continue;
-      const e = JSON.parse(line);
-      if (e.type === 'error') throw Error(e.text);
-      update(e.type, e.message ?? e.text);
-    }
+    for (const line of parts) handle(line);
   }
+  handle(buffer);
 }

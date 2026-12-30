@@ -164,9 +164,13 @@ export default function App() {
   useEffect(() => {
     if (modal === 'Search chats') {
       let ok = true;
-      api<Thread[]>('threads?search=' + encodeURIComponent(search)).then((x) => {
-        if (ok) showResults(x);
-      });
+      api<Thread[]>('threads?search=' + encodeURIComponent(search))
+        .then((x) => {
+          if (ok) showResults(x);
+        })
+        .catch((e) => {
+          if (ok) warn(String(e));
+        });
       return () => {
         ok = false;
       };
@@ -204,12 +208,16 @@ export default function App() {
     panel('');
     context({});
     input.current?.focus();
-    if (id) await api('threads/' + id, 'PATCH', { report: value || null });
+    if (id) await api('threads/' + id, 'PATCH', { report: value || null }).catch((e) => warn(String(e)));
   };
   async function patch(t: Thread, v: Partial<Thread>) {
-    await api('threads/' + t.id, 'PATCH', v);
-    panel('');
-    await reload();
+    try {
+      await api('threads/' + t.id, 'PATCH', v);
+      panel('');
+      await reload();
+    } catch (e) {
+      warn(String(e));
+    }
   }
   async function submit(raw = draft, retry = false) {
     const question = raw.trim();
@@ -286,7 +294,7 @@ export default function App() {
       warn(String(e));
     } finally {
       showProgress(-1);
-      await reload();
+      reload().catch(() => {});
     }
   }
   const threadList = (list: Thread[], full = false) =>
@@ -577,7 +585,7 @@ export default function App() {
                           >
                             {copied === i ? <Check /> : <Copy />}
                           </Icon>
-                          {i === messages.length - 1 && (
+                          {i > 0 && i === messages.length - 1 && (
                             <Icon
                               label="Regenerate response"
                               onClick={() => submit(messages[i - 1].body, true)}
@@ -773,7 +781,12 @@ export default function App() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                patch(target, { title: String(new FormData(e.currentTarget).get('title')) });
+                const title = String(new FormData(e.currentTarget).get('title') || '').trim();
+                if (!title) {
+                  warn('Enter a chat title.');
+                  return;
+                }
+                patch(target, { title });
               }}
             >
               <input
@@ -792,10 +805,14 @@ export default function App() {
               <button
                 className="danger"
                 onClick={async () => {
-                  await api('threads/' + target.id, 'DELETE');
-                  if (id === target.id) go();
-                  panel('');
-                  reload();
+                  try {
+                    await api('threads/' + target.id, 'DELETE');
+                    if (id === target.id) go();
+                    panel('');
+                    await reload();
+                  } catch (e) {
+                    warn(String(e));
+                  }
                 }}
               >
                 Delete
@@ -811,11 +828,15 @@ export default function App() {
               <button
                 className="danger"
                 onClick={async () => {
-                  await api('reports/' + deleted.id, 'DELETE');
-                  panel('');
-                  reload();
-                  if (id) load(id);
-                  else if (report === deleted.id) select('');
+                  try {
+                    await api('reports/' + deleted.id, 'DELETE');
+                    panel('');
+                    await reload();
+                    if (id) await load(id);
+                    else if (report === deleted.id) select('');
+                  } catch (e) {
+                    warn(String(e));
+                  }
                 }}
               >
                 Delete

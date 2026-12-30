@@ -22,11 +22,9 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 def available():
     try:
-        return any(
-            m["name"] == MODEL
-            for m in httpx.get(HOST + "/api/tags", timeout=2, trust_env=False).json()["models"]
-        )
-    except (httpx.HTTPError, KeyError, ValueError):
+        data = httpx.get(HOST + "/api/tags", timeout=2, trust_env=False).json()
+        return any(m.get("name") == MODEL for m in (data.get("models") or []))
+    except (httpx.HTTPError, KeyError, ValueError, TypeError, AttributeError):
         return False
 
 
@@ -277,6 +275,8 @@ def generate(prompt, system, json_mode=True, stop=None):
         for line in response.iter_lines():
             if stop and stop.is_set():
                 return ""
+            if not line:
+                continue
             output += json.loads(line).get("response", "")
     return output
 

@@ -61,7 +61,7 @@ class Strict(BaseModel):
 
 
 class Thread(Strict):
-    title: str | None = Field(None, min_length=1, max_length=100)
+    title: str | None = Field(None, min_length=1, max_length=100, pattern=r"\S")
     saved: bool | None = None
     report: str | None = None
 
@@ -206,14 +206,22 @@ def upload(
 ):
     rid = uuid.uuid4().hex
     name = (file.filename or "").split("/")[-1].split("\\")[-1]
-    if not name.lower().endswith(".pdf") or file.file.read(5) != b"%PDF-":
+    magic = file.file.read(5)
+    if not name.lower().endswith(".pdf") or magic != b"%PDF-":
         raise HTTPException(422, "Choose a valid PDF with selectable text.")
-    if not file.size or file.size > LIMIT * 1024 * 1024:
+    max_bytes = LIMIT * 1024 * 1024
+    if file.size and file.size > max_bytes:
         raise HTTPException(413, f"PDFs must be under {LIMIT} MB.")
-    file.file.seek(0)
     path = HOME / f"{rid}.pdf"
     try:
-        path.write_bytes(file.file.read())
+        written = len(magic)
+        with path.open("wb") as out:
+            out.write(magic)
+            while chunk := file.file.read(1024 * 1024):
+                written += len(chunk)
+                if written > max_bytes:
+                    raise HTTPException(413, f"PDFs must be under {LIMIT} MB.")
+                out.write(chunk)
         with db() as q:
             checksum = digest(path)
             if one(q, "SELECT id FROM reports WHERE checksum=?", (checksum,)):
@@ -262,13 +270,16 @@ def page(rid: str, page: int):
 
 
 def invalidate(q, rid, reason):
-    for row in rows(
+    affected = rows(
         q,
-        "SELECT DISTINCT m.* FROM messages m JOIN citations c ON c.message=m.id WHERE c.report=?",
+        "SELECT DISTINCT m.id,m.thread FROM messages m JOIN citations c ON c.message=m.id WHERE c.report=?",
         (rid,),
-    ):
+    )
+    for row in affected:
         q("UPDATE messages SET payload='{}',body=? WHERE id=?", (reason, row["id"]))
         q("DELETE FROM calculations WHERE message=?", (row["id"],))
+    for tid in {row["thread"] for row in affected}:
+        q("UPDATE threads SET context='{}' WHERE id=?", (tid,))
     q("UPDATE threads SET context='{}' WHERE report=?", (rid,))
 
 

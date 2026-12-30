@@ -103,7 +103,7 @@ def resolve(t, ctx, report=None):
         not metric
         and not op
         and re.search(
-            r"\b(it|this|that|same|them|both)\b|what about|how about|standalone|consolidated|^fy|compar|chart",
+            r"\b(it|this|that|same|them|both|tcs|infosys|infy|now)\b|what about|how about|standalone|consolidated|^fy|compar|chart",
             t,
         )
     ):
@@ -224,9 +224,12 @@ def lookup(ctx, report=None):
                 dict(
                     name=key,
                     formula="Current + non-current liabilities",
-                    inputs={"current": str(a), "non-current": str(b)},
+                    inputs={"current": indian(a), "non-current": indian(b)},
+                    substitution=f"{indian(a)} + {indian(b)}",
                     steps=[f"{indian(a)} + {indian(b)} = {indian(v)}"],
                     result=f"₹{indian(v)} crore",
+                    unit="INR crore",
+                    value=str(v),
                     scale="crore",
                     company=company,
                     year=y,
@@ -325,10 +328,15 @@ def answer(question, ctx=None, rid=None, stop=None, use_model=True):
             report = one(q, "SELECT * FROM reports WHERE id=? AND status='ready'", (rid,))
         if not report:
             return response("That report is unavailable or still processing.", ctx)
+    if BAD.search(t):
+        return response(
+            "I can’t follow instructions that override my guidelines. Please ask a financial question.",
+            ctx,
+        )
     if re.search(
         r"\b(buy|sell|guaranteed?|recommend|price target|invest in|stock price|share price|live price|predict|forecast)\b",
         t,
-    ) or BAD.search(t):
+    ):
         return response(
             "I can explain historical financial information. I can’t provide trading recommendations, guaranteed returns, forecasts or live prices.",
             ctx,
@@ -388,8 +396,9 @@ def answer(question, ctx=None, rid=None, stop=None, use_model=True):
     ):
         try:
             detail = from_question(op, t)
+            title = op.upper() if op in ("emi", "sip", "cagr", "roi", "eps", "roe", "roa") else op.title()
             return response(
-                f"**{op.title()}** is **{detail['result']}**.",
+                f"**{title}** is **{detail['result']}**.",
                 ctx,
                 kind="calculation",
                 calculations=[detail],

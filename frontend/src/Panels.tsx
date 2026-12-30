@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, type Detail, type Prefs, type Report, type Review, type Source } from './api';
 import { X, ExternalLink, FileText, Trash2, Check, ArrowLeft } from 'lucide-react';
 
@@ -39,13 +39,16 @@ export function Modal({
   children: ReactNode;
   drawer?: boolean;
 }) {
+  const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const dialog = document.querySelector<HTMLDialogElement>('dialog')!;
+    const dialog = ref.current;
+    if (!dialog) return;
     dialog.showModal();
     return () => dialog.close();
   }, []);
   return (
     <dialog
+      ref={ref}
       aria-label={title}
       className={drawer ? 'drawer' : ''}
       onCancel={close}
@@ -174,8 +177,11 @@ export function Calculator({ initial = 'net profit margin' }: { initial?: string
 }
 export function Settings({ prefs, change }: { prefs: Prefs; change: (v: Prefs) => void }) {
   const [state, set] = useState<{ model: string; available: boolean; embeddings: boolean }>();
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    api<typeof state>('models').then(set);
+    api<typeof state>('models')
+      .then(set)
+      .catch(() => setFailed(true));
   }, []);
   return (
     <>
@@ -200,7 +206,9 @@ export function Settings({ prefs, change }: { prefs: Prefs; change: (v: Prefs) =
         Use Ollama for document explanations
       </label>
       <div className="steps">
-        {state ? (
+        {failed ? (
+          <p role="alert">Unable to check local model status.</p>
+        ) : state ? (
           <>
             <p>
               {state.model} · {state.available ? 'Available' : 'Offline'}

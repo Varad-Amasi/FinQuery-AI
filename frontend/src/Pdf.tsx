@@ -11,6 +11,10 @@ export default function Pdf({ source: s }: { source: Source }) {
     [error, setError] = useState('');
   const url = '/api/reports/' + s.report + '/pdf';
   useEffect(() => {
+    setPage(s.page);
+    setError('');
+  }, [s.report, s.page]);
+  useEffect(() => {
     let alive = true;
     const task = getDocument({ url });
     task.promise
