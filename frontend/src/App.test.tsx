@@ -2,6 +2,7 @@ import { render, screen, waitFor, cleanup, fireEvent } from '@testing-library/re
 import userEvent from '@testing-library/user-event';
 import { it, expect, vi, afterEach, beforeEach } from 'vitest';
 import App from './App';
+import { ComparisonSummary, MetricCard, QuickActions, formatDecimalIndian } from './Cards';
 import { api, stream, upload } from './api';
 
 vi.mock('./api', () => ({ api: vi.fn(), stream: vi.fn(), upload: vi.fn() }));
@@ -89,4 +90,54 @@ it('opens calculator and validates the requested operation', async () => {
   render(<App />);
   await userEvent.click(screen.getByText('Calculator'));
   expect(await screen.findByText('profit divided by revenue')).toBeTruthy();
+});
+it('prefers verified value over stale original text and handles Indian formatting', () => {
+  expect(formatDecimalIndian('162990')).toBe('1,62,990');
+  expect(formatDecimalIndian('-1234567.50')).toBe('-12,34,567.5');
+  expect(formatDecimalIndian('123456789012345678')).toBe('1,23,45,67,89,01,23,45,678');
+  render(
+    <MetricCard
+      source={{
+        report: 'custom',
+        page: 2,
+        name: 'Custom.pdf',
+        section: 'Results',
+        excerpt: 'Revenue 120',
+        metric: 'revenue',
+        original: '120',
+        value: '125',
+        unit: 'crore',
+        year: 2025,
+        scope: 'consolidated',
+        company: 'CustomCo',
+      }}
+      onOpenSource={() => {}}
+    />,
+  );
+  expect(screen.getByLabelText('₹125')).toBeTruthy();
+  expect(screen.queryByLabelText('₹120')).toBeNull();
+});
+it('uses pp for percentage comparison leads and hides issuer quick actions on uploads', () => {
+  render(
+    <>
+      <ComparisonSummary
+        label="Revenue growth"
+        unit="%"
+        points={[
+          { name: 'Infosys FY2025', value: 6.06 },
+          { name: 'TCS FY2025', value: 5.99 },
+        ]}
+      />
+      <QuickActions
+        message={{ role: 'assistant', kind: 'definition', body: '**EBITDA**\n\nDef.\n\n**Illustration** · Ex.' }}
+        disabled={false}
+        hasUploadedReport
+        onAsk={() => {}}
+        onOpenCalculator={() => {}}
+        onOpenSource={() => {}}
+      />
+    </>,
+  );
+  expect(screen.getByText(/leads by 0\.07 pp\./)).toBeTruthy();
+  expect(screen.queryByText(/Infosys FY25 overview/)).toBeNull();
 });

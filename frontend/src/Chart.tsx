@@ -5,6 +5,7 @@ import {
   LineChart,
   Line,
   CartesianGrid,
+  ReferenceLine,
   XAxis,
   YAxis,
   Tooltip,
@@ -15,6 +16,7 @@ import type { ChartData } from './api';
 export default function Chart({ data }: { data: ChartData }) {
   const Parent = data.line ? LineChart : BarChart;
   const maxVal = Math.max(...data.points.map((p) => p.value));
+  const hasNegative = data.points.some((p) => p.value < 0);
   const summaryText = data.points
     .map(
       (p) =>
@@ -35,6 +37,9 @@ export default function Chart({ data }: { data: ChartData }) {
       <ResponsiveContainer width="100%" height={235}>
         <Parent data={data.points} margin={{ right: 16, left: 4, top: 14, bottom: 4 }}>
           <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 4" />
+          {hasNegative && (
+            <ReferenceLine y={0} stroke="var(--muted)" strokeOpacity={0.45} strokeWidth={1.25} />
+          )}
           <XAxis
             dataKey="name"
             tick={{ fontSize: 12, fill: 'var(--muted)', fontWeight: 500 }}

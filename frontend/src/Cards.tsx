@@ -48,18 +48,50 @@ export function formatIndian(val: number, maxDecimals = 2) {
   return val.toLocaleString('en-IN', { maximumFractionDigits: maxDecimals });
 }
 
+export function formatDecimalIndian(raw?: string, maxDecimals = 2): string {
+  if (!raw) return '—';
+  const cleaned = raw.trim().replace(/,/g, '');
+  if (!/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? formatIndian(n, maxDecimals) : raw;
+  }
+  const neg = cleaned.startsWith('-');
+  const abs = neg ? cleaned.slice(1) : cleaned;
+  let [intPart, frac = ''] = abs.split('.');
+  if (frac && frac.length > maxDecimals) {
+    const n = Number(abs);
+    if (Number.isFinite(n)) return (neg ? '-' : '') + formatIndian(n, maxDecimals);
+  }
+  frac = frac.replace(/0+$/, '');
+  const tail = intPart.slice(-3);
+  let head = intPart.slice(0, -3);
+  let grouped = tail;
+  while (head.length > 0) {
+    grouped = head.slice(-2) + ',' + grouped;
+    head = head.slice(0, -2);
+  }
+  return (neg ? '-' : '') + grouped + (frac ? '.' + frac : '');
+}
+
 export function AnimatedNumber({ display, raw }: { display: string; raw?: string }) {
   const [text, setText] = useState(display);
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const numeric = raw ? Number(raw) : NaN;
-    if (reduced || !Number.isFinite(numeric) || numeric === 0 || Math.abs(numeric) > 1e12) {
+    if (
+      reduced ||
+      !Number.isFinite(numeric) ||
+      numeric === 0 ||
+      Math.abs(numeric) > 1e12 ||
+      /[()]/.test(display)
+    ) {
       setText(display);
       return;
     }
     const prefix = display.match(/^[^\d-]*/)?.[0] || '';
     const suffix = display.match(/[^\d]*$/)?.[0] || '';
+    const hasLeadingMinusBeforePrefix = display.startsWith('-') && prefix === '';
     const decMatch = display.replace(/,/g, '').match(/\.(\d+)/);
     const decimals = decMatch ? decMatch[1].length : 0;
     const duration = 380;
@@ -74,13 +106,15 @@ export function AnimatedNumber({ display, raw }: { display: string; raw?: string
         return;
       }
       const val = numeric * eased;
+      const body = Math.abs(val).toLocaleString('en-IN', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+      const sign = val < 0 ? '-' : '';
       setText(
-        prefix +
-          val.toLocaleString('en-IN', {
-            minimumFractionDigits: decimals,
-            maximumFractionDigits: decimals,
-          }) +
-          suffix,
+        hasLeadingMinusBeforePrefix
+          ? sign + body + suffix
+          : prefix + sign + body + suffix,
       );
       frame = requestAnimationFrame(tick);
     };
@@ -113,8 +147,10 @@ export function MetricCard({
   source: Source;
   onOpenSource: (s: Source) => void;
 }) {
-  const num = source.value ? Number(source.value) : NaN;
-  const display = source.original || (Number.isFinite(num) ? formatIndian(num, 2) : '—');
+  // Prefer the verified/corrected `value` over raw extracted `original` text.
+  const display = source.value
+    ? formatDecimalIndian(source.value, 2)
+    : source.original || '—';
   const label = (source.metric && METRIC_LABELS[source.metric]) || source.metric || 'Reported value';
   return (
     <motion.div
@@ -350,7 +386,7 @@ export function ComparisonSummary({
         <p className="fq-compare-verdict">
           {equal
             ? 'Both reported figures are equal.'
-            : `${top.name} leads by ${formatIndian(diff, 2)}${unit.startsWith('%') || unit === '×' || unit === 'pp' ? unit : ' ' + unit}.`}
+            : `${top.name} leads by ${formatIndian(diff, 2)}${unit === '%' ? ' pp' : unit === '×' || unit === 'pp' ? (unit === 'pp' ? ' pp' : unit) : ' ' + unit}.`}
         </p>
       </div>
       {!equal && (
@@ -369,12 +405,14 @@ export function QuickActions({
   onOpenCalculator,
   onOpenSource,
   disabled,
+  hasUploadedReport = false,
 }: {
   message: Message & { context?: Context };
   onAsk: (q: string) => void;
   onOpenCalculator: (formula: string) => void;
   onOpenSource: (s: Source) => void;
   disabled: boolean;
+  hasUploadedReport?: boolean;
 }) {
   const actions: { label: string; icon: typeof Columns2; onClick: () => void }[] = [];
   const ctx = message.context;
@@ -382,7 +420,12 @@ export function QuickActions({
   if (message.kind === 'verified' && ctx?.companies?.length) {
     const isSingle = ctx.companies.length === 1;
     const company = ctx.companies[0];
-    const other = company === 'Infosys' ? 'TCS' : company === 'TCS' ? 'Infosys' : null;
+    const other =
+      !hasUploadedReport && company === 'Infosys'
+        ? 'TCS'
+        : !hasUploadedReport && company === 'TCS'
+          ? 'Infosys'
+          : null;
     const year = ctx.years?.[0];
     const otherScope = ctx.scope === 'consolidated' ? 'standalone' : 'consolidated';
 
@@ -400,7 +443,7 @@ export function QuickActions({
         onClick: () => onAsk(`Compare it with ${other}.`),
       });
     }
-    if (ctx.scope) {
+    if (ctx.scope && !hasUploadedReport) {
       actions.push({
         label: `Switch to ${otherScope}`,
         icon: Layers,
@@ -445,18 +488,20 @@ export function QuickActions({
         onClick: () => onOpenCalculator(match[1]),
       });
     }
-    if (t.includes('ebitda') || t.includes('margin') || t.includes('ratio')) {
+    if (!hasUploadedReport && (t.includes('ebitda') || t.includes('margin') || t.includes('ratio'))) {
       actions.push({
         label: 'Compare Infosys & TCS margin',
         icon: Columns2,
         onClick: () => onAsk('Compare Infosys and TCS net profit margin for FY2025.'),
       });
     }
-    actions.push({
-      label: 'Infosys FY25 overview',
-      icon: TrendingUp,
-      onClick: () => onAsk("Analyse Infosys's financial performance."),
-    });
+    if (!hasUploadedReport) {
+      actions.push({
+        label: 'Infosys FY25 overview',
+        icon: TrendingUp,
+        onClick: () => onAsk("Analyse Infosys's financial performance."),
+      });
+    }
   } else if (message.kind === 'calculation' && message.calculations?.[0]) {
     const name = message.calculations[0].name;
     actions.push({

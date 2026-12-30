@@ -318,6 +318,7 @@ export default function App() {
   async function submit(raw = draft, retry = false) {
     const question = raw.trim();
     if (!question || busy || progress >= 0) return;
+    if (retry && messages.length < 2) return;
     const controller = new AbortController();
     abort.current = controller;
     warn('');
@@ -532,16 +533,20 @@ export default function App() {
     }
 
     if (isCalcCard) {
-      const calcNote = m.body.includes('Net margin uses total profit after tax')
-        ? 'Net margin uses total profit after tax divided by revenue from operations.'
-        : m.body.includes('verified rows alone do not establish')
-          ? m.body.split('\n\n').slice(1).join(' ')
-          : '';
+      // Preserve every backend note, contradiction warning or report commentary paragraph.
+      const extraNotes = m.body
+        .split(/\n\n+/)
+        .slice(2)
+        .filter(Boolean);
       return (
         <>
           {intro && <p className="fq-intro">{intro}</p>}
           <CalculationCard detail={m.calculations![0]} allDetails={m.calculations!} sources={m.sources} />
-          {calcNote && <p className="fq-footnote">{calcNote}</p>}
+          {extraNotes.map((note, idx) => (
+            <p key={idx} className="fq-footnote">
+              {note.replaceAll('**', '')}
+            </p>
+          ))}
         </>
       );
     }
@@ -556,6 +561,16 @@ export default function App() {
     }
 
     if (isComparison && m.chart) {
+      const blocks = m.body.split(/\n\n+/);
+      const tableOnly = blocks.filter((b) => b.trim().startsWith('|')).join('\n\n');
+      const trailingNotes = blocks
+        .slice(1)
+        .filter(
+          (b) =>
+            !b.trim().startsWith('|') &&
+            !b.includes('has the higher') &&
+            !b.includes('Both values are equal'),
+        );
       return (
         <>
           {intro && <p className="fq-intro">{intro}</p>}
@@ -572,33 +587,34 @@ export default function App() {
               scope={m.context?.scope}
               years={m.context?.years}
             />
-            <div className="prose fq-compare-table">
-              <Markdown
-                skipHtml
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  img: () => null,
-                  a: ({ children }) => <span>{children}</span>,
-                  p: () => null,
-                  table: ({ children }) => (
-                    <div className="overflow-x-auto">
-                      <table>{children}</table>
-                    </div>
-                  ),
-                }}
-              >
-                {m.body}
-              </Markdown>
-            </div>
-            {m.body.includes('Net margin uses total profit after tax') && (
-              <p className="fq-footnote">
-                Net margin uses total profit after tax divided by revenue from operations.
-              </p>
+            {tableOnly && (
+              <div className="prose fq-compare-table">
+                <Markdown
+                  skipHtml
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    img: () => null,
+                    a: ({ children }) => <span>{children}</span>,
+                    table: ({ children }) => (
+                      <div className="overflow-x-auto">
+                        <table>{children}</table>
+                      </div>
+                    ),
+                  }}
+                >
+                  {tableOnly}
+                </Markdown>
+              </div>
             )}
             <Suspense fallback={<div className="fq-chart-skeleton">Preparing chart…</div>}>
               <Chart data={m.chart} />
             </Suspense>
             {!!m.calculations?.length && <CalcDetails details={m.calculations} />}
+            {trailingNotes.map((note, idx) => (
+              <p key={idx} className="fq-footnote">
+                {note.replaceAll('**', '')}
+              </p>
+            ))}
           </motion.div>
         </>
       );
@@ -868,6 +884,7 @@ export default function App() {
                           <QuickActions
                             message={m}
                             disabled={!!busy}
+                            hasUploadedReport={Boolean(selected && !selected.url)}
                             onAsk={(q) => submit(q)}
                             onOpenCalculator={(f) => {
                               calculate(f);
