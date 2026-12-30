@@ -110,7 +110,9 @@ def test_upload(client):
     assert client.get(path + "/pdf").content.startswith(b"%PDF")
     r = client.get(path + "/pages/2").json()
     assert json.loads(r["tables_json"])[0]["rows"][1][1] == "120"
-    assert answer("What was FY25 revenue?", rid=rid)["kind"] == "clarify"
+    pre = answer("What was FY25 revenue?", rid=rid)
+    assert pre["kind"] == "extracted" and "120 crore" in pre["body"]
+    assert "unreviewed" in pre["body"].lower()
     for hit in retrieval.retrieve("How was food spoilage reduced?", rid):
         assert hit["report"] == rid
     assert retrieval.retrieve("How was spoilage reduced?", rid)[0]["page"] == 1
@@ -126,7 +128,8 @@ def test_upload(client):
     )
     assert client.patch("/api/facts/" + str(f["id"]), json=payload).status_code == 200
     tid = client.post("/api/threads", json={"report": rid}).json()["id"]
-    assert "₹120 crore" in ask(client, tid, "What was FY25 revenue?", report_ids=[rid])["body"]
+    reviewed_res = ask(client, tid, "What was FY25 revenue?", report_ids=[rid])
+    assert reviewed_res["kind"] == "verified" and "₹120 crore" in reviewed_res["body"]
     assert answer("TCS FY25 revenue", rid=rid)["kind"] == "clarify"
     assert client.delete(path).status_code == 200
     assert client.get(path + "/pdf").status_code == 404
@@ -352,3 +355,90 @@ def test_search_wildcard_escaping_and_why_dedupe(client, monkeypatch):
     res = ans.answer("Why did Infosys revenue grow in FY25?", use_model=True)
     keys = [(s.get("report"), s.get("page"), s.get("chunk"), s.get("fact")) for s in res["sources"]]
     assert len(keys) == len(set(keys))
+
+
+def test_dynamic_unseen_companies_million_and_crore(client):
+    from backend.documents import candidates, detect_company
+
+    # Insert two unseen uploaded annual reports directly into pages/reports (no manual review!).
+    def seed_report(rid, name, pages_data):
+        detected = detect_company([(b, []) for _, b in pages_data], {}, name)
+        with db() as q:
+            q(
+                "INSERT INTO reports(id,name,company,checksum,status,progress,pages) VALUES(?,?,?,?,'ready',100,?)",
+                (rid, name, detected, "chk-" + rid, len(pages_data)),
+            )
+            for pg, body in pages_data:
+                sec = body.splitlines()[0][:80]
+                q("INSERT INTO pages VALUES(?,?,?,?,'','')", (rid, pg, str(pg), sec))
+                q("UPDATE pages SET body=?, tables_json='[]' WHERE report=? AND page=?", (body, rid, pg))
+                candidates(q, rid, pg, body, detected, sec)
+        return detected
+
+    c1 = seed_report(
+        "unseen_hcl",
+        "HCLTech-Annual-Report.pdf",
+        [
+            (1, "About HCLTech\nHCLTech Limited Integrated Annual Report 2024-25"),
+            (
+                2,
+                "Consolidated Balance Sheet\n(₹ in millions)\nAs at March 31, 2025  March 31, 2024\n"
+                "Total current assets 500,000 450,000\nTOTAL ASSETS 900,000 820,000\n"
+                "Total current liabilities 250,000 225,000\nTOTAL LIABILITIES 350,000 320,000\nTOTAL EQUITY 550,000 500,000",
+            ),
+            (
+                3,
+                "Consolidated Statement of Profit and Loss\n(₹ in millions)\nYear ended March 31, 2025  March 31, 2024\n"
+                "Revenue from operations 1,200,000 1,100,000\nProfit for the year 180,000 160,000\n"
+                "Earnings per equity share\nBasic 66.20 58.90",
+            ),
+        ],
+    )
+    c2 = seed_report(
+        "unseen_atlas",
+        "Atlas-Motors-Annual.pdf",
+        [
+            (1, "About Atlas\nAtlas Motors Limited Annual Report 2024-25"),
+            (
+                2,
+                "Consolidated Statement of Profit and Loss\n(INR in crores)\nYear ended March 31, 2025  March 31, 2024\n"
+                "Revenue from operations 40,000 35,000\nProfit for the year 4,000 3,000",
+            ),
+        ],
+    )
+    assert c1 and "hcltech" in c1.lower()
+    assert c2 and "atlas" in c2.lower()
+
+    # Query unseen company #1 WITHOUT manual review & check follow-up memory + calculations.
+    r1 = answer(f"What was {c1}'s consolidated revenue in FY2025?")
+    assert r1["kind"] == "extracted" and "1,20,000 crore" in r1["body"] and r1["sources"][0]["page"] == 3
+    r2 = answer("What was its consolidated net profit?", r1["context"])
+    assert r2["kind"] == "extracted" and "18,000 crore" in r2["body"]
+    r3 = answer("Calculate its revenue growth.", r2["context"])
+    assert r3["kind"] == "extracted" and "9.09%" in r3["body"]
+    r4 = answer("Calculate its net profit margin.", r3["context"])
+    assert r4["kind"] == "extracted" and "15.00%" in r4["body"]
+    r5 = answer("Calculate its current ratio.", r4["context"])
+    assert r5["kind"] == "extracted" and "2.00×" in r5["body"]
+    r6 = answer("What was its basic earnings per share?", r5["context"])
+    assert r6["kind"] == "extracted" and "66.20" in r6["body"]
+    r7 = answer("Show its revenue trend using a bar chart.", r6["context"])
+    assert r7["chart"] and not r7["chart"]["line"] and len(r7["chart"]["points"]) == 2
+    r8 = answer("Summarise the company's financial performance.", r7["context"])
+    assert r8["kind"] == "extracted" and "1,20,000 crore" in r8["body"]
+
+    # Cross-company comparisons across unseen uploaded + reviewed bundled issuers.
+    r9 = answer(f"Compare {c1} and Infosys revenue for FY2025.")
+    assert r9["kind"] == "extracted" and "1,20,000" in r9["body"] and "1,62,990" in r9["body"]
+    r10 = answer(f"Compare {c1}, {c2} and Infosys revenue for FY2025.")
+    assert r10["kind"] == "extracted" and "40,000" in r10["body"] and len(r10["chart"]["points"]) == 3
+    r11 = answer("Show the exact source pages supporting your answer.", r10["context"])
+    assert "p. 3" in r11["body"] and "p. 2" in r11["body"] and "p. 31" in r11["body"]
+
+    # Reports endpoint exposes meaningful stage labels.
+    reps = {r["id"]: r for r in client.get("/api/reports").json()}
+    assert reps["unseen_hcl"]["stage"] == "Ready to chat"
+    assert reps["unseen_hcl"]["extracted"] > 0
+
+    for rid in ("unseen_hcl", "unseen_atlas"):
+        client.delete("/api/reports/" + rid)

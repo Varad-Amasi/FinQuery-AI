@@ -4,7 +4,13 @@ import re
 from decimal import ROUND_HALF_UP, DecimalException, localcontext
 from decimal import Decimal as D
 
-SCALES = {"rupees": 1, "lakh": 100000, "crore": 10000000}
+SCALES = {
+    "rupees": 1,
+    "lakh": 100000,
+    "million": 1000000,
+    "crore": 10000000,
+    "billion": 1000000000,
+}
 # Name, ordered operands, formula, output unit, implementation
 RULES = {}
 

@@ -25,7 +25,7 @@ def validate_response(
 
     # 1. Unsupported / safety guard: never return verified/fabricated figures.
     if is_unsupported:
-        if kind in ("verified", "calculation"):
+        if kind in ("verified", "extracted", "calculation"):
             issues.append("unsupported_returned_verified")
         if re.search(r"₹\s*\d", body) and kind != "clarify":
             issues.append("unsupported_numeric_claim")
@@ -39,14 +39,14 @@ def validate_response(
                 if stem not in low:
                     issues.append(f"missing_concept:{term}")
 
-    # 3. Every requested company must appear in verified comparisons.
-    if expected_companies and kind == "verified":
+    # 3. Every requested company must appear in verified/extracted comparisons.
+    if expected_companies and kind in ("verified", "extracted"):
         for comp in expected_companies:
             if comp.lower() not in low:
                 issues.append(f"missing_company:{comp}")
 
     # 4. Every requested metric must appear in multi-metric comparisons.
-    if expected_metrics and kind == "verified":
+    if expected_metrics and kind in ("verified", "extracted"):
         for metric in expected_metrics:
             key = metric.replace("owners profit", "attributable").replace("profit", "profit")
             tokens = [w for w in key.split() if len(w) >= 3]
@@ -59,8 +59,8 @@ def validate_response(
             issues.append("incomplete_calculation")
             break
 
-    # 6. Verified company responses must carry at least one verified citation.
-    if kind == "verified" and not sources:
+    # 6. Verified/extracted company responses must carry at least one citation.
+    if kind in ("verified", "extracted") and not sources:
         issues.append("missing_citation")
 
     return len(issues) == 0, issues

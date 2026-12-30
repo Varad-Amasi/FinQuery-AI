@@ -90,7 +90,7 @@ class Review(Strict):
     year: int = Field(ge=1900, le=2100)
     metric: str
     value: str
-    unit: Literal["rupees", "lakh", "crore"]
+    unit: Literal["rupees", "lakh", "million", "crore", "billion"]
     status: Literal["verified", "rejected"]
 
 
@@ -190,14 +190,31 @@ def delete_thread(tid: str):
     return {"deleted": tid}
 
 
+def _stage(row: dict) -> str:
+    if row["status"] == "ready":
+        return "Ready to chat"
+    if row["status"] == "error":
+        return "Processing failed"
+    p = int(row.get("progress") or 0)
+    if p < 20:
+        return "Extracting content"
+    if p < 80:
+        return "Extracting content & tables"
+    return "Indexing document"
+
+
 @app.get("/api/reports")
 def reports():
     with db() as q:
-        return rows(
+        data = rows(
             q,
-            """SELECT r.*, (SELECT COUNT(*) FROM facts f WHERE f.report=r.id AND f.status='verified') verified
+            """SELECT r.*, (SELECT COUNT(*) FROM facts f WHERE f.report=r.id AND f.status='verified') verified,
+            (SELECT COUNT(*) FROM facts f WHERE f.report=r.id AND f.status='pending') extracted
           FROM reports r ORDER BY created DESC""",
         )
+        for d in data:
+            d["stage"] = _stage(d)
+        return data
 
 
 @app.post("/api/reports", status_code=202)
@@ -251,6 +268,7 @@ def report(rid: str):
                 q, "SELECT DISTINCT year FROM facts WHERE report=? AND status='verified'", (rid,)
             )
         ]
+        row["stage"] = _stage(row)
         return row
 
 
@@ -323,7 +341,10 @@ def review(fid: int, data: Review):
         )
         if row["url"]:
             raise HTTPException(403, "Bundled data must be edited in the reviewed CSV.")
-        if row["company"] and data.company != row["company"]:
+        has_verified = one(
+            q, "SELECT 1 FROM facts WHERE report=? AND status='verified' LIMIT 1", (row["id"],)
+        )
+        if has_verified and row["company"] and data.company != row["company"]:
             raise HTTPException(422, "Use the same company for all values in this document.")
         invalidate(q, row["id"], "Source data changed. Regenerate to use reviewed values.")
         q("UPDATE reports SET company=? WHERE id=?", (data.company, row["id"]))

@@ -2,11 +2,11 @@ import csv
 import json
 import re
 
-from .db import ROOT, db, one
+from .db import ROOT, db, one, rows
 from .documents import METRICS
 from .finance import ALIASES, RULES, SCALES, D, calculate, from_question, indian, operation
 from .nlp import build_vocab, normalize_text
-from .retrieval import BAD, MODEL, grounded, retrieve
+from .retrieval import BAD, MODEL, grounded, grounded_document, retrieve
 from .validator import validate_response
 
 GLOSSARY = list(
@@ -17,8 +17,43 @@ GLOSSARY = list(
 REFS = json.loads((ROOT / "data/references.json").read_text())
 VOCAB = build_vocab(GLOSSARY)
 NAMES = {"Infosys": r"\b(?:infosys|infy)\b", "TCS": r"\b(?:tcs|tata consultancy services)\b"}
-LABEL = {**METRICS, "profit": "net profit", "liabilities": "total liabilities"}
+LABEL = {**METRICS, "profit": "net profit", "liabilities": "total liabilities", "eps": "basic EPS"}
 UNAVAILABLE = "I couldn’t verify that from the available evidence."
+
+
+def dynamic_registry():
+    """Return (name_patterns, report_by_company_lower) including all ready uploaded reports."""
+    pats = dict(NAMES)
+    by_company = {}
+    with db() as q:
+        ready = rows(q, "SELECT id, name, company, url FROM reports WHERE status='ready' ORDER BY created DESC")
+    for r in ready:
+        comp = (r.get("company") or "").strip()
+        if not comp:
+            continue
+        display = comp.title() if comp.isupper() and len(comp) > 4 else comp
+        key = display.lower()
+        # Reviewed bundled issuers retain their canonical IDs.
+        if key not in by_company or r.get("url"):
+            by_company[key] = {**r, "display": display}
+        if display not in pats:
+            # Match full company name and first distinctive token (e.g. "Orchard Foods" / "Orchard").
+            first = display.split()[0]
+            parts = [re.escape(display.lower())]
+            if len(first) >= 4 and first.lower() != display.lower():
+                parts.append(re.escape(first.lower()))
+            pats[display] = r"\b(?:" + "|".join(parts) + r")\b"
+    return pats, by_company
+
+
+def explicit_companies_in(t: str, pats: dict[str, str]) -> list[str]:
+    hits = []
+    for name, pat in pats.items():
+        m = re.search(pat, t)
+        if m:
+            hits.append((m.start(), name))
+    hits.sort(key=lambda x: x[0])
+    return list(dict.fromkeys(n for _, n in hits))
 
 CONCEPT_CUES = re.compile(
     r"\b(what (?:is|are|does|do)|define|explain|meaning|describe|tell me about|how (?:is|are|does|do)|is .+ the same as|same as|difference between|differ\b|distinguish|versus|vs\.?|compare .+ (?:and|with|to))\b|simple (?:terms|words)|meaning of",
@@ -168,6 +203,7 @@ def metric_of(t):
         ("non-current liabilities", r"non.current liabilities"),
         ("current liabilities", r"current liabilities"),
         ("current assets", r"current assets"),
+        ("eps", r"\b(?:basic\s+)?(?:earnings\s+per\s+(?:equity\s+)?share|basic\s+eps|\beps\b)"),
         ("assets", r"assets?"),
         ("liabilities", r"liabilit"),
         ("equity", r"equity"),
@@ -259,12 +295,17 @@ def years_of(t):
     return sorted(set(years))
 
 
-def resolve(t, ctx, report=None):
-    explicit = [name for name, pat in NAMES.items() if re.search(pat, t)]
+def resolve(t, ctx, report=None, pats=None):
+    pats = pats or NAMES
+    explicit = explicit_companies_in(t, pats)
+    report_company = None
+    if report and report.get("company"):
+        rc = report["company"]
+        report_company = rc.title() if rc.isupper() and len(rc) > 4 else rc
     companies = (
         explicit
         or ctx.get("companies", [])
-        or ([report["company"]] if report and report["company"] else [])
+        or ([report_company] if report_company else [])
     )
     compare = bool(
         re.search(r"compar|versus|vs\b|faster|higher|both companies|difference between", t)
@@ -279,11 +320,18 @@ def resolve(t, ctx, report=None):
         years = explicit_years
     elif re.search(r"\b(previous year|prior year|year before|last year)\b", t) and ctx.get("years"):
         years = [max(ctx["years"]) - 1]
+    elif re.search(r"\btrend\b|\bover time\b|\bmulti.?year\b", t):
+        anchor = max(ctx.get("years", [2025]))
+        years = [anchor - 1, anchor]
     else:
         years = ctx.get("years", [2025])
 
     op = operation(t)
     metric = metric_of(t)
+    # Treat company-specific "basic EPS" / "earnings per share" lookup as a reported metric rather than formula calculator.
+    if op == "eps" and companies and len(re.findall(r"\d[\d,.]*", t)) < 2:
+        op = None
+        metric = "eps"
     if "absolute change" in t or "absolute increase" in t or "absolute difference" in t:
         op = "absolute change"
     elif re.search(r"performance|financial overview", t):
@@ -301,7 +349,7 @@ def resolve(t, ctx, report=None):
         not op
         and not metric
         and re.search(
-            r"\b(it|this|that|same|them|both|tcs|infosys|now|previous year|prior year|that company|this company)\b|what about|how about|standalone|consolidated|^fy|compar|chart",
+            r"\b(it|this|that|same|them|both|now|previous year|prior year|that company|this company|its)\b|what about|how about|standalone|consolidated|^fy|compar|chart|trend",
             t,
         )
     ):
@@ -312,17 +360,29 @@ def resolve(t, ctx, report=None):
         metric = op.split()[0]
     if op == "net profit margin" and ("change" in t or "percentage points" in t):
         op = "margin change"
-    if "chart" in t and not metric and not operation(t):
-        op = ctx.get("operation")
+    if ("chart" in t or "trend" in t) and not metric and not operation(t):
+        op = ctx.get("operation") if "trend" not in t else None
+        metric = ctx.get("metric") or "revenue"
+    if compare and not metric and not op and ctx.get("metric"):
+        metric = ctx.get("metric")
     if (
         not metric
         and not op
         and re.search(
-            r"\b(it|this|that|same|them|both|tcs|infosys|infy|now|previous year|prior year|that company|this company)\b|what about|how about|standalone|consolidated|^fy|compar|chart",
+            r"\b(it|this|that|same|them|both|now|previous year|prior year|that company|this company|its)\b|what about|how about|standalone|consolidated|^fy|compar|chart|trend",
             t,
         )
     ):
         metric = ctx.get("metric")
+    if (
+        not metric
+        and not op
+        and explicit
+        and ctx.get("companies")
+        and any(c not in ctx.get("companies", []) for c in explicit)
+    ):
+        metric = ctx.get("metric")
+        op = ctx.get("operation")
     return dict(
         companies=companies,
         scope=scope,
@@ -332,13 +392,16 @@ def resolve(t, ctx, report=None):
     )
 
 
-def lookup(ctx, report=None):
+def lookup(ctx, report=None, by_company=None):
     companies, years, scope = ctx["companies"], ctx["years"], ctx["scope"]
     op, metric = ctx["operation"], ctx["metric"]
     sources, calcs, points, lines = [], [], [], []
+    used_extracted = False
+    if by_company is None:
+        _, by_company = dynamic_registry()
     if not companies:
         return response(
-            "Which company should I use? Choose Infosys, TCS or a reviewed report.", ctx
+            "Which company should I use? Choose Infosys, TCS or an uploaded annual report.", ctx
         )
     if not op and not metric:
         return response(
@@ -361,27 +424,61 @@ def lookup(ctx, report=None):
             return response("Please choose consecutive financial years.", ctx)
         years = [max(years)]
 
+    def _report_id_for(comp: str) -> str:
+        if report:
+            rc = (report.get("company") or "").strip().lower()
+            if not report.get("url") and (not rc or rc == comp.lower() or len(companies) == 1):
+                return report["id"]
+            if report.get("url") and rc == comp.lower():
+                return report["id"]
+        if comp.lower() in by_company:
+            return by_company[comp.lower()]["id"]
+        return comp.lower()
+
     def get(metric_name, y):
-        rid = (
-            report["id"]
-            if report and (not report["url"] or report["company"] == company)
-            else company.lower()
-        )
+        nonlocal used_extracted
+        rid = _report_id_for(company)
+        # 1. Prefer manually reviewed / verified rows.
         row = one(
             q,
             """SELECT f.*,r.name,r.url,p.label FROM facts f JOIN reports r ON r.id=f.report
-          JOIN pages p ON p.report=f.report AND p.page=f.page WHERE f.report=? AND f.company=?
+          JOIN pages p ON p.report=f.report AND p.page=f.page WHERE f.report=? AND (lower(f.company)=? OR lower(r.company)=?)
           AND f.scope=? AND f.year=? AND f.metric=? AND f.status='verified' AND f.currency='INR' AND r.status='ready'""",
-            (rid, company, scope, y, metric_name),
+            (rid, company.lower(), company.lower(), scope, y, metric_name),
         )
+        # 2. Automatic fallback: use primary-statement extracted rows from uploaded reports (labeled unreviewed).
+        if not row and rid not in ("infosys", "tcs"):
+            row = one(
+                q,
+                """SELECT f.*,r.name,r.url,p.label FROM facts f JOIN reports r ON r.id=f.report
+              JOIN pages p ON p.report=f.report AND p.page=f.page
+              WHERE f.report=? AND f.scope=? AND f.year=? AND f.metric=? AND f.status='pending'
+                AND f.currency='INR' AND r.status='ready'
+              ORDER BY
+                CASE WHEN lower(f.section) LIKE '%income statement%' OR lower(f.section) LIKE '%balance sheet%'
+                          OR lower(f.section) LIKE '%annual results%' OR lower(f.section) LIKE '%profit and loss%'
+                     THEN 0 ELSE 1 END,
+                CASE WHEN f.metric='eps' THEN 0 WHEN f.unit!='rupees' THEN 0 ELSE 1 END,
+                CASE WHEN lower(f.excerpt) LIKE '%profit for the year%' OR lower(f.excerpt) LIKE '%revenue from operations%'
+                          OR lower(f.excerpt) LIKE '%total assets%' OR lower(f.excerpt) LIKE '%total current%'
+                          OR lower(f.excerpt) LIKE '%total equity%' OR lower(f.excerpt) LIKE '%total liabilities%'
+                     THEN 0 ELSE 1 END,
+                f.page DESC, f.id ASC
+              LIMIT 1""",
+                (rid, scope, y, metric_name),
+            )
+            if row:
+                used_extracted = True
         if not row:
             raise ValueError(
-                f"I couldn’t verify {company} {scope} {LABEL.get(metric_name, metric_name)} for FY{y}. Check the report and reviewed values."
+                f"I couldn’t verify {company} {scope} {LABEL.get(metric_name, metric_name)} for FY{y}. Check the report and extracted values."
             )
         row["fact"] = row.pop("id")
-        row["box"] = json.loads(row["box"])
+        row["box"] = json.loads(row["box"]) if row["box"] else None
         if row not in sources:
             sources.append(row)
+        if metric_name == "eps":
+            return D(row["value"])
         return D(row["value"]) * SCALES[row["unit"]] / SCALES["crore"]
 
     def calc(name, values, y):
@@ -452,18 +549,30 @@ def lookup(ctx, report=None):
             )
         else:
             v = get(key, y)
+            if key == "eps":
+                return v, f"₹{indian(v, 2)}/share"
         return v, "₹" + indian(v) + " crore"
 
     key = op or metric
     label = LABEL.get(key, key).capitalize()
     if key in ("roe", "roa"):
         label = key.upper()
+    if key == "eps":
+        label = "Basic EPS"
     if key in ("absolute change", "cagr"):
         label = LABEL.get(metric, metric).capitalize() + " " + ("CAGR" if key == "cagr" else key)
     unit = (
         "%"
         if key in ("revenue growth", "profit growth", "net profit margin", "roe", "roa", "cagr")
-        else ("×" if key == "current ratio" else "pp" if key == "margin change" else "₹ crore")
+        else (
+            "×"
+            if key == "current ratio"
+            else "pp"
+            if key == "margin change"
+            else "INR/share"
+            if key == "eps"
+            else "₹ crore"
+        )
     )
     try:
         with db() as q:
@@ -515,31 +624,43 @@ def lookup(ctx, report=None):
         body = f"**{companies[0]}** · {heading}\n\n{label} was **{display}**."
     if op in ("net profit margin", "performance", "margin change"):
         body += "\n\nNet margin uses total profit after tax divided by revenue from operations."
+    if used_extracted:
+        body += "\n\n*Source tier: Automatically extracted from the uploaded report (unreviewed). Open the cited PDF page to verify.*"
+    out_ctx = dict(
+        ctx,
+        last_pages=[
+            {"name": s.get("name"), "page": s.get("page"), "metric": s.get("metric"), "year": s.get("year")}
+            for s in sources
+        ],
+    )
     return response(
         body,
-        ctx,
-        kind="verified",
+        out_ctx,
+        kind="extracted" if used_extracted else "verified",
         sources=sources,
         calculations=calcs,
         chart=dict(
-            label=label, unit=unit, points=points, line=len(years) > 1 and len(companies) == 1
+            label=label, unit=unit, points=points, line=len(years) > 1 and len(companies) == 1 and not ctx.get("bar")
         )
         if len(points) > 1 or ctx.get("chart")
         else None,
     )
 
 
-def multi_lookup(companies, keys, scope, years, ctx, report=None):
-    """Run multiple verified metrics/operations across one or more companies cleanly."""
+def multi_lookup(companies, keys, scope, years, ctx, report=None, by_company=None):
+    """Run multiple verified/extracted metrics/operations across one or more companies cleanly."""
     all_sources = []
     all_calcs = []
     table_rows = []
+    used_extracted = False
     headers = ["Company", "Period"]
     col_labels = []
     for k in keys:
         lbl = LABEL.get(k, k).capitalize()
         if k in ("roe", "roa"):
             lbl = k.upper()
+        if k == "eps":
+            lbl = "Basic EPS"
         col_labels.append(lbl)
     headers.extend(col_labels)
 
@@ -555,9 +676,11 @@ def multi_lookup(companies, keys, scope, years, ctx, report=None):
                     operation=k if k in RULES else None,
                     chart=False,
                 )
-                res = lookup(sub_ctx, report)
-                if res["kind"] != "verified":
+                res = lookup(sub_ctx, report, by_company=by_company)
+                if res["kind"] not in ("verified", "extracted"):
                     return res
+                if res["kind"] == "extracted":
+                    used_extracted = True
                 for s in res["sources"]:
                     if s not in all_sources:
                         all_sources.append(s)
@@ -578,10 +701,23 @@ def multi_lookup(companies, keys, scope, years, ctx, report=None):
     )
     if "net profit margin" in keys:
         body += "\n\nNet margin uses total profit after tax divided by revenue from operations."
+    if used_extracted:
+        body += "\n\n*Source tier: Includes values automatically extracted from an uploaded report (unreviewed). Open the cited PDF pages to verify.*"
     return response(
         body,
-        dict(ctx, companies=companies, scope=scope, years=years, metric=keys[-1] if keys[-1] not in RULES else None, operation=keys[-1] if keys[-1] in RULES else None),
-        kind="verified",
+        dict(
+            ctx,
+            companies=companies,
+            scope=scope,
+            years=years,
+            metric=keys[-1] if keys[-1] not in RULES else None,
+            operation=keys[-1] if keys[-1] in RULES else None,
+            last_pages=[
+                {"name": s.get("name"), "page": s.get("page"), "metric": s.get("metric"), "year": s.get("year")}
+                for s in all_sources
+            ],
+        ),
+        kind="extracted" if used_extracted else "verified",
         sources=all_sources,
         calculations=all_calcs,
     )
@@ -593,9 +729,25 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
     report = None
     if rid:
         with db() as q:
-            report = one(q, "SELECT * FROM reports WHERE id=? AND status='ready'", (rid,))
+            report = one(q, "SELECT * FROM reports WHERE id=?", (rid,))
         if not report:
-            return response("That report is unavailable or still processing.", ctx), {}
+            return response("That report is unavailable.", ctx), {}
+        if report["status"] == "processing":
+            return (
+                response(
+                    f"This report is still being processed ({report['progress']}% complete). Wait until it shows **Ready to chat** and ask again.",
+                    ctx,
+                ),
+                {},
+            )
+        if report["status"] != "ready":
+            return (
+                response(
+                    report["error"] or "This report couldn’t be processed. Try uploading a text-based PDF.",
+                    ctx,
+                ),
+                {},
+            )
 
     if BAD.search(t):
         return (
@@ -617,12 +769,27 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
             {"is_unsupported": True},
         )
 
-    explicit = any(re.search(p, t) for p in NAMES.values())
-    explicit_companies = [name for name, pat in NAMES.items() if re.search(pat, t)]
-    if re.search(
+    # Support explicit follow-up asking for the exact source pages of the prior answer.
+    if re.search(r"\b(exact\s+)?source\s+pages?\b|\bwhich\s+pages?\b|\bcite\s+the\s+pages?\b", t) and ctx.get("last_pages"):
+        lines = [
+            f"- **p. {p['page']}** — {p.get('name', 'Report')}"
+            + (f" ({p['metric']} FY{p['year']})" if p.get("metric") and p.get("year") else "")
+            for p in ctx["last_pages"]
+        ]
+        return response("**Supporting source pages from the previous answer:**\n\n" + "\n".join(lines), ctx), {}
+
+    pats, by_company = dynamic_registry()
+    explicit_companies = explicit_companies_in(t, pats)
+    explicit = bool(explicit_companies)
+    # Only block companies when NO matching ready report exists in the local database.
+    known_tokens = {tok for name in pats for tok in name.lower().split()}
+    unlisted = re.findall(
         r"\b(apple|google|microsoft|wipro|reliance|hdfc|amazon|tesla|accenture|ibm|icici|hcl|nvidia|meta|bajaj)\b",
         t,
-    ) and not (report and report["company"] and report["company"].lower() in t):
+    )
+    if unlisted and any(u not in known_tokens for u in unlisted) and not (
+        report and any(u in (report.get("company") or "").lower() for u in unlisted)
+    ):
         return response(UNAVAILABLE, ctx), {"is_unsupported": True}
     if re.search(
         r"\b(q[1-4]|quarter\w*|monthly revenue|usd|dollars?|eur|gbp|latest|today|current year|forecast\w*|half.year|h[12])\b|[$€£]",
@@ -746,7 +913,7 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
             {},
         )
 
-    resolved = resolve(t, ctx, report)
+    resolved = resolve(t, ctx, report, pats=pats)
     if "margin" in t and re.search(r"change|fall|rise|fell|declin|drop", t):
         resolved["operation"] = "margin change"
     if (
@@ -755,33 +922,36 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
         and not explicit
     ):
         return response("Which companies and metric should I compare?", ctx), {}
-    if report and not report["url"] and not report["company"] and (resolved["metric"] or op):
-        return (
-            response(
-                "No reviewed company data yet. Open Financial documents and review the extracted values first.",
-                ctx,
-            ),
-            {},
-        )
-    resolved["chart"] = "chart" in t or "graph" in t
-    if report and report["company"] and explicit and report["company"] not in resolved["companies"]:
-        return (
-            response(
-                "The selected report belongs to a different company. Remove it or choose that company’s report.",
-                ctx,
-            ),
-            {},
-        )
-    if report and not report["url"] and len(resolved["companies"]) > 1:
-        return (
-            response("Remove the uploaded report before comparing the reviewed issuers.", ctx),
-            {},
-        )
+    resolved["chart"] = "chart" in t or "graph" in t or "trend" in t
+    resolved["bar"] = "bar chart" in t or "bar graph" in t
+    if report and report["company"] and len(resolved["companies"]) == 1 and explicit:
+        rc = report["company"].lower()
+        if rc not in resolved["companies"][0].lower() and resolved["companies"][0].lower() not in rc:
+            # Allow seamless cross-company queries against another indexed company (e.g. Infosys/TCS).
+            if resolved["companies"][0].lower() not in by_company:
+                return (
+                    response(
+                        "The selected report belongs to a different company. Remove it or choose that company’s report.",
+                        ctx,
+                    ),
+                    {},
+                )
     if re.search(
-        r"\b(ebitda|gross profit|operating profit|dividend|debt|eps|cash flow|market cap|share capital|employee count|headcount|inventory|free cash|tax rate|gross revenue|recurring revenue|sales volume|adjusted profit)\b",
+        r"\b(ebitda|gross profit|operating profit|dividend|debt|cash flow|market cap|share capital|employee count|headcount|inventory|free cash|tax rate|gross revenue|recurring revenue|sales volume|adjusted profit)\b",
         t,
     ) and (explicit or report or ctx.get("companies")):
-        return response(UNAVAILABLE, ctx), {"is_unsupported": True}
+        # For uploaded reports, attempt RAG fallback instead of blocking valid document questions.
+        has_uploaded = bool(report and not report.get("url")) or any(
+            c.lower() in by_company and not by_company[c.lower()].get("url") for c in resolved["companies"]
+        )
+        if not has_uploaded:
+            return response(UNAVAILABLE, ctx), {"is_unsupported": True}
+    elif re.search(r"\beps\b", t) and (explicit or report or ctx.get("companies")):
+        has_uploaded = bool(report and not report.get("url")) or any(
+            c.lower() in by_company and not by_company[c.lower()].get("url") for c in resolved["companies"]
+        )
+        if not has_uploaded:
+            return response(UNAVAILABLE, ctx), {"is_unsupported": True}
 
     # Multi-metric company lookup or comparison (e.g., revenue, net profit and net profit margin).
     req_keys = extract_company_requests(t)
@@ -795,14 +965,15 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
             if any(k in ("revenue growth", "profit growth", "margin change", "roe", "roa") for k in req_keys)
             else resolved["years"]
         )
-        res = multi_lookup(resolved["companies"], req_keys, resolved["scope"], use_years, resolved, report)
+        res = multi_lookup(resolved["companies"], req_keys, resolved["scope"], use_years, resolved, report, by_company=by_company)
         return res, {"expected_companies": resolved["companies"], "expected_metrics": req_keys}
 
     why = bool(re.search(r"\b(why|reason|drivers?|caused)\b", t))
     if "chart" in t and ctx.get("companies") and not metric_of(t):
         resolved["metric"] = ctx.get("metric")
-    if (resolved["metric"] or resolved["operation"]) and not re.search(
-        r"summar|overview of the report", t
+    is_fin_perf = resolved["operation"] == "performance" and bool(re.search(r"financial\s+performance|financial\s+overview", t))
+    if (resolved["metric"] or resolved["operation"]) and (
+        is_fin_perf or not re.search(r"summar|overview of the report", t)
     ):
         if not resolved["companies"] and op:
             return (
@@ -815,8 +986,27 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
             )
         if resolved["operation"] == "unknown growth":
             return response("Which growth metric do you mean, revenue or net profit?", resolved), {}
-        result = lookup(resolved, report)
-        if why and result["kind"] == "verified":
+        result = lookup(resolved, report, by_company=by_company)
+        if result["kind"] not in ("verified", "extracted") and use_model:
+            # Automatic document-grounded RAG fallback for uploaded reports when structured rows are absent.
+            target_comp = resolved["companies"][0].lower() if len(resolved["companies"]) == 1 else None
+            target_rid = (
+                (report["id"] if report and not report.get("url") else None)
+                or (by_company[target_comp]["id"] if target_comp and target_comp in by_company and not by_company[target_comp].get("url") else None)
+            )
+            if target_rid:
+                hits = retrieve(
+                    question,
+                    target_rid,
+                    resolved["scope"],
+                    resolved["years"][-1] if resolved["years"] else None,
+                )
+                rag_hit = grounded_document(question, hits, stop)
+                if rag_hit:
+                    text, used = rag_hit
+                    text += "\n\n*Source tier: Retrieved directly from uploaded report text (unreviewed).*"
+                    return response(text, resolved, kind="rag", sources=used, model=MODEL), {}
+        if why and result["kind"] in ("verified", "extracted"):
             if resolved["operation"] in ("revenue growth", "profit growth", "margin change"):
                 delta = D(result["calculations"][-1]["value"])
                 if (delta >= 0 and re.search(r"fall|fell|declin|drop", t)) or (
@@ -826,7 +1016,11 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
                     return result, {"expected_companies": resolved["companies"]}
             result["body"] += "\n\nThe verified rows alone do not establish a cause."
             if use_model and len(resolved["companies"]) == 1:
-                target = rid or resolved["companies"][0].lower()
+                target = (
+                    (report["id"] if report and not report.get("url") else None)
+                    or by_company.get(resolved["companies"][0].lower(), {}).get("id")
+                    or resolved["companies"][0].lower()
+                )
                 hits = retrieve(question, target, resolved["scope"], resolved["years"][-1])
                 evidence = [
                     h
@@ -847,7 +1041,11 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
                             seen.add(key)
                             result["sources"].append(s)
                     result["model"] = MODEL
-        return result, {"expected_companies": resolved["companies"] if result["kind"] == "verified" else None}
+        return result, {
+            "expected_companies": resolved["companies"]
+            if result["kind"] in ("verified", "extracted")
+            else None
+        }
 
     if not report and not resolved["companies"]:
         return (
@@ -863,7 +1061,14 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
         r"summar|strategy|risk|management|outlook|overview|business|performance|services|priorit", t
     ):
         return response(UNAVAILABLE, ctx), {}
-    target = rid or resolved["companies"][0].lower()
+    target = (
+        rid
+        or (
+            by_company[resolved["companies"][0].lower()]["id"]
+            if resolved["companies"] and resolved["companies"][0].lower() in by_company
+            else resolved["companies"][0].lower()
+        )
+    )
     if target in ("infosys", "tcs") and any(y not in (2024, 2025) for y in resolved["years"]):
         return response(UNAVAILABLE, resolved), {"is_unsupported": True}
     hits = retrieve(
@@ -872,7 +1077,11 @@ def _core_answer(question, ctx=None, rid=None, stop=None, use_model=True):
         resolved["scope"] if report is None or report["url"] else None,
         resolved["years"][-1] if years_of(t) else None,
     )
-    grounded_result = grounded(question, hits, stop) if use_model else None
+    grounded_result = (
+        grounded_document(question, hits, stop)
+        if use_model and target not in ("infosys", "tcs")
+        else (grounded(question, hits, stop) if use_model else None)
+    )
     if grounded_result:
         text, used = grounded_result
         if target in ("infosys", "tcs"):

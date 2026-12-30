@@ -6,9 +6,11 @@ export type Report = {
   url?: string;
   pages: number;
   status: string;
+  stage?: string;
   error?: string;
   progress: number;
   verified: number;
+  extracted?: number;
 };
 export type Source = {
   report: string;

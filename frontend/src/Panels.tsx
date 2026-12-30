@@ -147,7 +147,9 @@ export function Calculator({ initial = 'net profit margin' }: { initial?: string
             <select name="scale">
               <option>rupees</option>
               <option>lakh</option>
+              <option>million</option>
               <option>crore</option>
+              <option>billion</option>
             </select>
           </label>
           <div className="grid grid-cols-2 gap-x-3">
@@ -239,6 +241,7 @@ const metrics = [
   'current liabilities',
   'non-current liabilities',
   'liabilities',
+  'eps',
 ];
 export function Documents({
   docs,
@@ -366,7 +369,9 @@ export function Documents({
                     <select name="unit" defaultValue={f.unit}>
                       <option>rupees</option>
                       <option>lakh</option>
+                      <option>million</option>
                       <option>crore</option>
+                      <option>billion</option>
                     </select>
                   </label>
                 </div>
@@ -401,10 +406,12 @@ export function Documents({
                 {d.pages} pages ·{' '}
                 {d.error ||
                   (d.status !== 'ready'
-                    ? d.progress + '%'
+                    ? `${d.stage || 'Processing'} · ${d.progress}%`
                     : d.verified
-                      ? d.verified + ' verified values'
-                      : 'Text only')}
+                      ? `Ready to chat · ${d.verified} reviewed values`
+                      : d.extracted
+                        ? `Ready to chat · ${d.extracted} extracted (unreviewed)`
+                        : 'Ready to chat · Text only')}
               </p>
             </div>
             <Icon

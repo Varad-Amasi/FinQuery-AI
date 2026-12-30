@@ -30,6 +30,7 @@ const METRIC_LABELS: Record<string, string> = {
   'current liabilities': 'Total current liabilities',
   'non-current liabilities': 'Total non-current liabilities',
   liabilities: 'Total liabilities',
+  eps: 'Basic EPS',
 };
 
 const ACRONYMS: Record<string, string> = {
@@ -131,6 +132,11 @@ export function AnimatedNumber({ display, raw }: { display: string; raw?: string
 export function introLine(m: Message): string | null {
   if (m.kind === 'definition') return 'Plain English, no textbook fluff.';
   if (m.kind === 'calculation') return 'Crunched the exact numbers for you.';
+  if (m.kind === 'extracted') {
+    if (m.chart && m.chart.points.length >= 2) return 'Comparing extracted report data side by side.';
+    if (m.calculations?.length) return 'Calculated from your uploaded report — check the source page.';
+    return 'Extracted directly from your uploaded report (unreviewed).';
+  }
   if (m.kind === 'verified') {
     if (m.chart && m.chart.points.length >= 2) return 'Time to put these numbers head-to-head.';
     if (m.calculations?.length) return 'Here is what the math actually says.';
@@ -141,12 +147,16 @@ export function introLine(m: Message): string | null {
 
 export function MetricCard({
   source,
+  tier = 'verified',
   onOpenSource,
 }: {
   source: Source;
+  tier?: 'verified' | 'extracted';
   onOpenSource: (s: Source) => void;
 }) {
   // Prefer verified/corrected `value` over raw extracted `original`.
+  const isEps = source.metric === 'eps';
+  const unitText = isEps ? 'INR/share' : source.unit || 'crore';
   const display = source.value ? formatDecimalIndian(source.value, 2) : source.original || '—';
   const label = (source.metric && METRIC_LABELS[source.metric]) || source.metric || 'Reported value';
   return (
@@ -159,6 +169,7 @@ export function MetricCard({
       <div className="fq-metric-ribbon">
         <span className="fq-ribbon-label">{label}</span>
         <div className="fq-tags">
+          {tier === 'extracted' && <span className="fq-stamp">Extracted · unreviewed</span>}
           {source.scope && <span className="fq-stamp">{source.scope}</span>}
           {source.year && <span className="fq-stamp fq-stamp-ink">FY{source.year}</span>}
         </div>
@@ -168,7 +179,7 @@ export function MetricCard({
           <span className="fq-display-value">
             <AnimatedNumber display={`₹${display}`} raw={source.value} />
           </span>{' '}
-          <span className="fq-unit">{source.unit || 'crore'}</span>
+          <span className="fq-unit">{unitText}</span>
         </div>
         <div className="fq-card-foot">
           <span className="fq-company-name">{source.company || source.name}</span>
@@ -396,10 +407,12 @@ export function CalculationCard({
   detail,
   allDetails,
   sources,
+  tier = 'verified',
 }: {
   detail: Detail;
   allDetails: Detail[];
   sources?: Source[];
+  tier?: 'verified' | 'extracted';
 }) {
   const [liveDetail, setLiveDetail] = useState<Detail>(detail);
   useEffect(() => setLiveDetail(detail), [detail]);
@@ -435,6 +448,7 @@ export function CalculationCard({
             {formatTitle(active.name)}
           </span>
           <div className="fq-tags">
+            {tier === 'extracted' && <span className="fq-stamp-hero">Extracted · unreviewed</span>}
             {scope && <span className="fq-stamp-hero">{scope}</span>}
             {years.length > 0 && (
               <span className="fq-stamp-hero">
@@ -721,7 +735,7 @@ export function QuickActions({
   const actions: { label: string; icon: typeof Columns2; onClick: () => void }[] = [];
   const ctx = message.context;
 
-  if (message.kind === 'verified' && ctx?.companies?.length) {
+  if ((message.kind === 'verified' || message.kind === 'extracted') && ctx?.companies?.length) {
     const isSingle = ctx.companies.length === 1;
     const company = ctx.companies[0];
     const other =

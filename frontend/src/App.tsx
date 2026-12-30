@@ -148,6 +148,7 @@ export default function App() {
   const [error, warn] = useState('');
   const [busy, status] = useState('');
   const [progress, showProgress] = useState(-1);
+  const [uploadStage, setUploadStage] = useState('');
   const [down, showDown] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [source, preview] = useState<Source>();
@@ -430,21 +431,26 @@ export default function App() {
     if (!f) return;
     warn('');
     showProgress(0);
+    setUploadStage('Uploading…');
     panel('');
     try {
       let d = await upload(f, showProgress);
+      setUploadStage('Extracting content…');
       while (d.status === 'processing') {
         await new Promise((r) => setTimeout(r, 500));
         d = await api('reports/' + d.id);
+        setUploadStage(d.stage ? d.stage + '…' : 'Extracting content…');
         showProgress(20 + Math.floor(d.progress * 0.8));
       }
       if (d.status !== 'ready')
         throw Error(d.error || "This report couldn't be processed. Try uploading a text-based PDF.");
+      setUploadStage('Ready to chat');
       await choose(d);
     } catch (e) {
       warn(formatFriendlyError(String(e)));
     } finally {
       showProgress(-1);
+      setUploadStage('');
       reload().catch(() => {});
     }
   }
@@ -560,7 +566,7 @@ export default function App() {
     const intro = !isStreaming ? introLine(m) : null;
     const isMetric =
       !isStreaming &&
-      m.kind === 'verified' &&
+      (m.kind === 'verified' || m.kind === 'extracted') &&
       !m.chart &&
       (!m.calculations || m.calculations.length === 0) &&
       m.sources &&
@@ -575,7 +581,11 @@ export default function App() {
       return (
         <>
           {intro && <p className="fq-intro">{intro}</p>}
-          <MetricCard source={m.sources![0]} onOpenSource={sourceLink} />
+          <MetricCard
+            source={m.sources![0]}
+            tier={m.kind === 'extracted' ? 'extracted' : 'verified'}
+            onOpenSource={sourceLink}
+          />
         </>
       );
     }
@@ -593,10 +603,15 @@ export default function App() {
       return (
         <>
           {intro && <p className="fq-intro">{intro}</p>}
-          <CalculationCard detail={m.calculations![0]} allDetails={m.calculations!} sources={m.sources} />
+          <CalculationCard
+            detail={m.calculations![0]}
+            allDetails={m.calculations!}
+            sources={m.sources}
+            tier={m.kind === 'extracted' ? 'extracted' : 'verified'}
+          />
           {extraNotes.map((note, idx) => (
             <p key={idx} className="fq-footnote">
-              {note.replaceAll('**', '')}
+              {note.replaceAll('**', '').replaceAll('*', '')}
             </p>
           ))}
         </>
@@ -664,7 +679,7 @@ export default function App() {
             {!!m.calculations?.length && <CalcDetails details={m.calculations} />}
             {trailingNotes.map((note, idx) => (
               <p key={idx} className="fq-footnote">
-                {note.replaceAll('**', '')}
+                {note.replaceAll('**', '').replaceAll('*', '')}
               </p>
             ))}
           </motion.div>
@@ -1079,7 +1094,7 @@ export default function App() {
                     role="status"
                     className="upload-progress"
                   >
-                    <span>Processing PDF · {progress}%</span>
+                    <span>{uploadStage || 'Processing PDF'} · {progress}%</span>
                     <progress value={progress} max="100" />
                   </motion.div>
                 )}
