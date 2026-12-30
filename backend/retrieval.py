@@ -103,50 +103,24 @@ def terms(s):
     return {t for t in re.findall("[a-z0-9]{2,}", s.lower()) if t not in STOP}
 
 
-def retrieve(question, report=None, scope=None, year=None, hybrid=True):
-    query_text = re.sub(r"\b(?:sales|turnover)\b", "revenue from operations", question.lower())
-    query_text = re.sub(r"\bfy\s*(\d\d)\b", r"FY20\1", query_text)
-    inputs = {
-        "net profit margin": "profit after tax revenue from operations",
-        "current ratio": "total current assets total current liabilities",
-        "profit growth": "profit after tax",
-        "revenue growth": "revenue from operations",
-    }
-    op = operation(question)
-    if op in inputs:
-        query_text += " " + inputs[op]
-    tokens = sorted(terms(query_text))[:40]
-    summary = bool(re.search(r"summar|overview|highlights", question, re.I))
-    if summary:
-        tokens = ["strategy", "performance", "business", "highlights", "growth", "priorities"]
-        query_text = (
-            "Business operations and financial performance highlights, strategy and priorities"
-        )
+FORMULA_INPUTS = {
+    "net profit margin": ["profit after tax", "revenue from operations"],
+    "gross profit margin": ["gross profit", "revenue from operations"],
+    "operating profit margin": ["operating profit", "revenue from operations"],
+    "current ratio": ["total current assets", "total current liabilities"],
+    "quick ratio": ["total current assets", "inventories", "total current liabilities"],
+    "debt to equity": ["total debt borrowings", "total equity"],
+    "roe": ["profit after tax", "total equity"],
+    "roa": ["profit after tax", "total assets"],
+    "profit growth": ["profit after tax"],
+    "revenue growth": ["revenue from operations"],
+}
+
+
+def _rank_candidates(candidates, where, params, query_text, tokens, summary, hybrid):
     query = " OR ".join('"' + t + '"' for t in tokens)
-    where = " WHERE r.status='ready' AND (? IS NULL OR r.id=?)"
-    params = (report, report)
-    if report in ("infosys", "tcs") and (summary or "strategy" in query_text):
-        # Avoid chart captions, blank notes and the annual report cover.
-        where += " AND length(c.body) >= 250"
-    if scope:
-        other = "standalone" if scope == "consolidated" else "consolidated"
-        where += " AND (lower(p.section) NOT LIKE ? OR lower(p.section) LIKE ?) AND (lower(c.body) NOT LIKE ? OR lower(c.body) LIKE ?)"
-        params += (f"%{other}%", f"%{scope}%", f"%{other}%", f"%{scope}%")
-    if year:
-        where += (
-            " AND (c.body LIKE ? OR c.body LIKE ? OR (p.body LIKE ? AND c.body NOT LIKE '% FY20%'))"
-        )
-        params += ("%" + str(year) + "%", "%FY" + str(year)[-2:] + "%", "%" + str(year) + "%")
     join = " FROM chunks c JOIN reports r ON r.id=c.report JOIN pages p ON p.report=c.report AND p.page=c.page "
     with db() as q:
-        candidates = rows(
-            q,
-            "SELECT c.id,c.report,c.page,c.body excerpt,r.name,r.company,p.section,e.vector"
-            + join
-            + "LEFT JOIN embeddings e ON c.id=e.chunk AND e.model=?"
-            + where,
-            (VERSION, *params),
-        )
         keyword = (
             rows(
                 q,
@@ -174,14 +148,112 @@ def retrieve(question, report=None, scope=None, year=None, hybrid=True):
         add([vectors[i][0] for i in np.argsort(-cos)[:10] if cos[i] >= 0.32])
     if summary and not scores:
         add([c["id"] for c in candidates[:10]])
+    return [
+        item
+        for item in sorted(candidates, key=lambda d: -scores[d["id"]])
+        if scores[item["id"]] and not BAD.search(item["excerpt"])
+    ]
+
+
+def _format_hit(item):
+    out = {k: v for k, v in item.items() if k not in ("vector", "id")}
+    out["chunk"] = item["id"]
+    return out
+
+
+def retrieve(question, report=None, scope=None, year=None, hybrid=True):
+    query_text = re.sub(r"\b(?:sales|turnover)\b", "revenue from operations", question.lower())
+    query_text = re.sub(r"\bfy\s*(\d\d)\b", r"FY20\1", query_text)
+    op = operation(question)
+    summary = bool(re.search(r"summar|overview|highlights", question, re.I))
+    if summary:
+        tokens = ["strategy", "performance", "business", "highlights", "growth", "priorities"]
+        query_text = (
+            "Business operations and financial performance highlights, strategy and priorities"
+        )
+    else:
+        combined = query_text
+        if op in FORMULA_INPUTS:
+            combined += " " + " ".join(FORMULA_INPUTS[op])
+        tokens = sorted(terms(combined))[:40]
+    where = " WHERE r.status='ready' AND (? IS NULL OR r.id=?)"
+    params = (report, report)
+    if report in ("infosys", "tcs") and (summary or "strategy" in query_text):
+        # Avoid chart captions, blank notes and the annual report cover.
+        where += " AND length(c.body) >= 250"
+    if scope:
+        other = "standalone" if scope == "consolidated" else "consolidated"
+        where += " AND (lower(p.section) NOT LIKE ? OR lower(p.section) LIKE ?) AND (lower(c.body) NOT LIKE ? OR lower(c.body) LIKE ?)"
+        params += (f"%{other}%", f"%{scope}%", f"%{other}%", f"%{scope}%")
+    if year:
+        where += (
+            " AND (c.body LIKE ? OR c.body LIKE ? OR (p.body LIKE ? AND c.body NOT LIKE '% FY20%'))"
+        )
+        params += ("%" + str(year) + "%", "%FY" + str(year)[-2:] + "%", "%" + str(year) + "%")
+    join = " FROM chunks c JOIN reports r ON r.id=c.report JOIN pages p ON p.report=c.report AND p.page=c.page "
+    with db() as q:
+        candidates = rows(
+            q,
+            "SELECT c.id,c.report,c.page,c.body excerpt,r.name,r.company,p.section,e.vector"
+            + join
+            + "LEFT JOIN embeddings e ON c.id=e.chunk AND e.model=?"
+            + where,
+            (VERSION, *params),
+        )
+    if not summary and op in FORMULA_INPUTS and len(FORMULA_INPUTS[op]) > 1:
+        context_terms = [
+            p
+            for p in (
+                report or "",
+                scope or "",
+                f"FY{year}" if year else "",
+            )
+            if p
+        ]
+        # Independently retrieve evidence for each required formula input, then merge round-robin.
+        ranked_lists = []
+        for component in FORMULA_INPUTS[op]:
+            sub_query = " ".join([*context_terms, component]).strip()
+            sub_tokens = sorted(terms(sub_query))[:40]
+            ranked_lists.append(
+                _rank_candidates(candidates, where, params, sub_query, sub_tokens, False, hybrid)
+            )
+        ranked_lists.append(
+            _rank_candidates(candidates, where, params, query_text, tokens, False, hybrid)
+        )
+        hits = []
+        seen_pages = set()
+        seen_excerpts = set()
+        # First pass: prefer one top distinct (report, page) per required input component.
+        for lst in ranked_lists[:-1]:
+            for item in lst:
+                page_key = (item["report"], item["page"])
+                if page_key not in seen_pages and item["excerpt"] not in seen_excerpts:
+                    hits.append(_format_hit(item))
+                    seen_pages.add(page_key)
+                    seen_excerpts.add(item["excerpt"])
+                    break
+                if len(hits) == 4:
+                    break
+            if len(hits) == 4:
+                return hits
+        # Second pass: fill remaining slots with best distinct excerpts across component and combined lists.
+        for depth in range(max((len(lst) for lst in ranked_lists), default=0)):
+            for lst in ranked_lists:
+                if depth < len(lst):
+                    item = lst[depth]
+                    if item["excerpt"] not in seen_excerpts:
+                        hits.append(_format_hit(item))
+                        seen_excerpts.add(item["excerpt"])
+                        if len(hits) == 4:
+                            return hits
+        return hits
+
+    ranked = _rank_candidates(candidates, where, params, query_text, tokens, summary, hybrid)
     hits = []
-    for item in sorted(candidates, key=lambda d: -scores[d["id"]]):
-        if not scores[item["id"]] or BAD.search(item["excerpt"]):
-            continue
-        item.pop("vector")
-        item["chunk"] = item.pop("id")
+    for item in ranked:
         if all(item["excerpt"] != h["excerpt"] for h in hits):
-            hits.append(item)
+            hits.append(_format_hit(item))
         if len(hits) == 4:
             break
     return hits

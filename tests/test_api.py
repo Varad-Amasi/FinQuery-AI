@@ -176,6 +176,20 @@ def test_public_retrieval():
     assert len({h["excerpt"] for h in hits}) == len(hits)
     assert any(h["page"] == 31 for h in hits)
     assert not retrieval.retrieve("revenue", "tcs", year=2099)
+    cr = retrieval.retrieve(
+        "Compute the consolidated current ratio for Infosys at March 2025.",
+        "infosys",
+        "consolidated",
+        2025,
+    )
+    assert {h["page"] for h in cr} >= {275, 276}
+    cr_sa = retrieval.retrieve(
+        "Work out the FY25 Infosys standalone current ratio.",
+        "infosys",
+        "standalone",
+        2025,
+    )
+    assert {h["page"] for h in cr_sa} >= {195, 196}
 
 
 def test_stop_after_commit(client):
