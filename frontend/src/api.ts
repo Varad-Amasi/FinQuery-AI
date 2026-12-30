@@ -66,12 +66,20 @@ export async function api<T>(path: string, method = 'GET', data?: unknown): Prom
     headers: form ? {} : { 'Content-Type': 'application/json' },
     body: form ? data : JSON.stringify(data),
   });
-  const result = await res.json();
+  const raw = await res.text();
+  let result: { detail?: string | { msg?: string }[] } = {};
+  try {
+    result = raw ? JSON.parse(raw) : {};
+  } catch {
+    if (!res.ok) throw Error(`Request failed (${res.status}). Check the local server.`);
+  }
   if (!res.ok)
     throw Error(
-      typeof result.detail === 'string' ? result.detail : result.detail?.[0]?.msg || 'Invalid request',
+      typeof result.detail === 'string'
+        ? result.detail
+        : result.detail?.[0]?.msg || `Request failed (${res.status})`,
     );
-  return result;
+  return result as T;
 }
 export function upload(file: File, progress: (n: number) => void): Promise<Report> {
   return new Promise((resolve, reject) => {

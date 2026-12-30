@@ -416,7 +416,7 @@ footer,
   overflow-y: auto;
   overflow-anchor: none;
   flex: 1;
-  padding: 26px 0 10px;
+  padding: 26px 0 38px;
   scrollbar-width: thin;
 }
 .bubble {
@@ -544,6 +544,7 @@ dialog {
   margin: auto;
   color: var(--ink);
   background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 19px;
   box-shadow: 0 10px 60px #0002;
   max-height: 90dvh;
