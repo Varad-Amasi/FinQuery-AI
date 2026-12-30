@@ -48,6 +48,9 @@ em{font-style:normal;color:var(--accent)}
 .composer:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 textarea{display:block;width:100%;outline:none;resize:none;padding:1px 3px;line-height:1.55;min-height:47px;margin-bottom:11px}
 .welcome textarea{min-height:59px}
+.conversation:not(.welcome) .composer{padding:11px 14px 10px}
+.conversation:not(.welcome) textarea{min-height:31px;margin-bottom:4px}
+.conversation:not(.welcome) .send{height:34px;width:34px}
 textarea::placeholder{color:var(--muted);opacity:.88}
 .tool,.secondary{gap:6px;border:1px solid var(--line);border-radius:20px;font-size:13px;padding:6px 12px;color:var(--muted);font-weight:490}
 .tool svg,.chip svg,.prompts svg{width:16px;height:16px}

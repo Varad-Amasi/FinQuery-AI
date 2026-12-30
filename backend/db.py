@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
-HOME = ROOT / os.getenv("FINQUERY_HOME", ".local/workspace")
+HOME = ROOT / os.getenv("FINQUERY_HOME", ".local/data")
 HOME.mkdir(exist_ok=True, parents=True)
 engine = create_engine(f"sqlite:///{HOME / 'finance.sqlite'}", connect_args={"timeout":30})
 
@@ -38,3 +38,4 @@ def init():
 
 if __name__ == "__main__":
     init()
+

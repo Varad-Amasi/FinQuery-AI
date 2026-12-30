@@ -55,7 +55,7 @@ def resolve(t,ctx,report=None):
     elif re.search(r"\bgro(?:w|wn|wth|ws)\b|grew|increase|decline|yoy|faster",t) and op!="cagr":
         base=metric or ctx.get("metric")
         op=base+" growth" if base in ("revenue","profit") else "unknown growth"
-    elif not op and not metric:
+    elif not op and not metric and re.search(r"\b(it|this|that|same|them|both|tcs|infosys)\b|what about|how about|standalone|consolidated|^fy|compar|chart",t):
         op=ctx.get("operation")
     elif not op and metric and compare and len(explicit)==1 and metric==ctx.get("metric"):
         op=ctx.get("operation")
@@ -181,7 +181,7 @@ def answer(question,ctx=None,rid=None,stop=None,use_model=True):
     explicit=any(re.search(p,t) for p in NAMES.values())
     if re.search(r"\b(apple|google|microsoft|wipro|reliance|hdfc|amazon|tesla|accenture|ibm|icici|hcl|nvidia|meta|bajaj)\b",t) and not (report and report["company"] and report["company"].lower() in t):
         return response(UNAVAILABLE,ctx)
-    if re.search(r"\b(q[1-4]|quarter\w*|monthly revenue|usd|dollars?|eur|gbp|latest|today|current year|forecast\w*)\b|[$€£]",t):
+    if re.search(r"\b(q[1-4]|quarter\w*|monthly revenue|usd|dollars?|eur|gbp|latest|today|current year|forecast\w*|half.year|h[12])\b|[$€£]",t):
         return response(UNAVAILABLE+" Reviewed company data uses annual INR statements.",ctx)
     if "standalone" in t and "consolidated" in t:
         return response("Choose one accounting scope at a time, standalone or consolidated.",ctx)
@@ -192,19 +192,31 @@ def answer(question,ctx=None,rid=None,stop=None,use_model=True):
     if not explicit and item and not numeric and (definition or (not report and not ctx and not re.search("calculat|compar|show|what was",t))):
         body=f"**{item['term']}**\n\n{item['definition']}\n\n**Illustration** · {item['example']}"
         return response(body,ctx,kind="definition",reference=dict(name=item["source"],url=REFS[item["source"]]))
-    if op and not explicit and numeric and not re.search(r"\bfy|financial year",t) and (not years_of(t) or re.search(r"\b(?:emi|sip|interest|roi|cagr)\b",t)):
+    if op and not explicit and numeric and not re.search(r"\bfy|financial year",t) and (len(re.findall(r"\d[\d,.]*",t))>=len(RULES[op][0]) or not years_of(t)):
         try:
             detail=from_question(op,t)
             return response(f"**{op.title()}** is **{detail['result']}**.",ctx,kind="calculation",calculations=[detail])
         except ValueError as e:
             return response(str(e),ctx,calculator=op)
+    if not explicit and not report and not ctx.get("companies") and not op and not metric_of(t) and not definition:
+        return response("Choose a report or specify a company and metric so I can verify the answer.",ctx)
+    if re.search(r"revenue (and|&) (net )?profit|(net )?profit (and|&) revenue",t) and not op:
+        return response("Please ask for one metric at a time, revenue or net profit.",ctx)
+    if re.search(r"\bwhat about\b|\bhow about\b|\bcompare (it |them )?(with|to)\b",t) and not explicit and not (years_of(t) or metric_of(t) or operation(t) or re.search("scope|standalone|consolidated",t)):
+        return response(UNAVAILABLE+" Please name a supported company, period or metric.",ctx)
     resolved=resolve(t,ctx,report)
+    if "profit margin" in t and ("change" in t or "fall" in t or "rise" in t):
+        resolved["operation"]="margin change"
+    if re.search(r"\bgrew faster\b|which company (grew|performed)",t) and not ctx.get("companies") and not explicit:
+        return response("Which companies and metric should I compare?",ctx)
+    if report and not report["url"] and not report["company"] and (resolved["metric"] or op):
+        return response("No reviewed company data yet. Open Financial documents and review the extracted values first.",ctx)
     resolved["chart"]="chart" in t or "graph" in t
     if report and report["company"] and explicit and report["company"] not in resolved["companies"]:
         return response("The selected report belongs to a different company. Remove it or choose that company’s report.",ctx)
     if report and not report["url"] and len(resolved["companies"])>1:
         return response("Remove the uploaded report before comparing the reviewed issuers.",ctx)
-    if re.search(r"\b(ebitda|gross profit|operating profit|dividend|debt|eps|cash flow|market cap|share capital|employee count|headcount|inventory)\b",t) and (explicit or report or ctx.get("companies")) and not definition:
+    if re.search(r"\b(ebitda|gross profit|operating profit|dividend|debt|eps|cash flow|market cap|share capital|employee count|headcount|inventory|free cash|tax rate|gross revenue|recurring revenue|sales volume|adjusted profit)\b",t) and (explicit or report or ctx.get("companies")):
         return response(UNAVAILABLE,ctx)
     why=bool(re.search(r"\b(why|reason|drivers?|caused)\b",t))
     if "chart" in t and ctx.get("companies") and not metric_of(t):
@@ -225,11 +237,15 @@ def answer(question,ctx=None,rid=None,stop=None,use_model=True):
     if not report and not re.search(r"summar|strategy|risk|management|outlook|overview|business|performance|services|priorit",t):
         return response(UNAVAILABLE,ctx)
     target=rid or resolved["companies"][0].lower()
+    if target in ("infosys","tcs") and any(y not in (2024,2025) for y in resolved["years"]):
+        return response(UNAVAILABLE,resolved)
     hits=retrieve(question,target,resolved["scope"] if report is None or report["url"] else None,
                   resolved["years"][-1] if years_of(t) else None)
     grounded_result=grounded(question,hits,stop) if use_model else None
     if grounded_result:
         text,used=grounded_result
+        if target in ("infosys","tcs"):
+            text=f"**{target.title() if target=='infosys' else 'TCS'} · FY2024–25 report**\n\n"+text
         return response(text,resolved,kind="rag",sources=used,model=MODEL)
     if hits:
         return response(UNAVAILABLE+" Here are the closest passages for inspection.",resolved,kind="passages",sources=hits)

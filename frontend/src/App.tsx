@@ -66,6 +66,13 @@ export default function App(){
  }},[modal,search])
  useEffect(()=>{const el=input.current;if(el){el.style.height='auto';el.style.height=Math.min(190,el.scrollHeight)+'px'}},[draft])
  useEffect(()=>{if(follow.current&&scroller.current)scroller.current.scrollTop=scroller.current.scrollHeight},[messages,busy])
+ useEffect(()=>{
+ const node=scroller.current
+ if(!node||!node.firstElementChild)return
+ const resize=new ResizeObserver(()=>{if(follow.current)node.scrollTop=node.scrollHeight})
+ resize.observe(node.firstElementChild)
+ return ()=>resize.disconnect()
+ },[empty,id])
  const change=async(p:Prefs)=>{try{preferences(await api('settings','PUT',p))}catch(e){warn(String(e))}}
  const choose=async(r?:Report)=>{
  const value=r?.id||'';select(value);panel('');context({});input.current?.focus()
@@ -116,7 +123,7 @@ export default function App(){
  <button onClick={()=>patch(t,{saved:t.saved?0:1})}><Bookmark/>{t.saved?'Unsave':'Save'}</button>
  <button onClick={()=>{edit(t);panel('Rename chat')}}><Pencil/>Rename</button>
  <button onClick={()=>{edit(t);panel('Delete chat')}}><Trash2/>Delete</button></div>}</div>)
- const dark=document.documentElement.dataset.theme==='dark'
+ const dark=prefs.theme==='dark'||(prefs.theme==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches)
  const pick=(q:string)=>{
  if(q.startsWith('Summarise')&&!selected){panel('Select a report');write(q);return}
  if(q.startsWith('Calculate')&&!selected){calculate('net profit margin');panel('Calculator');return}
@@ -188,11 +195,12 @@ export default function App(){
  {modal==='Saved conversations'&&(threads.some(t=>t.saved)?threadList(threads.filter(t=>t.saved),true):<p className="sub">Use the bookmark in a chat to save it here.</p>)}
  {modal==='Rename chat'&&target&&<form onSubmit={e=>{e.preventDefault();patch(target,{title:String(new FormData(e.currentTarget).get('title'))})}}><input aria-label="Chat title" name="title" maxLength={100} required defaultValue={target.title}/><button className="primary">Rename</button></form>}
  {modal==='Delete chat'&&target&&<><p>Delete “{target.title}” and its messages?</p><button className="danger" onClick={async()=>{await api('threads/'+target.id,'DELETE');if(id===target.id)go();panel('');reload()}}>Delete</button></>}
- {modal==='Delete report'&&deleted&&<><p>Remove {deleted.name}, its index and related answers? Bundled reports can be restored with setup.</p><button className="danger" onClick={async()=>{await api('reports/'+deleted.id,'DELETE');panel('');reload();load(id)}}>Delete</button></>}
+ {modal==='Delete report'&&deleted&&<><p>Remove {deleted.name}, its index and related answers? Bundled reports can be restored with setup.</p><button className="danger" onClick={async()=>{await api('reports/'+deleted.id,'DELETE');panel('');reload();if(id)load(id);else if(report===deleted.id)select('')}}>Delete</button></>}
  {modal==='Select a report'&&docs.filter(d=>d.status==='ready').map(d=><button className="row" key={d.id} onClick={()=>choose(d)}><FileText/>{d.name}</button>)}
  {modal==='Select a report'&&<button className="row" onClick={()=>file.current?.click()}><Plus/>Upload PDF</button>}
- {modal==='Financial documents'&&<Documents docs={docs} reload={()=>{reload();load(id)}} attach={()=>file.current?.click()} choose={choose} preview={sourceLink} remove={d=>{discard(d);panel('Delete report')}}/>}
+ {modal==='Financial documents'&&<Documents docs={docs} reload={()=>{reload();if(id)load(id)}} attach={()=>file.current?.click()} choose={choose} preview={sourceLink} remove={d=>{discard(d);panel('Delete report')}}/>}
  {modal==='Source preview'&&source&&<Suspense fallback="Opening report…"><Pdf source={source}/></Suspense>}
  </Modal>}
  </div>
 }
+

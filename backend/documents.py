@@ -1,6 +1,7 @@
 import hashlib,json,re,logging,threading
 from collections import Counter
 import pdfplumber
+import pypdfium2 as pdfium
 import pandas as pd
 from .db import ROOT,HOME,db,rows,one
 from .finance import dec,indian
@@ -114,20 +115,24 @@ def import_filing(company,path):
     rid=company.lower()
     reviewed=pd.read_csv(ROOT/"data/reviewed.csv")
     reviewed=reviewed[reviewed.company==company]
-    extra=[32,75,76,77,78,79,80,81,82,197,277] if company=="Infosys" else [70,71,72,73,74,75,76,77,78,79]
-    with pdfplumber.open(path) as pdf,db() as q:
+    with pdfplumber.open(path) as pdf, pdfium.PdfDocument(path) as text_pdf, db() as q:
         if one(q,"SELECT id FROM reports WHERE id=?",(rid,)):
             return
         q("""INSERT INTO reports(id,name,company,checksum,url,status,progress,pages,metadata)
            VALUES(?,?,?,?,?,'ready',100,?,?)""",(rid,company+" Integrated Annual Report 2024–25",company,meta["sha256"],meta["url"],len(pdf.pages),json.dumps(meta)))
-        for n in sorted(set(reviewed.page)|set(extra)):
-            page=pdf.pages[n-1]
-            body,tables=page_data(page,False)
+        for n in range(1,len(text_pdf)+1):
             records=reviewed[reviewed.page==n]
             if records.empty:
-                section=body.split("\n")[0][:100]
-                label=str(n+(27 if company=="Infosys" else -3))
+                page=text_pdf[n-1]
+                body=page.get_textpage().get_text_bounded().replace("\r","").strip()
+                section=body.split("\n")[0][:100] or "Report"
+                label=text_pdf.get_page_label(n-1) or ""
+                save_page(q,rid,n,label,section,body,[],[company+" "+body] if body else [])
+                page.close()
+                continue
             else:
+                page=pdf.pages[n-1]
+                body,tables=page_data(page,False)
                 label=str(records.iloc[0].printed)
                 section="Board’s report" if n==31 else records.iloc[0].scope.title()+(" income statement" if n in (182,254) else " balance sheet")
             save_page(q,rid,int(n),label,section,body,tables,[company+" "+section+" "+body])
@@ -138,8 +143,15 @@ def import_filing(company,path):
                     matches=[w for w in words if w["text"].replace(",","")==value]
                     if not matches:
                         raise ValueError(f"Missing {company} page {n} cell {value}")
-                    w=matches[0]
-                    line=" ".join(k["text"] for k in sorted(words,key=lambda z:z["x0"]) if abs(k["top"]-w["top"])<3)
+                    expected=METRICS[r.metric]
+                    if company=="TCS":
+                        expected={"owners profit":"shareholders of the company","profit":"profit for the year"}.get(r.metric,expected)
+                    for w in matches:
+                        line=" ".join(k["text"] for k in sorted(words,key=lambda z:z["x0"]) if abs(k["top"]-w["top"])<3)
+                        if line.lower().startswith(expected):
+                            break
+                    else:
+                        raise ValueError(f"Wrong row {company} {n}: {expected} ({value})")
                     fact(q,rid,int(n),company,year,r.scope,r.metric,w["text"],"crore",section,line,bbox(page,w),True)
                     desc=f"{company} {r.scope} FY{year} {METRICS[r.metric]} INR {indian(int(value))} crore"
                     q("INSERT INTO chunks(report,page,body) VALUES(?,?,?)",(rid,int(n),desc))

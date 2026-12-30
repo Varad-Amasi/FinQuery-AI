@@ -69,6 +69,9 @@ def terms(s):
 
 def retrieve(question,report=None,scope=None,year=None,hybrid=True):
     tokens=sorted(terms(question))[:40]
+    summary=bool(re.search(r"summar|overview|highlights",question,re.I))
+    if summary:
+        tokens=["strategy","performance","business","highlights","growth","priorities"]
     query=" OR ".join('"'+t+'"' for t in tokens)
     where=" WHERE r.status='ready' AND (? IS NULL OR r.id=?)"
     params=(report,report)
@@ -94,7 +97,6 @@ def retrieve(question,report=None,scope=None,year=None,hybrid=True):
         vector=encoder().encode(question,normalize_embeddings=True)
         cos=np.stack([v for _,v in vectors])@vector
         add([vectors[i][0] for i in np.argsort(-cos)[:10] if cos[i]>=0.32])
-    summary=bool(re.search(r"summar|overview|highlights",question,re.I))
     if summary and not scores:
         add([c["id"] for c in candidates[:10]])
     hits=[]
