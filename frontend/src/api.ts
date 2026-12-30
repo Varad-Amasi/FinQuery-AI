@@ -1,4 +1,4 @@
-export type Thread = { id: string; title: string; saved: number; report?: string };
+export type Thread = { id: string; title: string; saved: number; report?: string; updated?: number };
 export type Report = {
   id: string;
   name: string;
@@ -21,6 +21,11 @@ export type Source = {
   company?: string;
   box?: number[];
   label?: string;
+  metric?: string;
+  value?: string;
+  original?: string;
+  unit?: string;
+  fact?: number;
 };
 export type Detail = {
   name: string;
@@ -31,6 +36,9 @@ export type Detail = {
   scale: string;
   year?: number;
   company?: string;
+  substitution?: string;
+  unit?: string;
+  value?: string;
 };
 export type ChartData = {
   points: { name: string; value: number }[];
@@ -49,7 +57,14 @@ export type Message = {
   calculator?: string;
   kind?: string;
 };
-export type Context = { companies?: string[]; scope?: string; years?: number[] };
+export type Context = {
+  companies?: string[];
+  scope?: string;
+  years?: number[];
+  metric?: string;
+  operation?: string;
+  chart?: boolean;
+};
 export type Prefs = { theme: 'light' | 'dark' | 'system'; use_model: boolean };
 export type Review = Source & {
   id: number;
