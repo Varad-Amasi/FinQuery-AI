@@ -1,0 +1,12 @@
+{
+  "Infosys": {
+    "url":"https://www.msei.in/SX-Content/Listing/Annual-Reports/2025/INFY-2025.pdf",
+    "sha256":"6224d11244d3f44f7e95901428a8ff23164f383cd1960e02a47483c48612a3c5",
+    "pages":370, "retrieved":"2026-12-30", "year_end":"2025-03-31", "version":"MSEI filing with cover"
+  },
+  "TCS": {
+    "url":"https://www.bseindia.com/xml-data/corpfiling/AttachHis/bb9f9e0a-e4ce-4a4e-997e-0b5de8c2bec0.pdf",
+    "sha256":"b40847625c5e8e9fdd72ca71189ff68993bb7a685f65374e5bb3603186ffaea4",
+    "pages":337, "retrieved":"2026-12-30", "year_end":"2025-03-31", "version":"BSE filing with cover"
+  }
+}
