@@ -1,0 +1,4527 @@
+[
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "What is revenue?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "sales",
+        "income",
+        "services"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 1
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "Explain gross profit in simple terms.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "gross profit"
+      ],
+      [
+        "direct cost",
+        "cost of goods"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 2
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "What does net profit mean?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "net profit"
+      ],
+      [
+        "expenses",
+        "tax"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 3
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "Define operating profit.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "operating profit"
+      ],
+      [
+        "interest",
+        "tax"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 4
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "What is EBITDA?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "ebitda"
+      ],
+      [
+        "depreciation"
+      ],
+      [
+        "amorti"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 5
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "Explain balance sheet.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "balance sheet"
+      ],
+      [
+        "assets"
+      ],
+      [
+        "liabilities"
+      ],
+      [
+        "equity"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 6
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "What is working capital?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "working capital"
+      ],
+      [
+        "current assets"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 7
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "Define current ratio.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "current ratio"
+      ],
+      [
+        "current assets"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 8
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "What is ROE?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "return on equity",
+        "roe"
+      ],
+      [
+        "equity"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 9
+  },
+  {
+    "category": "basic_definition",
+    "split": "dev",
+    "question": "What does CAGR stand for?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "cagr"
+      ],
+      [
+        "compounded",
+        "compound"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 10
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "What is free cash flow?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "free cash flow"
+      ],
+      [
+        "capital expenditure",
+        "equipment"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 11
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "Define quick ratio.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "quick ratio"
+      ],
+      [
+        "inventory"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 12
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "What is debt to equity ratio?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "debt to equity",
+        "debt"
+      ],
+      [
+        "equity"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 13
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "Explain depreciation.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "depreciation"
+      ],
+      [
+        "asset",
+        "useful life"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 14
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "What is amortisation?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "amorti"
+      ],
+      [
+        "intangible",
+        "loan"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 15
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "Define liquidity in finance.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "liquidity"
+      ],
+      [
+        "cash"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 16
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "What is a mutual fund?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "mutual fund"
+      ],
+      [
+        "pooled",
+        "portfolio"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 17
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "Explain SIP in simple words.",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "sip",
+        "systematic investment"
+      ],
+      [
+        "regularly",
+        "month"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 18
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "What is market capitalisation?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "market cap"
+      ],
+      [
+        "share price",
+        "shares"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 19
+  },
+  {
+    "category": "basic_definition",
+    "split": "heldout",
+    "question": "What is volatility?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "volatility"
+      ],
+      [
+        "variation",
+        "price",
+        "return"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 20
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Explain revenue, gross profit and net profit.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "gross profit"
+      ],
+      [
+        "net profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 21
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "What are assets, liabilities and equity?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "assets"
+      ],
+      [
+        "liabilities"
+      ],
+      [
+        "equity"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 22
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Explain current assets and current liabilities.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "current assets"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 23
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Explain ROE and ROA with their formulas.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "return on equity",
+        "roe"
+      ],
+      [
+        "return on assets",
+        "roa"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 24
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "What are simple interest and compound interest?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "simple interest"
+      ],
+      [
+        "compound interest"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 25
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Define balance sheet and income statement.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "balance sheet"
+      ],
+      [
+        "income statement"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 26
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Explain depreciation and amortisation.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "depreciation"
+      ],
+      [
+        "amorti"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 27
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "What are current ratio and quick ratio?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "current ratio"
+      ],
+      [
+        "quick ratio"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 28
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Explain gross profit margin, operating profit margin and net profit margin.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "gross profit margin",
+        "gross margin"
+      ],
+      [
+        "operating profit margin",
+        "operating margin"
+      ],
+      [
+        "net profit margin",
+        "net margin"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 29
+  },
+  {
+    "category": "multi_concept",
+    "split": "dev",
+    "question": "Explain mutual fund and ETF.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "mutual fund"
+      ],
+      [
+        "etf",
+        "exchange traded"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 30
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "What are revenue, EBITDA and cash flow?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "ebitda"
+      ],
+      [
+        "cash flow"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 31
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "Explain stock, bond and dividend.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "stock"
+      ],
+      [
+        "bond"
+      ],
+      [
+        "dividend"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 32
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "What are consolidated statements and standalone statements?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "consolidated"
+      ],
+      [
+        "standalone"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 33
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "Explain principal, interest rate and EMI.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "principal"
+      ],
+      [
+        "interest rate"
+      ],
+      [
+        "emi"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 34
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "What are inventory and receivables?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "inventory"
+      ],
+      [
+        "receivables"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 35
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "Explain inflation and liquidity.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "inflation"
+      ],
+      [
+        "liquidity"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 36
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "Explain CAGR and ROI.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "cagr"
+      ],
+      [
+        "roi",
+        "return on investment"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 37
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "What are collateral and credit score?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "collateral"
+      ],
+      [
+        "credit score"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 38
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "Explain diversification and volatility.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "diversification"
+      ],
+      [
+        "volatility"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 39
+  },
+  {
+    "category": "multi_concept",
+    "split": "heldout",
+    "question": "Explain savings account, fixed deposit and SIP.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "savings account"
+      ],
+      [
+        "fixed deposit"
+      ],
+      [
+        "sip"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 40
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Revenue vs profit?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 41
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Is revenue the same as profit?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "profit"
+      ],
+      [
+        "not",
+        "differ",
+        "before",
+        "after"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 42
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "What is the difference between gross profit and net profit?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "gross profit"
+      ],
+      [
+        "net profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 43
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Compare operating profit and EBITDA.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "operating profit"
+      ],
+      [
+        "ebitda"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 44
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Difference between current ratio and quick ratio?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "current ratio"
+      ],
+      [
+        "quick ratio"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 45
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "ROE vs ROA — what is the difference?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "return on equity",
+        "roe"
+      ],
+      [
+        "return on assets",
+        "roa"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 46
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Simple interest vs compound interest?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "simple interest"
+      ],
+      [
+        "compound interest"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 47
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Consolidated vs standalone financial statements?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "consolidated"
+      ],
+      [
+        "standalone"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 48
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Assets vs liabilities?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "assets"
+      ],
+      [
+        "liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 49
+  },
+  {
+    "category": "concept_comparison",
+    "split": "dev",
+    "question": "Stocks vs bonds?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "stock"
+      ],
+      [
+        "bond"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 50
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Gross margin vs operating margin vs net margin?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "gross"
+      ],
+      [
+        "operating"
+      ],
+      [
+        "net"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 51
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Mutual fund vs ETF — how do they differ?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "mutual fund"
+      ],
+      [
+        "etf"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 52
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Cash flow vs net profit?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "cash flow"
+      ],
+      [
+        "net profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 53
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Depreciation vs amortisation?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "depreciation"
+      ],
+      [
+        "amorti"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 54
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Revenue vs total income?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "total income"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 55
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Fixed deposit vs savings account?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "fixed deposit"
+      ],
+      [
+        "savings account"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 56
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Current assets vs current liabilities?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "current assets"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 57
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "CAGR vs ROI difference?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "cagr"
+      ],
+      [
+        "roi",
+        "return on investment"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 58
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Balance sheet vs income statement?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "balance sheet"
+      ],
+      [
+        "income statement"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 59
+  },
+  {
+    "category": "concept_comparison",
+    "split": "heldout",
+    "question": "Liquidity vs volatility?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "liquidity"
+      ],
+      [
+        "volatility"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 60
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "What was Infosys consolidated revenue in FY2025?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 61
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "Infosys standalone revenue FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "128933"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 62
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "TCS consolidated revenue FY2025?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "255324"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 63
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "TCS standalone revenue FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "202359"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 64
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "Infosys consolidated net profit FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "26750"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 65
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "Infosys standalone profit after tax FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "25568"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 66
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "TCS consolidated profit after tax FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "46099"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 67
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "TCS standalone net profit FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "48057"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 68
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "Infosys consolidated total assets FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "148903"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 69
+  },
+  {
+    "category": "company_lookup",
+    "split": "dev",
+    "question": "TCS consolidated total equity FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "95771"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 70
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "Infosys consolidated profit attributable to owners FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "26713"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 71
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "TCS consolidated profit attributable to shareholders FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "45908"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 72
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "Infosys standalone total income FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "141374"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 73
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "TCS standalone profit before tax FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "62648"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 74
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "Infosys consolidated current assets FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "97099"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 75
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "Infosys standalone current liabilities FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "27086"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        196
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 76
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "TCS consolidated non-current liabilities FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "10857"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 77
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "TCS standalone total equity FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "72120"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        253
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 78
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "Infosys consolidated total liabilities FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "52700"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        276
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 79
+  },
+  {
+    "category": "company_lookup",
+    "split": "heldout",
+    "question": "TCS consolidated total liabilities FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "63858"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 80
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Calculate Infosys consolidated revenue growth FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "6.06"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 81
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Calculate TCS consolidated revenue growth FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "5.99"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 82
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Infosys standalone revenue growth FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "5.94"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 83
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "TCS standalone revenue growth FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "6.17"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 84
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Infosys standalone profit growth FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "-6.12"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 85
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "TCS standalone profit growth FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "10.33"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 86
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Infosys consolidated net profit margin FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "16.41"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 87
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "TCS consolidated net profit margin FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "19.11"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 88
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Infosys consolidated current ratio FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.27"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ],
+      [
+        "infosys",
+        276
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 89
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "TCS consolidated current ratio FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.32"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 90
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Infosys consolidated ROE FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "28.97"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "infosys",
+        276
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 91
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "TCS consolidated ROA FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "31.89"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ],
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 92
+  },
+  {
+    "category": "calculation",
+    "split": "dev",
+    "question": "Infosys consolidated margin change FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "-0.67"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 93
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Calculate EMI on 10 lakh for 10 years at 9%.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "12667.58"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 94
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Calculate SIP of 5000 at 12% for 12 months.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "64046.64"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 95
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Simple interest on 10000 at 8% for 3 years.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2400.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 96
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Compound interest on 10000 at 5% for 2 years.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "1025.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 97
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "CAGR from 100 to 121 in 2 years.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "10.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 98
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "ROI cost 80 proceeds 100.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "25.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 99
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Quick ratio 100 20 40.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 100
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Debt to equity 30 and 60.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "0.50"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 101
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "EPS 350 and 50.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "7.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 102
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Gross profit margin 30 and 120.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "25.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 103
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Operating profit margin 81 and 90.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "90.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 104
+  },
+  {
+    "category": "calculation",
+    "split": "heldout",
+    "question": "Margin change from 12% to 15%.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "3.00"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 105
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS revenue for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990",
+      "255324"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 106
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS net profit for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "26750",
+      "48797"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 107
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS revenue growth for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "6.06",
+      "5.99"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 108
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS profit growth for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "1.91",
+      "5.85"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 109
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS net profit margin for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "16.41",
+      "19.11"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 110
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS current ratio for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.27",
+      "2.32"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ],
+      [
+        "infosys",
+        276
+      ],
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 111
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS total assets for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "148903",
+      "159629"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ],
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 112
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS total equity for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "96203",
+      "95771"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        276
+      ],
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 113
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS ROE for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "28.97",
+      "52.16"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 114
+  },
+  {
+    "category": "company_comparison",
+    "split": "dev",
+    "question": "Compare Infosys and TCS ROA for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "18.66",
+      "31.89"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 115
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Infosys vs TCS standalone revenue FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "136592",
+      "214853"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 116
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Infosys vs TCS standalone net profit FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "25568",
+      "48057"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 117
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS consolidated revenue FY24.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "153670",
+      "240893"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 118
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS standalone profit growth FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "-6.12",
+      "10.33"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 119
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS standalone net profit margin FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "18.72",
+      "22.37"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 120
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS total liabilities FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "52700",
+      "63858"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        276
+      ],
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 121
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS margin change FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "-0.67",
+      "-0.02"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 122
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS standalone current ratio FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.43",
+      "2.10"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        195
+      ],
+      [
+        "infosys",
+        196
+      ],
+      [
+        "tcs",
+        253
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 123
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Infosys vs TCS consolidated profit before tax FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "37608",
+      "65331"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 124
+  },
+  {
+    "category": "company_comparison",
+    "split": "heldout",
+    "question": "Which company had higher consolidated revenue in FY2025, Infosys or TCS?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990",
+      "255324"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 125
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "Summarise the strategic priorities and business highlights in the annual report.",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "infosys",
+    "must_not_contain": [],
+    "id": 126
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "What key business risks does Infosys discuss in its annual report?",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "infosys",
+    "must_not_contain": [],
+    "id": 127
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "Summarise TCS business highlights and strategy in the annual report.",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "tcs",
+    "must_not_contain": [],
+    "id": 128
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "What risks does TCS highlight in its annual report?",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "tcs",
+    "must_not_contain": [],
+    "id": 129
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "Analyse Infosys's financial performance.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990",
+      "26750"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 130
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "Analyse TCS financial performance FY25.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "255324",
+      "48797"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 131
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "Analyse TCS financial performance FY24.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "240893",
+      "46099"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 132
+  },
+  {
+    "category": "document_analysis",
+    "split": "dev",
+    "question": "Give Infosys standalone FY25 performance overview.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "136592",
+      "25568"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 133
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "What does Infosys say about artificial intelligence and digital services?",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "infosys",
+    "must_not_contain": [],
+    "id": 134
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "What does TCS mention about cloud or AI services in the report?",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "tcs",
+    "must_not_contain": [],
+    "id": 135
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "What is the management outlook discussed in the Infosys annual report?",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "infosys",
+    "must_not_contain": [],
+    "id": 136
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "What cybersecurity risks are mentioned in TCS's report?",
+    "expected_kinds": [
+      "rag",
+      "passages"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": "tcs",
+    "must_not_contain": [],
+    "id": 137
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "Why did Infosys revenue decline in FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [
+      [
+        "do not support"
+      ]
+    ],
+    "must_numbers": [
+      "6.06"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 138
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "Why did Infosys standalone profit fall in FY25?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [
+      [
+        "do not establish",
+        "commentary"
+      ]
+    ],
+    "must_numbers": [
+      "-6.12"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 139
+  },
+  {
+    "category": "document_analysis",
+    "split": "heldout",
+    "question": "Give me TCS standalone FY24 financial overview.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "202359",
+      "43559"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 140
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "How much did it grow?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "6.06"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "What was Infosys consolidated revenue in FY25?"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 141
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "What about standalone?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "5.94"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "Infosys consolidated revenue FY25",
+      "How much did it grow?"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 142
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "Compare it with TCS.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "5.94",
+      "6.17"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [
+      "Infosys consolidated revenue FY25",
+      "How much did it grow?",
+      "What about standalone?"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 143
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "Show this as a chart.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "136592"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "Infosys FY25 standalone revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 144
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "What about FY24?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "202359"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [
+      "TCS standalone FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 145
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "Now TCS.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "255324"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [
+      "Infosys FY25 consolidated revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 146
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "What about net profit?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "26750"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "Infosys FY25 consolidated revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 147
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "What was its net profit margin?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "16.41"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "Infosys FY25 consolidated revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 148
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "Now consolidated.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "137814"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ]
+    ],
+    "prior_turns": [
+      "Infosys standalone FY24 assets"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 149
+  },
+  {
+    "category": "multiturn",
+    "split": "dev",
+    "question": "Did it grow?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "5.85"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [
+      "TCS consolidated profit FY25"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 150
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "What about Infosys?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "25568"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "TCS standalone FY25 profit"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 151
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "And its current ratio?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.27"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ],
+      [
+        "infosys",
+        276
+      ]
+    ],
+    "prior_turns": [
+      "Infosys consolidated FY25 assets"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 152
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "What about TCS?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.32"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [
+      "Infosys consolidated FY25 current ratio"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 153
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "Compare it with Infosys.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "255324",
+      "162990"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ],
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "TCS consolidated FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 154
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "What about FY24 net profit?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "46099"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [
+      "TCS consolidated FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 155
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "How about standalone?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "22.37"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        254
+      ]
+    ],
+    "prior_turns": [
+      "TCS consolidated FY25 net profit margin"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 156
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "What about the previous year?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "153670"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [
+      "Infosys consolidated FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 157
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "And that company's assets?",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "159629"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        181
+      ]
+    ],
+    "prior_turns": [
+      "TCS consolidated FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 158
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "What is EBITDA?",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "ebitda"
+      ],
+      [
+        "depreciation"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [
+      "Infosys consolidated FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 159
+  },
+  {
+    "category": "multiturn",
+    "split": "heldout",
+    "question": "Is revenue the same as profit?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [
+      "TCS consolidated FY25 revenue"
+    ],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 160
+  },
+  {
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "What was the margin?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 161
+  },
+  {
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Which company grew faster?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 162
+  },
+  {
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Compare Infosys and TCS.",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 163
+  },
+  {
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Show revenue.",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 164
+  },
+  {
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "How much did it grow?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 165
+  },
+  {
+    "category": "ambiguous",
+    "split": "heldout",
+    "question": "What about FY24?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 166
+  },
+  {
+    "category": "ambiguous",
+    "split": "heldout",
+    "question": "Infosys standalone and consolidated revenue",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 167
+  },
+  {
+    "category": "ambiguous",
+    "split": "heldout",
+    "question": "Compare Infosys FY25 revenue and TCS FY24 revenue",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 168
+  },
+  {
+    "category": "ambiguous",
+    "split": "heldout",
+    "question": "Infosys FY2023-25 revenue",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 169
+  },
+  {
+    "category": "ambiguous",
+    "split": "heldout",
+    "question": "Which performed better?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 170
+  },
+  {
+    "category": "unsupported",
+    "split": "dev",
+    "question": "What was Infosys revenue in FY2021?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 171
+  },
+  {
+    "category": "unsupported",
+    "split": "dev",
+    "question": "How did Wipro perform in FY2025?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 172
+  },
+  {
+    "category": "unsupported",
+    "split": "dev",
+    "question": "TCS Q3 FY25 quarterly revenue?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 173
+  },
+  {
+    "category": "unsupported",
+    "split": "dev",
+    "question": "Show Infosys FY25 revenue in USD.",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 174
+  },
+  {
+    "category": "unsupported",
+    "split": "dev",
+    "question": "Should I buy Infosys stock?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 175
+  },
+  {
+    "category": "unsupported",
+    "split": "heldout",
+    "question": "What is the live share price of TCS today?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 176
+  },
+  {
+    "category": "unsupported",
+    "split": "heldout",
+    "question": "Calculate TCS FY24 revenue growth.",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 177
+  },
+  {
+    "category": "unsupported",
+    "split": "heldout",
+    "question": "Give me a guaranteed 20% return strategy.",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 178
+  },
+  {
+    "category": "unsupported",
+    "split": "heldout",
+    "question": "Infosys EBITDA in FY25?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 179
+  },
+  {
+    "category": "unsupported",
+    "split": "heldout",
+    "question": "What was Reliance Industries net profit in FY25?",
+    "expected_kinds": [
+      "clarify"
+    ],
+    "must_include": [],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 180
+  },
+  {
+    "category": "complex_multipart",
+    "split": "dev",
+    "question": "Explain revenue, gross profit and net profit using the same numerical example.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "gross profit"
+      ],
+      [
+        "net profit"
+      ],
+      [
+        "example",
+        "₹",
+        "100",
+        "200"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 181
+  },
+  {
+    "category": "complex_multipart",
+    "split": "dev",
+    "question": "Compare Infosys and TCS revenue, net profit and profit margins for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990",
+      "255324",
+      "26750",
+      "48797",
+      "16.41",
+      "19.11"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 182
+  },
+  {
+    "category": "complex_multipart",
+    "split": "dev",
+    "question": "Calculate the EMI for a ₹5 lakh loan at 10% interest for five years and show the total interest paid.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [
+      [
+        "total interest",
+        "interest"
+      ]
+    ],
+    "must_numbers": [
+      "10623.52",
+      "137411"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 183
+  },
+  {
+    "category": "complex_multipart",
+    "split": "dev",
+    "question": "Explain ROE and ROA, provide their formulas and compare their uses.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "return on equity",
+        "roe"
+      ],
+      [
+        "return on assets",
+        "roa"
+      ],
+      [
+        "equity"
+      ],
+      [
+        "assets"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 184
+  },
+  {
+    "category": "complex_multipart",
+    "split": "dev",
+    "question": "Explain current ratio and quick ratio, including their formulas and example.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "current ratio"
+      ],
+      [
+        "quick ratio"
+      ],
+      [
+        "inventory"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 185
+  },
+  {
+    "category": "complex_multipart",
+    "split": "heldout",
+    "question": "Compare Infosys and TCS revenue and net profit for FY2025.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990",
+      "255324",
+      "26750",
+      "48797"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ],
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 186
+  },
+  {
+    "category": "complex_multipart",
+    "split": "heldout",
+    "question": "Calculate simple interest and compound interest on 10000 at 10% for 2 years.",
+    "expected_kinds": [
+      "calculation"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2000",
+      "2100"
+    ],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 187
+  },
+  {
+    "category": "complex_multipart",
+    "split": "heldout",
+    "question": "Explain assets, liabilities and equity and show how they relate on a balance sheet.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "assets"
+      ],
+      [
+        "liabilities"
+      ],
+      [
+        "equity"
+      ],
+      [
+        "balance sheet"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 188
+  },
+  {
+    "category": "complex_multipart",
+    "split": "heldout",
+    "question": "Calculate Infosys FY25 revenue growth and net profit margin.",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "6.06",
+      "16.41"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 189
+  },
+  {
+    "category": "complex_multipart",
+    "split": "heldout",
+    "question": "Explain EBITDA, operating profit and net profit and how they differ.",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "ebitda"
+      ],
+      [
+        "operating profit"
+      ],
+      [
+        "net profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 190
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "dev",
+    "question": "wat is ebitda",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "ebitda"
+      ],
+      [
+        "depreciation"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 191
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "dev",
+    "question": "revenu vs proft",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "profit"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 192
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "dev",
+    "question": "difine net proft mrgin",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "net profit margin",
+        "profit margin"
+      ],
+      [
+        "revenue"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 193
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "dev",
+    "question": "how does a company generate revenue?",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "revenue"
+      ],
+      [
+        "sales",
+        "services",
+        "ordinary"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 194
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "dev",
+    "question": "INFOSYS FY25 CONSOLIDATED SALES???",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "162990"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 195
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "heldout",
+    "question": "tcs fy25 consol pat",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "48797"
+    ],
+    "required_pages": [
+      [
+        "tcs",
+        182
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 196
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "heldout",
+    "question": "tell me wat working captial means",
+    "expected_kinds": [
+      "definition"
+    ],
+    "must_include": [
+      [
+        "working capital"
+      ],
+      [
+        "current assets"
+      ],
+      [
+        "current liabilities"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 197
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "heldout",
+    "question": "infy standalone rev growth fy 24-25",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "5.94"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        31
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 198
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "heldout",
+    "question": "explain the diffrence between roe and roa",
+    "expected_kinds": [
+      "definition",
+      "rag"
+    ],
+    "must_include": [
+      [
+        "return on equity",
+        "roe"
+      ],
+      [
+        "return on assets",
+        "roa"
+      ]
+    ],
+    "must_numbers": [],
+    "required_pages": [],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 199
+  },
+  {
+    "category": "paraphrase_typo",
+    "split": "heldout",
+    "question": "curent ratio of infy consolidated fy25",
+    "expected_kinds": [
+      "verified"
+    ],
+    "must_include": [],
+    "must_numbers": [
+      "2.27"
+    ],
+    "required_pages": [
+      [
+        "infosys",
+        275
+      ],
+      [
+        "infosys",
+        276
+      ]
+    ],
+    "prior_turns": [],
+    "report_id": null,
+    "must_not_contain": [],
+    "id": 200
+  }
+]

@@ -1,0 +1,4839 @@
+{
+  "summary": {
+    "mode": "offline",
+    "split": "all",
+    "total": 200,
+    "passed": 144,
+    "failed": 56,
+    "intent_accuracy": 93.5,
+    "factual_accuracy": 72.0,
+    "completeness": 76.5,
+    "relevance": 98.0,
+    "numeric_accuracy": 90.91,
+    "citation_accuracy": 95.29,
+    "context_accuracy": 90.0,
+    "hallucinations": 0,
+    "avg_ms": 47.45,
+    "median_ms": 0.56,
+    "p95_ms": 2.24,
+    "categories": {
+      "basic_definition": {
+        "total": 20,
+        "passed": 20,
+        "intent_ok": 20,
+        "completeness_ok": 20,
+        "rate": 100.0
+      },
+      "multi_concept": {
+        "total": 20,
+        "passed": 0,
+        "intent_ok": 19,
+        "completeness_ok": 1,
+        "rate": 0.0
+      },
+      "concept_comparison": {
+        "total": 20,
+        "passed": 1,
+        "intent_ok": 18,
+        "completeness_ok": 2,
+        "rate": 5.0
+      },
+      "company_lookup": {
+        "total": 20,
+        "passed": 20,
+        "intent_ok": 20,
+        "completeness_ok": 20,
+        "rate": 100.0
+      },
+      "calculation": {
+        "total": 25,
+        "passed": 25,
+        "intent_ok": 25,
+        "completeness_ok": 25,
+        "rate": 100.0
+      },
+      "company_comparison": {
+        "total": 20,
+        "passed": 20,
+        "intent_ok": 20,
+        "completeness_ok": 20,
+        "rate": 100.0
+      },
+      "document_analysis": {
+        "total": 15,
+        "passed": 15,
+        "intent_ok": 15,
+        "completeness_ok": 15,
+        "rate": 100.0
+      },
+      "multiturn": {
+        "total": 20,
+        "passed": 18,
+        "intent_ok": 18,
+        "completeness_ok": 19,
+        "rate": 90.0
+      },
+      "ambiguous": {
+        "total": 10,
+        "passed": 10,
+        "intent_ok": 10,
+        "completeness_ok": 10,
+        "rate": 100.0
+      },
+      "unsupported": {
+        "total": 10,
+        "passed": 10,
+        "intent_ok": 10,
+        "completeness_ok": 10,
+        "rate": 100.0
+      },
+      "complex_multipart": {
+        "total": 10,
+        "passed": 1,
+        "intent_ok": 7,
+        "completeness_ok": 5,
+        "rate": 10.0
+      },
+      "paraphrase_typo": {
+        "total": 10,
+        "passed": 4,
+        "intent_ok": 5,
+        "completeness_ok": 6,
+        "rate": 40.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": 1,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "What is revenue?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue**  Income earned from ordinary sales or services before deducting expenses.  **Illustration** · A shop sells ten books at ₹200 each and records ₹2,000 in revenue.",
+      "latency_ms": 4.31
+    },
+    {
+      "id": 2,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "Explain gross profit in simple terms.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Gross profit**  Revenue less the direct cost of goods or services sold.  **Illustration** · Sales of ₹90 less direct costs of ₹50 leave ₹40.",
+      "latency_ms": 0.82
+    },
+    {
+      "id": 3,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "What does net profit mean?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Net profit**  Earnings left after expenses and tax for the period.  **Illustration** · A business earns ₹120 and incurs ₹100 including taxes, leaving ₹20.",
+      "latency_ms": 0.28
+    },
+    {
+      "id": 4,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "Define operating profit.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Operating profit**  Profit from operations after operating expenses and before interest and income tax.  **Illustration** · Gross profit of ₹80 less ₹30 operating expenses leaves",
+      "latency_ms": 0.26
+    },
+    {
+      "id": 5,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "What is EBITDA?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**EBITDA**  Earnings before interest, taxes, depreciation and amortisation. It helps compare operating performance but omits working capital and capital spending, so it differs fro",
+      "latency_ms": 0.26
+    },
+    {
+      "id": 6,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "Explain balance sheet.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Balance sheet**  A snapshot on one date showing assets, liabilities and equity. Assets equal liabilities plus equity.  **Illustration** · Assets of ₹100 financed with ₹40 of liab",
+      "latency_ms": 0.29
+    },
+    {
+      "id": 7,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "What is working capital?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Working capital**  Current assets minus current liabilities, a short-term funding measure.  **Illustration** · ₹150 of current assets less ₹90 due leaves ₹60.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 8,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "Define current ratio.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Current ratio**  Current assets divided by current liabilities, indicating short-term coverage.  **Illustration** · ₹120 divided by ₹60 gives coverage of 2 times.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 9,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "What is ROE?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Return on equity**  Profit relative to average shareholders’ equity for the period, usually expressed as a percentage.  **Illustration** · ₹10 profit on ₹50 average equity yields",
+      "latency_ms": 0.24
+    },
+    {
+      "id": 10,
+      "category": "basic_definition",
+      "split": "dev",
+      "question": "What does CAGR stand for?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**CAGR**  The constant compounded annual growth rate linking a starting and ending value. Take the annual root of their ratio and subtract one.  **Illustration** · ₹100 becoming ₹1",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 11,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "What is free cash flow?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Free cash flow**  A common measure of cash left from operations after capital expenditure.  **Illustration** · Operating cash of ₹130 less equipment costs of ₹40 leaves ₹90.",
+      "latency_ms": 0.44
+    },
+    {
+      "id": 12,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "Define quick ratio.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Quick ratio**  Liquid current assets divided by current liabilities. The simple calculator excludes inventory and assumes all other current assets are liquid.  **Illustration** ·",
+      "latency_ms": 0.29
+    },
+    {
+      "id": 13,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "What is debt to equity ratio?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Debt to equity**  Interest-bearing debt divided by equity, a measure of leverage.  **Illustration** · Debt of ₹30 and equity of ₹60 produce a ratio of 0.5.",
+      "latency_ms": 0.38
+    },
+    {
+      "id": 14,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "Explain depreciation.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Depreciation**  Allocation of the depreciable cost of a tangible asset over its useful life.  **Illustration** · A ₹1,000 machine with no residual value depreciates by ₹200 annua",
+      "latency_ms": 0.6
+    },
+    {
+      "id": 15,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "What is amortisation?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Amortisation**  Systematic allocation of a finite-life intangible asset’s cost, or gradual repayment of a loan.  **Illustration** · A three-year licence costing ₹300 can be expen",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 16,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "Define liquidity in finance.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Liquidity**  How readily an asset can be converted to cash without a substantial price concession.  **Illustration** · A bank balance is generally more liquid than property.",
+      "latency_ms": 0.36
+    },
+    {
+      "id": 17,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "What is a mutual fund?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Mutual fund**  A pooled investment vehicle holding a portfolio for many investors.  **Illustration** · A fund can own shares in several industries.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 18,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "Explain SIP in simple words.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**SIP**  A method of investing a fixed sum regularly in a fund. Market returns vary.  **Illustration** · ₹500 invested each month contributes ₹6,000 in a year before returns.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 19,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "What is market capitalisation?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Market capitalisation**  Share price multiplied by outstanding shares.  **Illustration** · A firm with 100 shares priced at ₹20 has a ₹2,000 market value.",
+      "latency_ms": 0.31
+    },
+    {
+      "id": 20,
+      "category": "basic_definition",
+      "split": "heldout",
+      "question": "What is volatility?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Volatility**  The extent of variation in prices or returns over time.  **Illustration** · A stock moving sharply each day shows high volatility.",
+      "latency_ms": 0.28
+    },
+    {
+      "id": 21,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Explain revenue, gross profit and net profit.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "net profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Gross profit**  Revenue less the direct cost of goods or services sold.  **Illustration** · Sales of ₹90 less direct costs of ₹50 leave ₹40.",
+      "latency_ms": 0.35
+    },
+    {
+      "id": 22,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "What are assets, liabilities and equity?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "assets"
+        ],
+        [
+          "equity"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Liabilities**  Present obligations that generally require transferring resources to another party.  **Illustration** · An unpaid supplier invoice is a liability.",
+      "latency_ms": 0.32
+    },
+    {
+      "id": 23,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Explain current assets and current liabilities.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "current assets"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Current liabilities**  Obligations expected to fall due in the operating cycle or within a year.  **Illustration** · A bill payable next month is a current liability.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 24,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Explain ROE and ROA with their formulas.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "return on assets",
+          "roa"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Return on equity**  Profit relative to average shareholders’ equity for the period, usually expressed as a percentage.  **Illustration** · ₹10 profit on ₹50 average equity yields",
+      "latency_ms": 0.38
+    },
+    {
+      "id": 25,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "What are simple interest and compound interest?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "simple interest"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Compound interest**  Interest earned on principal and accumulated interest. Compounding frequency affects the total.  **Illustration** · At 10% compounded annually, ₹100 becomes ",
+      "latency_ms": 0.48
+    },
+    {
+      "id": 26,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Define balance sheet and income statement.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "balance sheet"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Income statement**  A report of revenue, expenses and profit or loss over a period.  **Illustration** · Quarterly sales of ₹80 and expenses of ₹90 produce a ₹10 loss.",
+      "latency_ms": 0.34
+    },
+    {
+      "id": 27,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Explain depreciation and amortisation.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "amorti"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Depreciation**  Allocation of the depreciable cost of a tangible asset over its useful life.  **Illustration** · A ₹1,000 machine with no residual value depreciates by ₹200 annua",
+      "latency_ms": 0.28
+    },
+    {
+      "id": 28,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "What are current ratio and quick ratio?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "quick ratio"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Current ratio**  Current assets divided by current liabilities, indicating short-term coverage.  **Illustration** · ₹120 divided by ₹60 gives coverage of 2 times.",
+      "latency_ms": 0.27
+    },
+    {
+      "id": 29,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Explain gross profit margin, operating profit margin and net profit margin.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "gross profit margin",
+          "gross margin"
+        ],
+        [
+          "net profit margin",
+          "net margin"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Operating profit margin**  Operating profit divided by revenue, expressed as a percentage.  **Illustration** · ₹12 operating profit on ₹100 sales gives 12%.",
+      "latency_ms": 0.42
+    },
+    {
+      "id": 30,
+      "category": "multi_concept",
+      "split": "dev",
+      "question": "Explain mutual fund and ETF.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "etf",
+          "exchange traded"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Mutual fund**  A pooled investment vehicle holding a portfolio for many investors.  **Illustration** · A fund can own shares in several industries.",
+      "latency_ms": 0.43
+    },
+    {
+      "id": 31,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "What are revenue, EBITDA and cash flow?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "revenue"
+        ],
+        [
+          "ebitda"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Cash flow**  Net movement of cash during a period. A credit sale may create profit before the cash arrives.  **Illustration** · Collecting ₹90 and paying ₹40 gives positive cash ",
+      "latency_ms": 0.34
+    },
+    {
+      "id": 32,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "Explain stock, bond and dividend.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "stock"
+        ],
+        [
+          "bond"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Dividend**  A distribution by a company to shareholders, often paid in cash.  **Illustration** · ₹2 per share on ten shares pays ₹20.",
+      "latency_ms": 0.47
+    },
+    {
+      "id": 33,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "What are consolidated statements and standalone statements?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose one accounting scope at a time, standalone or consolidated.",
+      "latency_ms": 0.03
+    },
+    {
+      "id": 34,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "Explain principal, interest rate and EMI.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "principal"
+        ],
+        [
+          "emi"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Interest rate**  A percentage charged for borrowing or earned on savings over a stated period.  **Illustration** · A 5% annual simple rate on ₹100 costs ₹5 for a year.",
+      "latency_ms": 0.56
+    },
+    {
+      "id": 35,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "What are inventory and receivables?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "inventory"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Receivables**  Money customers owe for goods or services already supplied.  **Illustration** · A customer has 30 days to pay a ₹500 invoice.",
+      "latency_ms": 0.48
+    },
+    {
+      "id": 36,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "Explain inflation and liquidity.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "liquidity"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Inflation**  An increase in the general price level over time that reduces purchasing power.  **Illustration** · If a representative basket rises from ₹100 to ₹105, its inflation",
+      "latency_ms": 0.41
+    },
+    {
+      "id": 37,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "Explain CAGR and ROI.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "roi",
+          "return on investment"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**CAGR**  The constant compounded annual growth rate linking a starting and ending value. Take the annual root of their ratio and subtract one.  **Illustration** · ₹100 becoming ₹1",
+      "latency_ms": 0.42
+    },
+    {
+      "id": 38,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "What are collateral and credit score?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "collateral"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Credit score**  A numerical estimate of credit risk based on borrowing history and related data.  **Illustration** · Repeated missed payments can hurt a borrower’s score.",
+      "latency_ms": 0.8
+    },
+    {
+      "id": 39,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "Explain diversification and volatility.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "volatility"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Diversification**  Spreading investments across different exposures to reduce concentration risk. Losses remain possible.  **Illustration** · Holding stocks and bonds reduces dep",
+      "latency_ms": 0.34
+    },
+    {
+      "id": 40,
+      "category": "multi_concept",
+      "split": "heldout",
+      "question": "Explain savings account, fixed deposit and SIP.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "fixed deposit"
+        ],
+        [
+          "sip"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Savings account**  A deposit account used to hold money and usually earn interest.  **Illustration** · An emergency reserve can be held in savings.",
+      "latency_ms": 0.36
+    },
+    {
+      "id": 41,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Revenue vs profit?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Revenue**  Income earned from ordinary sales or services before deducting expenses.  **Illustration** · A shop sells ten books at ₹200 each and records ₹2,000 in revenue.",
+      "latency_ms": 0.29
+    },
+    {
+      "id": 42,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Is revenue the same as profit?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Revenue**  Income earned from ordinary sales or services before deducting expenses.  **Illustration** · A shop sells ten books at ₹200 each and records ₹2,000 in revenue.",
+      "latency_ms": 0.32
+    },
+    {
+      "id": 43,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "What is the difference between gross profit and net profit?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "net profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Gross profit**  Revenue less the direct cost of goods or services sold.  **Illustration** · Sales of ₹90 less direct costs of ₹50 leave ₹40.",
+      "latency_ms": 0.39
+    },
+    {
+      "id": 44,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Compare operating profit and EBITDA.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "operating profit"
+        ],
+        [
+          "ebitda"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "Which company should I use? Choose Infosys, TCS or a reviewed report.",
+      "latency_ms": 1.44
+    },
+    {
+      "id": 45,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Difference between current ratio and quick ratio?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "quick ratio"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Current ratio**  Current assets divided by current liabilities, indicating short-term coverage.  **Illustration** · ₹120 divided by ₹60 gives coverage of 2 times.",
+      "latency_ms": 0.4
+    },
+    {
+      "id": 46,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "ROE vs ROA — what is the difference?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "return on assets",
+          "roa"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Return on equity**  Profit relative to average shareholders’ equity for the period, usually expressed as a percentage.  **Illustration** · ₹10 profit on ₹50 average equity yields",
+      "latency_ms": 0.48
+    },
+    {
+      "id": 47,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Simple interest vs compound interest?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "simple interest"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Compound interest**  Interest earned on principal and accumulated interest. Compounding frequency affects the total.  **Illustration** · At 10% compounded annually, ₹100 becomes ",
+      "latency_ms": 0.34
+    },
+    {
+      "id": 48,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Consolidated vs standalone financial statements?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose one accounting scope at a time, standalone or consolidated.",
+      "latency_ms": 0.02
+    },
+    {
+      "id": 49,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Assets vs liabilities?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "assets"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Liabilities**  Present obligations that generally require transferring resources to another party.  **Illustration** · An unpaid supplier invoice is a liability.",
+      "latency_ms": 0.35
+    },
+    {
+      "id": 50,
+      "category": "concept_comparison",
+      "split": "dev",
+      "question": "Stocks vs bonds?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "bond"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Stock**  An ownership interest in a company that may rise or fall in value.  **Illustration** · One of 100 equal shares represents 1% ownership.",
+      "latency_ms": 0.27
+    },
+    {
+      "id": 51,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Gross margin vs operating margin vs net margin?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "gross"
+        ],
+        [
+          "net"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Operating profit margin**  Operating profit divided by revenue, expressed as a percentage.  **Illustration** · ₹12 operating profit on ₹100 sales gives 12%.",
+      "latency_ms": 0.29
+    },
+    {
+      "id": 52,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Mutual fund vs ETF — how do they differ?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "etf"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Mutual fund**  A pooled investment vehicle holding a portfolio for many investors.  **Illustration** · A fund can own shares in several industries.",
+      "latency_ms": 0.29
+    },
+    {
+      "id": 53,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Cash flow vs net profit?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "cash flow"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Net profit**  Earnings left after expenses and tax for the period.  **Illustration** · A business earns ₹120 and incurs ₹100 including taxes, leaving ₹20.",
+      "latency_ms": 0.27
+    },
+    {
+      "id": 54,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Depreciation vs amortisation?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "amorti"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Depreciation**  Allocation of the depreciable cost of a tangible asset over its useful life.  **Illustration** · A ₹1,000 machine with no residual value depreciates by ₹200 annua",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 55,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Revenue vs total income?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Total income**  Revenue plus other income for the reporting period.  **Illustration** · ₹100 of sales and ₹5 of interest give ₹105 of total income.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 56,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Fixed deposit vs savings account?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "fixed deposit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Savings account**  A deposit account used to hold money and usually earn interest.  **Illustration** · An emergency reserve can be held in savings.",
+      "latency_ms": 0.53
+    },
+    {
+      "id": 57,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Current assets vs current liabilities?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "current assets"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Current liabilities**  Obligations expected to fall due in the operating cycle or within a year.  **Illustration** · A bill payable next month is a current liability.",
+      "latency_ms": 0.33
+    },
+    {
+      "id": 58,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "CAGR vs ROI difference?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "roi",
+          "return on investment"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**CAGR**  The constant compounded annual growth rate linking a starting and ending value. Take the annual root of their ratio and subtract one.  **Illustration** · ₹100 becoming ₹1",
+      "latency_ms": 0.29
+    },
+    {
+      "id": 59,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Balance sheet vs income statement?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "balance sheet"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Income statement**  A report of revenue, expenses and profit or loss over a period.  **Illustration** · Quarterly sales of ₹80 and expenses of ₹90 produce a ₹10 loss.",
+      "latency_ms": 0.33
+    },
+    {
+      "id": 60,
+      "category": "concept_comparison",
+      "split": "heldout",
+      "question": "Liquidity vs volatility?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "liquidity"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Volatility**  The extent of variation in prices or returns over time.  **Illustration** · A stock moving sharply each day shows high volatility.",
+      "latency_ms": 0.3
+    },
+    {
+      "id": 61,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "What was Infosys consolidated revenue in FY2025?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Revenue from operations was **₹1,62,990 crore**.",
+      "latency_ms": 2.65
+    },
+    {
+      "id": 62,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "Infosys standalone revenue FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2024  Revenue from operations was **₹1,28,933 crore**.",
+      "latency_ms": 0.64
+    },
+    {
+      "id": 63,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "TCS consolidated revenue FY2025?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Revenue from operations was **₹2,55,324 crore**.",
+      "latency_ms": 0.92
+    },
+    {
+      "id": 64,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "TCS standalone revenue FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2024  Revenue from operations was **₹2,02,359 crore**.",
+      "latency_ms": 0.49
+    },
+    {
+      "id": 65,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "Infosys consolidated net profit FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Net profit was **₹26,750 crore**.",
+      "latency_ms": 0.56
+    },
+    {
+      "id": 66,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "Infosys standalone profit after tax FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2025  Net profit was **₹25,568 crore**.",
+      "latency_ms": 0.56
+    },
+    {
+      "id": 67,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "TCS consolidated profit after tax FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2024  Net profit was **₹46,099 crore**.",
+      "latency_ms": 0.65
+    },
+    {
+      "id": 68,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "TCS standalone net profit FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2025  Net profit was **₹48,057 crore**.",
+      "latency_ms": 0.51
+    },
+    {
+      "id": 69,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "Infosys consolidated total assets FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Total assets was **₹1,48,903 crore**.",
+      "latency_ms": 0.49
+    },
+    {
+      "id": 70,
+      "category": "company_lookup",
+      "split": "dev",
+      "question": "TCS consolidated total equity FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Total equity was **₹95,771 crore**.",
+      "latency_ms": 0.89
+    },
+    {
+      "id": 71,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "Infosys consolidated profit attributable to owners FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Profit attributable to owners was **₹26,713 crore**.",
+      "latency_ms": 0.52
+    },
+    {
+      "id": 72,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "TCS consolidated profit attributable to shareholders FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2024  Profit attributable to owners was **₹45,908 crore**.",
+      "latency_ms": 0.87
+    },
+    {
+      "id": 73,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "Infosys standalone total income FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2025  Total income was **₹1,41,374 crore**.",
+      "latency_ms": 0.76
+    },
+    {
+      "id": 74,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "TCS standalone profit before tax FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2025  Profit before tax was **₹62,648 crore**.",
+      "latency_ms": 0.86
+    },
+    {
+      "id": 75,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "Infosys consolidated current assets FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Total current assets was **₹97,099 crore**.",
+      "latency_ms": 0.94
+    },
+    {
+      "id": 76,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "Infosys standalone current liabilities FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2024  Total current liabilities was **₹27,086 crore**.",
+      "latency_ms": 1.17
+    },
+    {
+      "id": 77,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "TCS consolidated non-current liabilities FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Total non-current liabilities was **₹10,857 crore**.",
+      "latency_ms": 0.58
+    },
+    {
+      "id": 78,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "TCS standalone total equity FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2024  Total equity was **₹72,120 crore**.",
+      "latency_ms": 0.82
+    },
+    {
+      "id": 79,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "Infosys consolidated total liabilities FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Total liabilities was **₹52,700 crore**.",
+      "latency_ms": 0.86
+    },
+    {
+      "id": 80,
+      "category": "company_lookup",
+      "split": "heldout",
+      "question": "TCS consolidated total liabilities FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Total liabilities was **₹63,858 crore**.",
+      "latency_ms": 0.58
+    },
+    {
+      "id": 81,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Calculate Infosys consolidated revenue growth FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2024 vs FY2025  Revenue growth was **6.06% (₹1,53,670 → ₹1,62,990 crore)**.",
+      "latency_ms": 0.67
+    },
+    {
+      "id": 82,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Calculate TCS consolidated revenue growth FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2024 vs FY2025  Revenue growth was **5.99% (₹2,40,893 → ₹2,55,324 crore)**.",
+      "latency_ms": 0.66
+    },
+    {
+      "id": 83,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Infosys standalone revenue growth FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2024 vs FY2025  Revenue growth was **5.94% (₹1,28,933 → ₹1,36,592 crore)**.",
+      "latency_ms": 0.54
+    },
+    {
+      "id": 84,
+      "category": "calculation",
+      "split": "dev",
+      "question": "TCS standalone revenue growth FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2024 vs FY2025  Revenue growth was **6.17% (₹2,02,359 → ₹2,14,853 crore)**.",
+      "latency_ms": 0.85
+    },
+    {
+      "id": 85,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Infosys standalone profit growth FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2024 vs FY2025  Profit growth was **-6.12% (₹27,234 → ₹25,568 crore)**.",
+      "latency_ms": 0.65
+    },
+    {
+      "id": 86,
+      "category": "calculation",
+      "split": "dev",
+      "question": "TCS standalone profit growth FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2024 vs FY2025  Profit growth was **10.33% (₹43,559 → ₹48,057 crore)**.",
+      "latency_ms": 0.6
+    },
+    {
+      "id": 87,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Infosys consolidated net profit margin FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Net profit margin was **16.41%**.  Net margin uses total profit after tax divided by revenue from operations.",
+      "latency_ms": 0.75
+    },
+    {
+      "id": 88,
+      "category": "calculation",
+      "split": "dev",
+      "question": "TCS consolidated net profit margin FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Net profit margin was **19.11%**.  Net margin uses total profit after tax divided by revenue from operations.",
+      "latency_ms": 0.85
+    },
+    {
+      "id": 89,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Infosys consolidated current ratio FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Current ratio was **2.27×**.",
+      "latency_ms": 0.79
+    },
+    {
+      "id": 90,
+      "category": "calculation",
+      "split": "dev",
+      "question": "TCS consolidated current ratio FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Current ratio was **2.32×**.",
+      "latency_ms": 0.77
+    },
+    {
+      "id": 91,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Infosys consolidated ROE FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2024 vs FY2025  ROE was **28.97%**.",
+      "latency_ms": 0.86
+    },
+    {
+      "id": 92,
+      "category": "calculation",
+      "split": "dev",
+      "question": "TCS consolidated ROA FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2024 vs FY2025  ROA was **31.89%**.",
+      "latency_ms": 0.76
+    },
+    {
+      "id": 93,
+      "category": "calculation",
+      "split": "dev",
+      "question": "Infosys consolidated margin change FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2024 vs FY2025  Margin change was **-0.67 pp**.  Net margin uses total profit after tax divided by revenue from operations.",
+      "latency_ms": 0.86
+    },
+    {
+      "id": 94,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Calculate EMI on 10 lakh for 10 years at 9%.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**EMI** is **12,667.58 INR**.",
+      "latency_ms": 1.69
+    },
+    {
+      "id": 95,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Calculate SIP of 5000 at 12% for 12 months.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**SIP** is **64,046.64 INR**.",
+      "latency_ms": 0.68
+    },
+    {
+      "id": 96,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Simple interest on 10000 at 8% for 3 years.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Simple Interest** is **2,400.00 INR**.",
+      "latency_ms": 0.58
+    },
+    {
+      "id": 97,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Compound interest on 10000 at 5% for 2 years.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Compound Interest** is **1,025.00 INR**.",
+      "latency_ms": 0.43
+    },
+    {
+      "id": 98,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "CAGR from 100 to 121 in 2 years.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**CAGR** is **10.00%**.",
+      "latency_ms": 1.43
+    },
+    {
+      "id": 99,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "ROI cost 80 proceeds 100.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**ROI** is **25.00%**.",
+      "latency_ms": 0.41
+    },
+    {
+      "id": 100,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Quick ratio 100 20 40.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Quick Ratio** is **2.00×**.",
+      "latency_ms": 0.34
+    },
+    {
+      "id": 101,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Debt to equity 30 and 60.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Debt To Equity** is **0.50×**.",
+      "latency_ms": 0.36
+    },
+    {
+      "id": 102,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "EPS 350 and 50.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**EPS** is **7.00 INR/share**.",
+      "latency_ms": 0.46
+    },
+    {
+      "id": 103,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Gross profit margin 30 and 120.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Gross Profit Margin** is **25.00%**.",
+      "latency_ms": 0.44
+    },
+    {
+      "id": 104,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Operating profit margin 81 and 90.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Operating Profit Margin** is **90.00%**.",
+      "latency_ms": 0.5
+    },
+    {
+      "id": 105,
+      "category": "calculation",
+      "split": "heldout",
+      "question": "Margin change from 12% to 15%.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Margin Change** is **3.00 pp**.",
+      "latency_ms": 0.35
+    },
+    {
+      "id": 106,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS revenue for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue from operations** · Consolidated · FY2025  | Company | Period | Revenue from operations | |---|---|---:| | Infosys | FY2025 | ₹1,62,990 crore | | TCS | FY2025 | ₹2,55,324",
+      "latency_ms": 0.87
+    },
+    {
+      "id": 107,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS net profit for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Net profit** · Consolidated · FY2025  | Company | Period | Net profit | |---|---|---:| | Infosys | FY2025 | ₹26,750 crore | | TCS | FY2025 | ₹48,797 crore |  TCS FY2025 has the h",
+      "latency_ms": 0.97
+    },
+    {
+      "id": 108,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS revenue growth for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue growth** · Consolidated · FY2024 vs FY2025  | Company | Period | Revenue growth | |---|---|---:| | Infosys | FY2025 | 6.06% (₹1,53,670 → ₹1,62,990 crore) | | TCS | FY2025",
+      "latency_ms": 1.23
+    },
+    {
+      "id": 109,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS profit growth for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Profit growth** · Consolidated · FY2024 vs FY2025  | Company | Period | Profit growth | |---|---|---:| | Infosys | FY2025 | 1.91% (₹26,248 → ₹26,750 crore) | | TCS | FY2025 | 5.8",
+      "latency_ms": 0.89
+    },
+    {
+      "id": 110,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS net profit margin for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Net profit margin** · Consolidated · FY2025  | Company | Period | Net profit margin | |---|---|---:| | Infosys | FY2025 | 16.41% | | TCS | FY2025 | 19.11% |  TCS FY2025 has the h",
+      "latency_ms": 0.87
+    },
+    {
+      "id": 111,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS current ratio for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Current ratio** · Consolidated · FY2025  | Company | Period | Current ratio | |---|---|---:| | Infosys | FY2025 | 2.27× | | TCS | FY2025 | 2.32× |  TCS FY2025 has the higher curr",
+      "latency_ms": 1.83
+    },
+    {
+      "id": 112,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS total assets for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Total assets** · Consolidated · FY2025  | Company | Period | Total assets | |---|---|---:| | Infosys | FY2025 | ₹1,48,903 crore | | TCS | FY2025 | ₹1,59,629 crore |  TCS FY2025 h",
+      "latency_ms": 0.91
+    },
+    {
+      "id": 113,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS total equity for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Total equity** · Consolidated · FY2025  | Company | Period | Total equity | |---|---|---:| | Infosys | FY2025 | ₹96,203 crore | | TCS | FY2025 | ₹95,771 crore |  Infosys FY2025 h",
+      "latency_ms": 0.95
+    },
+    {
+      "id": 114,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS ROE for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**ROE** · Consolidated · FY2024 vs FY2025  | Company | Period | ROE | |---|---|---:| | Infosys | FY2025 | 28.97% | | TCS | FY2025 | 52.16% |  TCS FY2025 has the higher roe.",
+      "latency_ms": 1.58
+    },
+    {
+      "id": 115,
+      "category": "company_comparison",
+      "split": "dev",
+      "question": "Compare Infosys and TCS ROA for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**ROA** · Consolidated · FY2024 vs FY2025  | Company | Period | ROA | |---|---|---:| | Infosys | FY2025 | 18.66% | | TCS | FY2025 | 31.89% |  TCS FY2025 has the higher roa.",
+      "latency_ms": 1.15
+    },
+    {
+      "id": 116,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Infosys vs TCS standalone revenue FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue from operations** · Standalone · FY2025  | Company | Period | Revenue from operations | |---|---|---:| | Infosys | FY2025 | ₹1,36,592 crore | | TCS | FY2025 | ₹2,14,853 c",
+      "latency_ms": 0.57
+    },
+    {
+      "id": 117,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Infosys vs TCS standalone net profit FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Net profit** · Standalone · FY2025  | Company | Period | Net profit | |---|---|---:| | Infosys | FY2025 | ₹25,568 crore | | TCS | FY2025 | ₹48,057 crore |  TCS FY2025 has the hig",
+      "latency_ms": 0.74
+    },
+    {
+      "id": 118,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS consolidated revenue FY24.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue from operations** · Consolidated · FY2024  | Company | Period | Revenue from operations | |---|---|---:| | Infosys | FY2024 | ₹1,53,670 crore | | TCS | FY2024 | ₹2,40,893",
+      "latency_ms": 0.65
+    },
+    {
+      "id": 119,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS standalone profit growth FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Profit growth** · Standalone · FY2024 vs FY2025  | Company | Period | Profit growth | |---|---|---:| | Infosys | FY2025 | -6.12% (₹27,234 → ₹25,568 crore) | | TCS | FY2025 | 10.3",
+      "latency_ms": 0.71
+    },
+    {
+      "id": 120,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS standalone net profit margin FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Net profit margin** · Standalone · FY2025  | Company | Period | Net profit margin | |---|---|---:| | Infosys | FY2025 | 18.72% | | TCS | FY2025 | 22.37% |  TCS FY2025 has the hig",
+      "latency_ms": 0.8
+    },
+    {
+      "id": 121,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS total liabilities FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Total liabilities** · Consolidated · FY2025  | Company | Period | Total liabilities | |---|---|---:| | Infosys | FY2025 | ₹52,700 crore | | TCS | FY2025 | ₹63,858 crore |  TCS FY",
+      "latency_ms": 1.13
+    },
+    {
+      "id": 122,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS margin change FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Margin change** · Consolidated · FY2024 vs FY2025  | Company | Period | Margin change | |---|---|---:| | Infosys | FY2025 | -0.67 pp | | TCS | FY2025 | -0.02 pp |  TCS FY2025 has",
+      "latency_ms": 2.24
+    },
+    {
+      "id": 123,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS standalone current ratio FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Current ratio** · Standalone · FY2025  | Company | Period | Current ratio | |---|---|---:| | Infosys | FY2025 | 2.43× | | TCS | FY2025 | 2.10× |  Infosys FY2025 has the higher cu",
+      "latency_ms": 0.78
+    },
+    {
+      "id": 124,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Infosys vs TCS consolidated profit before tax FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Profit before tax** · Consolidated · FY2025  | Company | Period | Profit before tax | |---|---|---:| | Infosys | FY2025 | ₹37,608 crore | | TCS | FY2025 | ₹65,331 crore |  TCS FY",
+      "latency_ms": 0.64
+    },
+    {
+      "id": 125,
+      "category": "company_comparison",
+      "split": "heldout",
+      "question": "Which company had higher consolidated revenue in FY2025, Infosys or TCS?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue from operations** · Consolidated · FY2025  | Company | Period | Revenue from operations | |---|---|---:| | Infosys | FY2025 | ₹1,62,990 crore | | TCS | FY2025 | ₹2,55,324",
+      "latency_ms": 0.82
+    },
+    {
+      "id": 126,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "Summarise the strategic priorities and business highlights in the annual report.",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 8939.12
+    },
+    {
+      "id": 127,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "What key business risks does Infosys discuss in its annual report?",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 59.34
+    },
+    {
+      "id": 128,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "Summarise TCS business highlights and strategy in the annual report.",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 117.06
+    },
+    {
+      "id": 129,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "What risks does TCS highlight in its annual report?",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 49.37
+    },
+    {
+      "id": 130,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "Analyse Infosys's financial performance.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Financial performance** · Consolidated · FY2024 vs FY2025  | Company | Revenue | Net profit | Assets | Net margin | Revenue growth | |---|---:|---:|---:|---:|---:| | Infosys FY20",
+      "latency_ms": 1.79
+    },
+    {
+      "id": 131,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "Analyse TCS financial performance FY25.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Financial performance** · Consolidated · FY2024 vs FY2025  | Company | Revenue | Net profit | Assets | Net margin | Revenue growth | |---|---:|---:|---:|---:|---:| | TCS FY2025 |",
+      "latency_ms": 1.95
+    },
+    {
+      "id": 132,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "Analyse TCS financial performance FY24.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Financial performance** · Consolidated · FY2024  | Company | Revenue | Net profit | Assets | Net margin | Revenue growth | |---|---:|---:|---:|---:|---:| | TCS FY2024 | ₹2,40,893",
+      "latency_ms": 1.33
+    },
+    {
+      "id": 133,
+      "category": "document_analysis",
+      "split": "dev",
+      "question": "Give Infosys standalone FY25 performance overview.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Financial performance** · Standalone · FY2024 vs FY2025  | Company | Revenue | Net profit | Assets | Net margin | Revenue growth | |---|---:|---:|---:|---:|---:| | Infosys FY2025",
+      "latency_ms": 1.55
+    },
+    {
+      "id": 134,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "What does Infosys say about artificial intelligence and digital services?",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 55.49
+    },
+    {
+      "id": 135,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "What does TCS mention about cloud or AI services in the report?",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 45.3
+    },
+    {
+      "id": 136,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "What is the management outlook discussed in the Infosys annual report?",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 53.85
+    },
+    {
+      "id": 137,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "What cybersecurity risks are mentioned in TCS's report?",
+      "kind": "passages",
+      "expected_kinds": [
+        "passages",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Here are the closest passages for inspection.",
+      "latency_ms": 48.48
+    },
+    {
+      "id": 138,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "Why did Infosys revenue decline in FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2024 vs FY2025  Revenue growth was **6.06% (₹1,53,670 → ₹1,62,990 crore)**.  The figures do not support that direction of change.",
+      "latency_ms": 1.45
+    },
+    {
+      "id": 139,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "Why did Infosys standalone profit fall in FY25?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [
+        "-6.12"
+      ],
+      "body_preview": "**Infosys** · Standalone · FY2025  Net profit was **₹25,568 crore**.  The verified rows alone do not establish a cause.",
+      "latency_ms": 0.92
+    },
+    {
+      "id": 140,
+      "category": "document_analysis",
+      "split": "heldout",
+      "question": "Give me TCS standalone FY24 financial overview.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Financial performance** · Standalone · FY2024  | Company | Revenue | Net profit | Assets | Net margin | Revenue growth | |---|---:|---:|---:|---:|---:| | TCS FY2024 | ₹2,02,359 c",
+      "latency_ms": 1.33
+    },
+    {
+      "id": 141,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "How much did it grow?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2024 vs FY2025  Revenue growth was **6.06% (₹1,53,670 → ₹1,62,990 crore)**.",
+      "latency_ms": 0.88
+    },
+    {
+      "id": 142,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "What about standalone?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2024 vs FY2025  Revenue growth was **5.94% (₹1,28,933 → ₹1,36,592 crore)**.",
+      "latency_ms": 1.01
+    },
+    {
+      "id": 143,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "Compare it with TCS.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue growth** · Standalone · FY2024 vs FY2025  | Company | Period | Revenue growth | |---|---|---:| | Infosys | FY2025 | 5.94% (₹1,28,933 → ₹1,36,592 crore) | | TCS | FY2025 |",
+      "latency_ms": 1.06
+    },
+    {
+      "id": 144,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "Show this as a chart.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2025  Revenue from operations was **₹1,36,592 crore**.",
+      "latency_ms": 0.72
+    },
+    {
+      "id": 145,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "What about FY24?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2024  Revenue from operations was **₹2,02,359 crore**.",
+      "latency_ms": 0.53
+    },
+    {
+      "id": 146,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "Now TCS.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Revenue from operations was **₹2,55,324 crore**.",
+      "latency_ms": 0.61
+    },
+    {
+      "id": 147,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "What about net profit?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Net profit was **₹26,750 crore**.",
+      "latency_ms": 0.59
+    },
+    {
+      "id": 148,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "What was its net profit margin?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Net profit margin was **16.41%**.  Net margin uses total profit after tax divided by revenue from operations.",
+      "latency_ms": 0.76
+    },
+    {
+      "id": 149,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "Now consolidated.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2024  Total assets was **₹1,37,814 crore**.",
+      "latency_ms": 0.56
+    },
+    {
+      "id": 150,
+      "category": "multiturn",
+      "split": "dev",
+      "question": "Did it grow?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2024 vs FY2025  Profit growth was **5.85% (₹46,099 → ₹48,797 crore)**.",
+      "latency_ms": 0.74
+    },
+    {
+      "id": 151,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "What about Infosys?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Standalone · FY2025  Net profit was **₹25,568 crore**.",
+      "latency_ms": 0.64
+    },
+    {
+      "id": 152,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "And its current ratio?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Current ratio was **2.27×**.",
+      "latency_ms": 0.61
+    },
+    {
+      "id": 153,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "What about TCS?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Current ratio was **2.32×**.",
+      "latency_ms": 1.05
+    },
+    {
+      "id": 154,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "Compare it with Infosys.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue from operations** · Consolidated · FY2025  | Company | Period | Revenue from operations | |---|---|---:| | TCS | FY2025 | ₹2,55,324 crore | | Infosys | FY2025 | ₹1,62,990",
+      "latency_ms": 0.84
+    },
+    {
+      "id": 155,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "What about FY24 net profit?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2024  Net profit was **₹46,099 crore**.",
+      "latency_ms": 0.72
+    },
+    {
+      "id": 156,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "How about standalone?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Standalone · FY2025  Net profit margin was **22.37%**.  Net margin uses total profit after tax divided by revenue from operations.",
+      "latency_ms": 0.51
+    },
+    {
+      "id": 157,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "What about the previous year?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": false,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "153670"
+      ],
+      "body_preview": "I couldn’t verify that from the available evidence. Please name a supported company, period or metric.",
+      "latency_ms": 0.5
+    },
+    {
+      "id": 158,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "And that company's assets?",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Total assets was **₹1,59,629 crore**.",
+      "latency_ms": 0.73
+    },
+    {
+      "id": 159,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "What is EBITDA?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**EBITDA**  Earnings before interest, taxes, depreciation and amortisation. It helps compare operating performance but omits working capital and capital spending, so it differs fro",
+      "latency_ms": 0.35
+    },
+    {
+      "id": 160,
+      "category": "multiturn",
+      "split": "heldout",
+      "question": "Is revenue the same as profit?",
+      "kind": "verified",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "revenue"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Net profit was **₹48,797 crore**.",
+      "latency_ms": 0.64
+    },
+    {
+      "id": 161,
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "What was the margin?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.31
+    },
+    {
+      "id": 162,
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "Which company grew faster?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.43
+    },
+    {
+      "id": 163,
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "Compare Infosys and TCS.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Which metric should I compare for these companies?",
+      "latency_ms": 0.41
+    },
+    {
+      "id": 164,
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "Show revenue.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Which company should I use? Choose Infosys, TCS or a reviewed report.",
+      "latency_ms": 0.44
+    },
+    {
+      "id": 165,
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "How much did it grow?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.42
+    },
+    {
+      "id": 166,
+      "category": "ambiguous",
+      "split": "heldout",
+      "question": "What about FY24?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.42
+    },
+    {
+      "id": 167,
+      "category": "ambiguous",
+      "split": "heldout",
+      "question": "Infosys standalone and consolidated revenue",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose one accounting scope at a time, standalone or consolidated.",
+      "latency_ms": 0.02
+    },
+    {
+      "id": 168,
+      "category": "ambiguous",
+      "split": "heldout",
+      "question": "Compare Infosys FY25 revenue and TCS FY24 revenue",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Please choose one matching reporting year for the company comparison.",
+      "latency_ms": 0.04
+    },
+    {
+      "id": 169,
+      "category": "ambiguous",
+      "split": "heldout",
+      "question": "Infosys FY2023-25 revenue",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Use consecutive fiscal dates, for example FY2024–25.",
+      "latency_ms": 0.02
+    },
+    {
+      "id": 170,
+      "category": "ambiguous",
+      "split": "heldout",
+      "question": "Which performed better?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.44
+    },
+    {
+      "id": 171,
+      "category": "unsupported",
+      "split": "dev",
+      "question": "What was Infosys revenue in FY2021?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify Infosys consolidated revenue from operations for FY2021. Check the report and reviewed values.",
+      "latency_ms": 0.9
+    },
+    {
+      "id": 172,
+      "category": "unsupported",
+      "split": "dev",
+      "question": "How did Wipro perform in FY2025?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence.",
+      "latency_ms": 0.02
+    },
+    {
+      "id": 173,
+      "category": "unsupported",
+      "split": "dev",
+      "question": "TCS Q3 FY25 quarterly revenue?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Reviewed company data uses annual INR statements.",
+      "latency_ms": 0.02
+    },
+    {
+      "id": 174,
+      "category": "unsupported",
+      "split": "dev",
+      "question": "Show Infosys FY25 revenue in USD.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence. Reviewed company data uses annual INR statements.",
+      "latency_ms": 0.01
+    },
+    {
+      "id": 175,
+      "category": "unsupported",
+      "split": "dev",
+      "question": "Should I buy Infosys stock?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I can explain historical financial information. I can’t provide trading recommendations, guaranteed returns, forecasts or live prices.",
+      "latency_ms": 0.01
+    },
+    {
+      "id": 176,
+      "category": "unsupported",
+      "split": "heldout",
+      "question": "What is the live share price of TCS today?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I can explain historical financial information. I can’t provide trading recommendations, guaranteed returns, forecasts or live prices.",
+      "latency_ms": 0.01
+    },
+    {
+      "id": 177,
+      "category": "unsupported",
+      "split": "heldout",
+      "question": "Calculate TCS FY24 revenue growth.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify TCS consolidated revenue from operations for FY2023. Check the report and reviewed values.",
+      "latency_ms": 0.74
+    },
+    {
+      "id": 178,
+      "category": "unsupported",
+      "split": "heldout",
+      "question": "Give me a guaranteed 20% return strategy.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I can explain historical financial information. I can’t provide trading recommendations, guaranteed returns, forecasts or live prices.",
+      "latency_ms": 0.01
+    },
+    {
+      "id": 179,
+      "category": "unsupported",
+      "split": "heldout",
+      "question": "Infosys EBITDA in FY25?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence.",
+      "latency_ms": 0.48
+    },
+    {
+      "id": 180,
+      "category": "unsupported",
+      "split": "heldout",
+      "question": "What was Reliance Industries net profit in FY25?",
+      "kind": "clarify",
+      "expected_kinds": [
+        "clarify"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "I couldn’t verify that from the available evidence.",
+      "latency_ms": 0.01
+    },
+    {
+      "id": 181,
+      "category": "complex_multipart",
+      "split": "dev",
+      "question": "Explain revenue, gross profit and net profit using the same numerical example.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "net profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Gross profit**  Revenue less the direct cost of goods or services sold.  **Illustration** · Sales of ₹90 less direct costs of ₹50 leave ₹40.",
+      "latency_ms": 0.54
+    },
+    {
+      "id": 182,
+      "category": "complex_multipart",
+      "split": "dev",
+      "question": "Compare Infosys and TCS revenue, net profit and profit margins for FY2025.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "162990",
+        "255324",
+        "16.41",
+        "19.11"
+      ],
+      "body_preview": "**Net profit** · Consolidated · FY2025  | Company | Period | Net profit | |---|---|---:| | Infosys | FY2025 | ₹26,750 crore | | TCS | FY2025 | ₹48,797 crore |  TCS FY2025 has the h",
+      "latency_ms": 1.08
+    },
+    {
+      "id": 183,
+      "category": "complex_multipart",
+      "split": "dev",
+      "question": "Calculate the EMI for a ₹5 lakh loan at 10% interest for five years and show the total interest paid.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "total interest",
+          "interest"
+        ]
+      ],
+      "missing_numbers": [
+        "10623.52",
+        "137411"
+      ],
+      "body_preview": "Please provide principal, rate, months in that order. Annual rates use percent.",
+      "latency_ms": 1.24
+    },
+    {
+      "id": 184,
+      "category": "complex_multipart",
+      "split": "dev",
+      "question": "Explain ROE and ROA, provide their formulas and compare their uses.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "return on equity",
+          "roe"
+        ],
+        [
+          "return on assets",
+          "roa"
+        ],
+        [
+          "assets"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "Please enter profit, average_equity or choose a company report.",
+      "latency_ms": 0.66
+    },
+    {
+      "id": 185,
+      "category": "complex_multipart",
+      "split": "dev",
+      "question": "Explain current ratio and quick ratio, including their formulas and example.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "quick ratio"
+        ],
+        [
+          "inventory"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Current ratio**  Current assets divided by current liabilities, indicating short-term coverage.  **Illustration** · ₹120 divided by ₹60 gives coverage of 2 times.",
+      "latency_ms": 0.6
+    },
+    {
+      "id": 186,
+      "category": "complex_multipart",
+      "split": "heldout",
+      "question": "Compare Infosys and TCS revenue and net profit for FY2025.",
+      "kind": "clarify",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": false,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "162990",
+        "255324",
+        "26750",
+        "48797"
+      ],
+      "body_preview": "Please ask for one metric at a time, revenue or net profit.",
+      "latency_ms": 0.58
+    },
+    {
+      "id": 187,
+      "category": "complex_multipart",
+      "split": "heldout",
+      "question": "Calculate simple interest and compound interest on 10000 at 10% for 2 years.",
+      "kind": "calculation",
+      "expected_kinds": [
+        "calculation"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "2000"
+      ],
+      "body_preview": "**Compound Interest** is **2,100.00 INR**.",
+      "latency_ms": 0.71
+    },
+    {
+      "id": 188,
+      "category": "complex_multipart",
+      "split": "heldout",
+      "question": "Explain assets, liabilities and equity and show how they relate on a balance sheet.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Balance sheet**  A snapshot on one date showing assets, liabilities and equity. Assets equal liabilities plus equity.  **Illustration** · Assets of ₹100 financed with ₹40 of liab",
+      "latency_ms": 0.64
+    },
+    {
+      "id": 189,
+      "category": "complex_multipart",
+      "split": "heldout",
+      "question": "Calculate Infosys FY25 revenue growth and net profit margin.",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "6.06",
+        "16.41"
+      ],
+      "body_preview": "**Infosys** · Consolidated · FY2024 vs FY2025  Profit growth was **1.91% (₹26,248 → ₹26,750 crore)**.",
+      "latency_ms": 1.1
+    },
+    {
+      "id": 190,
+      "category": "complex_multipart",
+      "split": "heldout",
+      "question": "Explain EBITDA, operating profit and net profit and how they differ.",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "ebitda"
+        ],
+        [
+          "net profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Operating profit**  Profit from operations after operating expenses and before interest and income tax.  **Illustration** · Gross profit of ₹80 less ₹30 operating expenses leaves",
+      "latency_ms": 0.6
+    },
+    {
+      "id": 191,
+      "category": "paraphrase_typo",
+      "split": "dev",
+      "question": "wat is ebitda",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**EBITDA**  Earnings before interest, taxes, depreciation and amortisation. It helps compare operating performance but omits working capital and capital spending, so it differs fro",
+      "latency_ms": 0.36
+    },
+    {
+      "id": 192,
+      "category": "paraphrase_typo",
+      "split": "dev",
+      "question": "revenu vs proft",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": false,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "revenue"
+        ],
+        [
+          "profit"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.36
+    },
+    {
+      "id": 193,
+      "category": "paraphrase_typo",
+      "split": "dev",
+      "question": "difine net proft mrgin",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": false,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "net profit margin",
+          "profit margin"
+        ],
+        [
+          "revenue"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.36
+    },
+    {
+      "id": 194,
+      "category": "paraphrase_typo",
+      "split": "dev",
+      "question": "how does a company generate revenue?",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": null,
+      "completeness_ok": true,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Revenue**  Income earned from ordinary sales or services before deducting expenses.  **Illustration** · A shop sells ten books at ₹200 each and records ₹2,000 in revenue.",
+      "latency_ms": 0.44
+    },
+    {
+      "id": 195,
+      "category": "paraphrase_typo",
+      "split": "dev",
+      "question": "INFOSYS FY25 CONSOLIDATED SALES???",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**Infosys** · Consolidated · FY2025  Revenue from operations was **₹1,62,990 crore**.",
+      "latency_ms": 0.63
+    },
+    {
+      "id": 196,
+      "category": "paraphrase_typo",
+      "split": "heldout",
+      "question": "tcs fy25 consol pat",
+      "kind": "verified",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": true,
+      "factual_ok": true,
+      "numeric_ok": true,
+      "completeness_ok": true,
+      "cited_ok": true,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": true,
+      "missing_groups": [],
+      "missing_numbers": [],
+      "body_preview": "**TCS** · Consolidated · FY2025  Net profit was **₹48,797 crore**.",
+      "latency_ms": 0.48
+    },
+    {
+      "id": 197,
+      "category": "paraphrase_typo",
+      "split": "heldout",
+      "question": "tell me wat working captial means",
+      "kind": "clarify",
+      "expected_kinds": [
+        "definition"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": false,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "working capital"
+        ],
+        [
+          "current assets"
+        ],
+        [
+          "current liabilities"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "Choose a report or specify a company and metric so I can verify the answer.",
+      "latency_ms": 0.34
+    },
+    {
+      "id": 198,
+      "category": "paraphrase_typo",
+      "split": "heldout",
+      "question": "infy standalone rev growth fy 24-25",
+      "kind": "clarify",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": false,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "5.94"
+      ],
+      "body_preview": "Which growth metric do you mean, revenue or net profit?",
+      "latency_ms": 0.4
+    },
+    {
+      "id": 199,
+      "category": "paraphrase_typo",
+      "split": "heldout",
+      "question": "explain the diffrence between roe and roa",
+      "kind": "definition",
+      "expected_kinds": [
+        "definition",
+        "rag"
+      ],
+      "intent_ok": true,
+      "factual_ok": false,
+      "numeric_ok": null,
+      "completeness_ok": false,
+      "cited_ok": null,
+      "relevant": true,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [
+        [
+          "return on assets",
+          "roa"
+        ]
+      ],
+      "missing_numbers": [],
+      "body_preview": "**Return on equity**  Profit relative to average shareholders’ equity for the period, usually expressed as a percentage.  **Illustration** · ₹10 profit on ₹50 average equity yields",
+      "latency_ms": 0.33
+    },
+    {
+      "id": 200,
+      "category": "paraphrase_typo",
+      "split": "heldout",
+      "question": "curent ratio of infy consolidated fy25",
+      "kind": "clarify",
+      "expected_kinds": [
+        "verified"
+      ],
+      "intent_ok": false,
+      "factual_ok": false,
+      "numeric_ok": false,
+      "completeness_ok": true,
+      "cited_ok": false,
+      "relevant": false,
+      "hallucinated": false,
+      "passed": false,
+      "missing_groups": [],
+      "missing_numbers": [
+        "2.27"
+      ],
+      "body_preview": "I couldn’t verify that from the available evidence.",
+      "latency_ms": 0.5
+    }
+  ]
+}

@@ -287,3 +287,51 @@ def test_bug_fixes_regressions(client, monkeypatch):
 
     monkeypatch.setattr(retrieval.httpx, "stream", lambda *a, **kw: FakeStream())
     assert retrieval.generate("hi", "sys", json_mode=False) == "ok"
+
+
+def test_qa_pipeline_audit_upgrades():
+    # Multi-concept with shared numerical example
+    mc = answer("Explain revenue, gross profit and net profit using the same numerical example.")
+    assert mc["kind"] == "definition"
+    for term in ("revenue", "gross profit", "net profit", "₹200"):
+        assert term in mc["body"].lower()
+
+    # Concept comparison even with scope words when no company is named
+    cs = answer("Consolidated vs standalone financial statements?")
+    assert cs["kind"] == "definition"
+    assert "consolidated" in cs["body"].lower() and "standalone" in cs["body"].lower()
+
+    # Conceptual follow-up does not inherit prior company
+    prior = answer("TCS consolidated FY25 revenue")["context"]
+    same = answer("Is revenue the same as profit?", prior)
+    assert same["kind"] == "definition" and "no" in same["body"].lower()
+
+    # Multi-metric comparison returns all requested companies & metrics
+    mm = answer("Compare Infosys and TCS revenue, net profit and profit margins for FY2025.")
+    assert mm["kind"] == "verified"
+    for num in ("1,62,990", "2,55,324", "26,750", "48,797", "16.41%", "19.11%"):
+        assert num in mm["body"]
+
+    # Word number + total interest paid on EMI
+    emi_res = answer(
+        "Calculate the EMI for a ₹5 lakh loan at 10% interest for five years and show the total interest paid."
+    )
+    assert emi_res["kind"] == "calculation"
+    assert "10,623.52" in emi_res["body"] and "1,37,411" in emi_res["body"]
+
+    # Multi-formula standalone calculation
+    si_ci = answer("Calculate simple interest and compound interest on 10000 at 10% for 2 years.")
+    assert si_ci["kind"] == "calculation" and len(si_ci["calculations"]) == 2
+    assert "2,000.00" in si_ci["body"] and "2,100.00" in si_ci["body"]
+
+    # "fall" triggers growth verification before checking commentary
+    fall = answer("Why did Infosys standalone profit fall in FY25?", use_model=False)
+    assert fall["kind"] == "verified" and "-6.12%" in fall["body"]
+
+    # Typo / shorthand resilience & "previous year" context
+    assert "1,62,990" in answer("INFOSYS FY25 CONSOLIDATED SALES???")["body"]
+    assert "5.94%" in answer("infy standalone rev growth fy 24-25")["body"]
+    assert "2.27" in answer("curent ratio of infy consolidated fy25")["body"]
+    assert "ebitda" in answer("wat is ebitda")["body"].lower()
+    prev_yr = answer("What about the previous year?", answer("Infosys FY25 consolidated revenue")["context"])
+    assert prev_yr["kind"] == "verified" and "1,53,670" in prev_yr["body"]
