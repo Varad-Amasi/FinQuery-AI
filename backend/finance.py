@@ -9,7 +9,10 @@ def rule(name, fields, formula, unit, fn):
     RULES[name] = (fields.split(), formula, unit, fn)
 
 def dec(value):
-    s = str(value).strip().replace("₹","").replace(",","").strip()
+    s = str(value).strip().replace("₹","").strip()
+    if "," in s and not re.fullmatch(r"(?:-|\()?(?:\d{1,2}(?:,\d\d)*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\)?",s):
+        raise ValueError("Check the comma grouping of the amount.")
+    s=s.replace(",","")
     if s.startswith("(") and s.endswith(")"):
         s = "-" + s[1:-1]
     if not re.fullmatch(r"-?\d{1,30}(?:\.\d{1,16})?",s):
@@ -60,12 +63,14 @@ rule("sip","payment rate months","payment × ((1 + r) ^ months − 1) × (1 + r)
 rule("absolute change","previous current","current − previous","money",lambda a,b:b-a)
 rule("margin change","previous current","current − previous","pp",lambda a,b:b-a)
 
-def calculate(name, inputs, scale="rupees", periods=None, currency="INR"):
+def calculate(name, inputs, scale="rupees", periods=None, currency="INR", scopes=None, units=None):
     if name not in RULES or scale not in SCALES or currency!="INR":
         raise ValueError("Use a supported formula and a single INR scale.")
     fields,formula,unit,fn=RULES[name]
     if set(inputs)!=set(fields):
         raise ValueError("Required inputs are "+", ".join(fields))
+    if scopes and (len(set(scopes))>1 or not set(scopes)<= {"consolidated","standalone"}):
+        raise ValueError("Use a single accounting scope.")
     if periods:
         if "previous" in fields:
             if len(periods)!=2 or periods[1]!=periods[0]+1:
@@ -73,6 +78,11 @@ def calculate(name, inputs, scale="rupees", periods=None, currency="INR"):
         elif len(set(periods))>1:
             raise ValueError("Use matching financial periods.")
     values={k:dec(inputs[k]) for k in fields}
+    if units:
+        for k,input_unit in units.items():
+            if k not in values or input_unit not in SCALES or k in ("months","years","weighted_shares","rate"):
+                raise ValueError("Use compatible INR units for monetary inputs only.")
+            values[k]=values[k]*SCALES[input_unit]/SCALES[scale]
     for k,v in values.items():
         if k in ("months","years") and (v<=0 or v>1200 or (k=="months" and v!=int(v))):
             raise ValueError("Use a positive term of at most 1,200 periods and whole months.")
@@ -101,7 +111,12 @@ def calculate(name, inputs, scale="rupees", periods=None, currency="INR"):
                     subs=f"{indian(next(iter(values.values())))} {'÷' if name=='emi' else '×'} {values['months']} (zero interest)"
             if "growth" in name:
                 steps.append("Absolute change = "+indian(values["current"]-values["previous"])+" "+scale)
-            if unit=="money":
+            if unit=="money" and name!="absolute change" and scale!="rupees":
+                value*=SCALES[scale]
+                formula=f"({formula}) × {SCALES[scale]}"
+                subs=f"({subs}) × {indian(SCALES[scale])}"
+                unit="INR"
+            elif unit=="money":
                 unit="INR" if scale=="rupees" else "INR "+scale
             result=indian(value,2)
             display=result+("" if unit in ("%","×") else " ")+unit
@@ -129,10 +144,30 @@ def from_question(name,text):
     units=[(m[1] or "").rstrip("s") for m in matches]
     scale=next((u for u in units if u in ("lakh","crore")),"rupees")
     amounts={}
-    for field,m,u in zip(fields,matches,units):
+    remaining=fields.copy()
+    labels=[]
+    for u in units:
+        label=None
+        if u=="%" and "rate" in fields:
+            label="rate"
+        if u in ("year","month"):
+            label=next((k for k in fields if k in ("years","months")),None)
+            if not label:
+                raise ValueError("Please separate periods from monetary amounts.")
+        if label:
+            if label not in remaining:
+                raise ValueError("Specify one annual rate and one term.")
+            remaining.remove(label)
+        labels.append(label)
+    for label,m,u in zip(labels,matches,units):
+        field=label or remaining.pop(0)
         v=dec(re.match(r"-?[\d,.]+",m[0])[0].rstrip(".,"))
         if u in ("crore","lakh","rupee"):
+            if field in ("years","months","rate","weighted_shares"):
+                raise ValueError("Check the amount, rate and time units.")
             v=v*SCALES["rupees" if u=="rupee" else u]/SCALES[scale]
+        elif u=="%" and field!="rate" and name!="margin change":
+            raise ValueError("Use amounts for this formula, not percentages.")
         if field=="months" and u=="year":
             v*=12
         if field=="years" and u=="month":
@@ -141,3 +176,4 @@ def from_question(name,text):
     if name.endswith("margin") and re.search(r"revenue|sales",text,re.I) and re.search(r"revenue|sales",text,re.I).start()<text.lower().rfind("profit"):
         amounts=dict(zip(fields,reversed(list(amounts.values()))))
     return calculate(name,amounts,scale)
+

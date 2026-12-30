@@ -4,6 +4,7 @@ from collections import defaultdict
 import httpx
 import numpy as np
 from .db import ROOT, db, rows
+from .finance import operation
 
 MODEL=os.getenv("OLLAMA_MODEL","qwen2.5:3b")
 HOST="http://127.0.0.1:11434"
@@ -68,7 +69,15 @@ def terms(s):
     return {t for t in re.findall("[a-z0-9]{2,}",s.lower()) if t not in STOP}
 
 def retrieve(question,report=None,scope=None,year=None,hybrid=True):
-    tokens=sorted(terms(question))[:40]
+    query_text=re.sub(r"\b(?:sales|turnover)\b","revenue from operations",question.lower())
+    query_text=re.sub(r"\bfy\s*(\d\d)\b",r"FY20\1",query_text)
+    inputs={"net profit margin":"profit after tax revenue from operations",
+            "current ratio":"total current assets total current liabilities",
+            "profit growth":"profit after tax","revenue growth":"revenue from operations"}
+    op=operation(question)
+    if op in inputs:
+        query_text+=" "+inputs[op]
+    tokens=sorted(terms(query_text))[:40]
     summary=bool(re.search(r"summar|overview|highlights",question,re.I))
     if summary:
         tokens=["strategy","performance","business","highlights","growth","priorities"]
@@ -76,11 +85,12 @@ def retrieve(question,report=None,scope=None,year=None,hybrid=True):
     where=" WHERE r.status='ready' AND (? IS NULL OR r.id=?)"
     params=(report,report)
     if scope:
-        where+=" AND lower(p.section) NOT LIKE ?"
-        params+=("%"+("standalone" if scope=="consolidated" else "consolidated")+"%",)
+        other="standalone" if scope=="consolidated" else "consolidated"
+        where+=" AND (lower(p.section) NOT LIKE ? OR lower(p.section) LIKE ?) AND (lower(c.body) NOT LIKE ? OR lower(c.body) LIKE ?)"
+        params+=(f"%{other}%",f"%{scope}%",f"%{other}%",f"%{scope}%")
     if year:
-        where+=" AND (p.body LIKE ? OR p.body LIKE ?)"
-        params+=("%"+str(year)+"%","%FY"+str(year)[-2:]+"%")
+        where+=" AND (c.body LIKE ? OR c.body LIKE ? OR (p.body LIKE ? AND c.body NOT LIKE '% FY20%'))"
+        params+=("%"+str(year)+"%","%FY"+str(year)[-2:]+"%","%"+str(year)+"%")
     join=" FROM chunks c JOIN reports r ON r.id=c.report JOIN pages p ON p.report=c.report AND p.page=c.page "
     with db() as q:
         candidates=rows(q,"SELECT c.id,c.report,c.page,c.body excerpt,r.name,r.company,p.section,e.vector"+join+
@@ -94,7 +104,7 @@ def retrieve(question,report=None,scope=None,year=None,hybrid=True):
     add([k["id"] for k in keyword])
     vectors=[(c["id"],np.frombuffer(c["vector"],np.float32)) for c in candidates if c["vector"]]
     if hybrid and vectors and PATH.exists():
-        vector=encoder().encode(question,normalize_embeddings=True)
+        vector=encoder().encode(query_text,normalize_embeddings=True)
         cos=np.stack([v for _,v in vectors])@vector
         add([vectors[i][0] for i in np.argsort(-cos)[:10] if cos[i]>=0.32])
     if summary and not scores:

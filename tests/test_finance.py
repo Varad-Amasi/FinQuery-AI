@@ -43,3 +43,10 @@ def test_inputs():
     with pytest.raises(ValueError):calculate("net profit margin",dict(profit=10,revenue=20),periods=[2024,2025])
     with pytest.raises(ValueError):from_question("revenue growth","USD 25 to INR 30")
     with pytest.raises(ValueError):calculate("emi",dict(principal=100,rate=10,months=0))
+
+def test_scale_and_scope():
+    assert from_question("emi","EMI on 10 lakh for 10 years at 9%")["result"]=="12,667.58 INR"
+    assert calculate("net profit margin",{"profit":50,"revenue":1},units={"profit":"lakh","revenue":"crore"})["result"]=="50.00%"
+    with pytest.raises(ValueError):calculate("net profit margin",{"profit":10,"revenue":20},scopes=["standalone","consolidated"])
+    with pytest.raises(ValueError):dec("2,3,56")
+    with pytest.raises(ValueError):calculate("roe",{"profit":5,"average_equity":10},units={"profit":"USD"})

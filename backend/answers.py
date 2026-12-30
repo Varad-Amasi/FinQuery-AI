@@ -183,13 +183,18 @@ def answer(question,ctx=None,rid=None,stop=None,use_model=True):
         return response(UNAVAILABLE,ctx)
     if re.search(r"\b(q[1-4]|quarter\w*|monthly revenue|usd|dollars?|eur|gbp|latest|today|current year|forecast\w*|half.year|h[12])\b|[$€£]",t):
         return response(UNAVAILABLE+" Reviewed company data uses annual INR statements.",ctx)
+    for start,end in re.findall(r"\b(?:fy\s*)?(20\d\d)\s*[-–/]\s*(\d{2,4})\b",t):
+        if (int(start)+1)%100!=int(end)%100:
+            return response("Use consecutive fiscal dates, for example FY2024–25.",ctx)
     if "standalone" in t and "consolidated" in t:
         return response("Choose one accounting scope at a time, standalone or consolidated.",ctx)
+    if len(years_of(t))>1 and all(re.search(p,t) for p in NAMES.values()):
+        return response("Please choose one matching reporting year for the company comparison.",ctx)
     op=operation(t)
     item=glossary(t)
     definition=re.search(r"^((please )?(what (is|are|does)|define|explain|meaning|how does|tell me about))\b|simple terms|meaning of",t)
     numeric=bool(re.search(r"\d",t))
-    if not explicit and item and not numeric and (definition or (not report and not ctx and not re.search("calculat|compar|show|what was",t))):
+    if not explicit and item and not numeric and ((definition and not re.search(r"\b(their|it|its|our|this|that|reported|standalone)\b",t)) or (not report and not ctx and not re.search("calculat|compar|show|what was",t))):
         body=f"**{item['term']}**\n\n{item['definition']}\n\n**Illustration** · {item['example']}"
         return response(body,ctx,kind="definition",reference=dict(name=item["source"],url=REFS[item["source"]]))
     if op and not explicit and numeric and not re.search(r"\bfy|financial year",t) and (len(re.findall(r"\d[\d,.]*",t))>=len(RULES[op][0]) or not years_of(t)):
@@ -205,7 +210,7 @@ def answer(question,ctx=None,rid=None,stop=None,use_model=True):
     if re.search(r"\bwhat about\b|\bhow about\b|\bcompare (it |them )?(with|to)\b",t) and not explicit and not (years_of(t) or metric_of(t) or operation(t) or re.search("scope|standalone|consolidated",t)):
         return response(UNAVAILABLE+" Please name a supported company, period or metric.",ctx)
     resolved=resolve(t,ctx,report)
-    if "profit margin" in t and ("change" in t or "fall" in t or "rise" in t):
+    if "margin" in t and re.search("change|fall|rise|fell|declin|drop",t):
         resolved["operation"]="margin change"
     if re.search(r"\bgrew faster\b|which company (grew|performed)",t) and not ctx.get("companies") and not explicit:
         return response("Which companies and metric should I compare?",ctx)
@@ -228,7 +233,22 @@ def answer(question,ctx=None,rid=None,stop=None,use_model=True):
             return response("Which growth metric do you mean, revenue or net profit?",resolved)
         result=lookup(resolved,report)
         if why and result["kind"]=="verified":
+            if resolved["operation"] in ("revenue growth","profit growth","margin change"):
+                delta=D(result["calculations"][-1]["value"])
+                if (delta>=0 and re.search("fall|fell|declin|drop",t)) or (delta<=0 and re.search("rise|rose|increas",t)):
+                    result["body"]+="\n\nThe figures do not support that direction of change."
+                    return result
             result["body"]+="\n\nThe verified rows alone do not establish a cause."
+            if use_model and len(resolved["companies"])==1:
+                target=rid or resolved["companies"][0].lower()
+                hits=retrieve(question,target,resolved["scope"],resolved["years"][-1])
+                evidence=[h for h in hits if re.search("due to|driven by|attributable to|because",h["excerpt"],re.I)]
+                explanation=grounded(question,evidence,stop) if evidence else None
+                if explanation:
+                    text,used=explanation
+                    result["body"]+="\n\n**Report commentary** · "+text
+                    result["sources"].extend(used)
+                    result["model"]=MODEL
         return result
     if not report and not resolved["companies"]:
         return response("Select a financial document or specify a company and metric. I can also explain finance terms.",ctx)

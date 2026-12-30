@@ -59,6 +59,8 @@ class Calculation(Strict):
     scale:str="rupees"
     periods:list[int]|None=None
     currency:str="INR"
+    units:dict[str,str]|None=None
+    scopes:list[str]|None=None
 
 class Review(Strict):
     company:str=Field(min_length=1,max_length=70,pattern=r"^[\w .&()-]+$")

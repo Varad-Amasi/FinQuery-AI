@@ -10,10 +10,10 @@
     "financial_correct": "30/30",
     "financial_numeric": "30/30",
     "financial_citation": "30/30",
-    "financial_retrieval": "26/30",
-    "warmup_s": 5.147,
-    "median_ms": 0.726,
-    "p95_ms": 1.164
+    "financial_retrieval": "29/30",
+    "warmup_s": 5.706,
+    "median_ms": 0.9,
+    "p95_ms": 3.261
   },
   "cases": [
     {
@@ -25,7 +25,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 5.037,
+      "latency_ms": 4.559,
       "pages": [
         "infosys:31"
       ]
@@ -39,7 +39,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.834,
+      "latency_ms": 0.975,
       "pages": [
         "infosys:31"
       ]
@@ -53,7 +53,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.746,
+      "latency_ms": 0.903,
       "pages": [
         "tcs:182"
       ]
@@ -66,8 +66,8 @@
       "correct": true,
       "citation": true,
       "numeric": true,
-      "retrieval": false,
-      "latency_ms": 0.703,
+      "retrieval": true,
+      "latency_ms": 0.714,
       "pages": [
         "tcs:254"
       ]
@@ -81,7 +81,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.774,
+      "latency_ms": 1.122,
       "pages": [
         "infosys:31"
       ]
@@ -95,7 +95,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.805,
+      "latency_ms": 0.826,
       "pages": [
         "tcs:182"
       ]
@@ -109,7 +109,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.92,
+      "latency_ms": 0.789,
       "pages": [
         "infosys:31"
       ]
@@ -123,7 +123,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.95,
+      "latency_ms": 0.964,
       "pages": [
         "tcs:254"
       ]
@@ -137,7 +137,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.651,
+      "latency_ms": 0.683,
       "pages": [
         "infosys:275"
       ]
@@ -151,7 +151,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.869,
+      "latency_ms": 0.733,
       "pages": [
         "tcs:253"
       ]
@@ -165,7 +165,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.963,
+      "latency_ms": 1.104,
       "pages": [
         "infosys:276"
       ]
@@ -179,7 +179,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 1.164,
+      "latency_ms": 1.608,
       "pages": [
         "tcs:181"
       ]
@@ -193,7 +193,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.724,
+      "latency_ms": 4.112,
       "pages": [
         "tcs:182"
       ]
@@ -207,7 +207,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.674,
+      "latency_ms": 4.572,
       "pages": [
         "infosys:31"
       ]
@@ -221,7 +221,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.72,
+      "latency_ms": 1.234,
       "pages": [
         "infosys:31"
       ]
@@ -235,7 +235,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 1.245,
+      "latency_ms": 1.544,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -250,7 +250,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.809,
+      "latency_ms": 1.311,
       "pages": [
         "tcs:182",
         "tcs:182"
@@ -265,7 +265,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 1.058,
+      "latency_ms": 2.211,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -280,7 +280,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.878,
+      "latency_ms": 2.101,
       "pages": [
         "tcs:254",
         "tcs:254"
@@ -295,7 +295,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 1.02,
+      "latency_ms": 3.261,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -310,7 +310,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.809,
+      "latency_ms": 1.382,
       "pages": [
         "tcs:182",
         "tcs:182"
@@ -325,7 +325,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.798,
+      "latency_ms": 1.328,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -340,7 +340,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.877,
+      "latency_ms": 1.158,
       "pages": [
         "tcs:254",
         "tcs:254"
@@ -355,7 +355,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.982,
+      "latency_ms": 0.893,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -369,8 +369,8 @@
       "correct": true,
       "citation": true,
       "numeric": true,
-      "retrieval": false,
-      "latency_ms": 0.86,
+      "retrieval": true,
+      "latency_ms": 1.173,
       "pages": [
         "tcs:182",
         "tcs:182"
@@ -385,7 +385,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.795,
+      "latency_ms": 0.842,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -400,7 +400,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.765,
+      "latency_ms": 1.038,
       "pages": [
         "tcs:254",
         "tcs:254"
@@ -415,7 +415,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": false,
-      "latency_ms": 1.186,
+      "latency_ms": 0.97,
       "pages": [
         "infosys:275",
         "infosys:276"
@@ -430,7 +430,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": true,
-      "latency_ms": 0.939,
+      "latency_ms": 0.789,
       "pages": [
         "tcs:181",
         "tcs:181"
@@ -444,8 +444,8 @@
       "correct": true,
       "citation": true,
       "numeric": true,
-      "retrieval": false,
-      "latency_ms": 0.772,
+      "retrieval": true,
+      "latency_ms": 0.818,
       "pages": [
         "infosys:195",
         "infosys:196"
@@ -460,7 +460,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.326,
+      "latency_ms": 0.442,
       "pages": []
     },
     {
@@ -472,7 +472,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.319,
+      "latency_ms": 0.294,
       "pages": []
     },
     {
@@ -484,7 +484,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.249,
+      "latency_ms": 0.315,
       "pages": []
     },
     {
@@ -496,7 +496,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.225,
+      "latency_ms": 0.289,
       "pages": []
     },
     {
@@ -508,7 +508,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.3,
+      "latency_ms": 0.27,
       "pages": []
     },
     {
@@ -520,7 +520,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.204,
+      "latency_ms": 0.228,
       "pages": []
     },
     {
@@ -532,7 +532,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.202,
+      "latency_ms": 0.238,
       "pages": []
     },
     {
@@ -544,7 +544,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.189,
+      "latency_ms": 0.266,
       "pages": []
     },
     {
@@ -556,7 +556,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.191,
+      "latency_ms": 0.224,
       "pages": []
     },
     {
@@ -568,7 +568,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.193,
+      "latency_ms": 0.231,
       "pages": []
     },
     {
@@ -580,7 +580,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 1.05,
+      "latency_ms": 1.107,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -595,7 +595,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.996,
+      "latency_ms": 1.239,
       "pages": [
         "infosys:31",
         "infosys:31"
@@ -610,7 +610,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.788,
+      "latency_ms": 1.047,
       "pages": [
         "tcs:254"
       ]
@@ -624,7 +624,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.711,
+      "latency_ms": 0.959,
       "pages": [
         "tcs:181"
       ]
@@ -638,7 +638,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.651,
+      "latency_ms": 0.913,
       "pages": [
         "tcs:182"
       ]
@@ -652,7 +652,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.675,
+      "latency_ms": 0.897,
       "pages": [
         "infosys:275"
       ]
@@ -666,7 +666,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.736,
+      "latency_ms": 1.003,
       "pages": [
         "tcs:254",
         "tcs:254"
@@ -681,7 +681,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.702,
+      "latency_ms": 0.967,
       "pages": [
         "tcs:182",
         "tcs:182"
@@ -696,7 +696,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.727,
+      "latency_ms": 1.001,
       "pages": [
         "infosys:31",
         "tcs:182"
@@ -711,7 +711,7 @@
       "citation": true,
       "numeric": true,
       "retrieval": null,
-      "latency_ms": 0.681,
+      "latency_ms": 0.945,
       "pages": [
         "infosys:31"
       ]
@@ -725,7 +725,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.363,
+      "latency_ms": 0.513,
       "pages": []
     },
     {
@@ -737,7 +737,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.012,
       "pages": []
     },
     {
@@ -749,7 +749,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.01,
+      "latency_ms": 0.013,
       "pages": []
     },
     {
@@ -761,7 +761,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.219,
+      "latency_ms": 0.299,
       "pages": []
     },
     {
@@ -773,7 +773,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.011,
+      "latency_ms": 0.017,
       "pages": []
     },
     {
@@ -785,7 +785,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.002,
+      "latency_ms": 0.003,
       "pages": []
     },
     {
@@ -797,7 +797,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.356,
+      "latency_ms": 0.466,
       "pages": []
     },
     {
@@ -821,7 +821,7 @@
       "citation": null,
       "numeric": null,
       "retrieval": null,
-      "latency_ms": 0.223,
+      "latency_ms": 0.312,
       "pages": []
     },
     {
