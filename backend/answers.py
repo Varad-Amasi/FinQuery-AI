@@ -75,7 +75,9 @@ def resolve(t, ctx, report=None):
     years = years_of(t) or ctx.get("years", [2025])
     op = operation(t)
     metric = metric_of(t)
-    if re.search("performance|financial overview", t):
+    if "absolute change" in t or "absolute increase" in t or "absolute difference" in t:
+        op = "absolute change"
+    elif re.search("performance|financial overview", t):
         op = "performance"
     elif re.search(r"\bgro(?:w|wn|wth|ws)\b|grew|increase|decline|yoy|faster", t) and op != "cagr":
         base = metric or ctx.get("metric")
@@ -129,7 +131,17 @@ def lookup(ctx, report=None):
         )
     if len(years) > 2 or any(y < 1900 or y > 2100 for y in years):
         return response("Please choose one or two reporting years.", ctx)
-    if op in ("revenue growth", "profit growth", "margin change", "roe", "roa"):
+    if op in ("absolute change", "cagr") and not metric:
+        return response("Which reported metric should I use for the change?", ctx)
+    if op in (
+        "revenue growth",
+        "profit growth",
+        "margin change",
+        "roe",
+        "roa",
+        "absolute change",
+        "cagr",
+    ):
         if len(years) == 2 and years[1] - years[0] != 1:
             return response("Please choose consecutive financial years.", ctx)
         years = [max(years)]
@@ -169,6 +181,13 @@ def lookup(ctx, report=None):
         )
 
     def compute(key, y):
+        if key in ("absolute change", "cagr"):
+            previous, current = get(metric, y - 1), get(metric, y)
+            if key == "cagr":
+                v = calc(key, dict(initial=previous, final=current, years=1), y)
+                return v, indian(v, 2) + "%"
+            v = calc(key, dict(previous=previous, current=current), y)
+            return v, "₹" + indian(v) + " crore"
         if key in ("profit growth", "revenue growth"):
             k = key.split()[0]
             prev, now = get(k, y - 1), get(k, y)
@@ -221,9 +240,11 @@ def lookup(ctx, report=None):
     label = LABEL.get(key, key).capitalize()
     if key in ("roe", "roa"):
         label = key.upper()
+    if key in ("absolute change", "cagr"):
+        label = LABEL.get(metric, metric).capitalize() + " " + ("CAGR" if key == "cagr" else key)
     unit = (
         "%"
-        if key in ("revenue growth", "profit growth", "net profit margin", "roe", "roa")
+        if key in ("revenue growth", "profit growth", "net profit margin", "roe", "roa", "cagr")
         else ("×" if key == "current ratio" else "pp" if key == "margin change" else "₹ crore")
     )
     try:
@@ -238,9 +259,12 @@ def lookup(ctx, report=None):
                                 "profit",
                                 "assets",
                                 "net profit margin",
-                                "revenue growth",
                             )
                         ]
+                        try:
+                            values.append(compute("revenue growth", y))
+                        except ValueError:
+                            values.append((None, "Unverified"))
                         lines.append(
                             f"| {company} FY{y} | " + " | ".join(x[1] for x in values) + " |"
                         )

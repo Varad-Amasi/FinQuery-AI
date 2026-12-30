@@ -14,6 +14,9 @@ def rule(name, fields, formula, unit, fn):
 
 
 def dec(value):
+    # A prior calculation may carry 80 significant digits. Preserve them until display.
+    if isinstance(value, D) and value.is_finite():
+        return value
     s = str(value).strip().replace("₹", "").strip()
     if "," in s and not re.fullmatch(
         r"(?:-|\()?(?:\d{1,2}(?:,\d\d)*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\)?", s
@@ -29,6 +32,8 @@ def dec(value):
 
 def indian(x, places=None):
     x = D(x)
+    if places is None and x.as_tuple().exponent < -10:
+        places = 10
     if places is not None:
         x = x.quantize(D(1).scaleb(-places), rounding=ROUND_HALF_UP)
     n, _, f = format(abs(x), "f").partition(".")
@@ -202,7 +207,7 @@ def calculate(name, inputs, scale="rupees", periods=None, currency="INR", scopes
                 name=name,
                 formula=formula,
                 inputs={k: indian(v) for k, v in values.items()},
-                scale=scale,
+                scale="percent" if name == "margin change" else scale,
                 substitution=subs,
                 steps=steps + [subs + " = " + display],
                 result=display,

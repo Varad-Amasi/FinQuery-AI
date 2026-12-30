@@ -203,3 +203,18 @@ def test_every_verified_row_maps_to_correct_label():
                     "profit": "profit for the year",
                 }.get(fact["metric"], label)
             assert fact["excerpt"].lower().startswith(label)
+
+
+def test_derived_movements():
+    movement = answer("How did the Infosys net profit margin change FY25?")
+    assert "-0.67 pp" in movement["body"] and len(movement["sources"]) == 4
+    assert movement["calculations"][-1]["scale"] == "percent"
+    assert "9,320 crore" in answer("Infosys FY25 absolute change in revenue")["body"]
+    assert "6.06%" in answer("Infosys revenue CAGR from FY24 to FY25")["body"]
+
+
+def test_partial_overview():
+    overview = answer("Analyse TCS financial performance FY24")
+    assert "2,40,893" in overview["body"]
+    assert "Unverified" in overview["body"]
+    assert all(s["year"] == 2024 for s in overview["sources"])

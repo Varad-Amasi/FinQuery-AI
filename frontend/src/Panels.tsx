@@ -77,7 +77,11 @@ export function Steps({ d }: { d: Detail }) {
           .map(([k, v]) => k.replaceAll('_', ' ') + ' = ' + v)
           .join(' · ')}
       </p>
-      <p>Amount scale · INR {d.scale}</p>
+      <p>
+        {d.name === 'margin change'
+          ? 'Inputs in percent · change in percentage points'
+          : 'Amount scale · INR ' + d.scale}
+      </p>
       {d.steps.map((s, i) => (
         <p key={i}>{s}</p>
       ))}
@@ -132,7 +136,10 @@ export function Calculator({ initial = 'net profit margin' }: { initial?: string
       {rule && (
         <div key={name} onChange={() => show(undefined)}>
           <p className="sub">{rule.formula}</p>
-          <label>
+          {name === 'margin change' && (
+            <p className="sub">Enter the earlier and later margins as percentages.</p>
+          )}
+          <label hidden={name === 'margin change'}>
             Amount scale
             <select name="scale">
               <option>rupees</option>

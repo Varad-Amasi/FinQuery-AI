@@ -119,7 +119,9 @@ def retrieve(question, report=None, scope=None, year=None, hybrid=True):
     summary = bool(re.search(r"summar|overview|highlights", question, re.I))
     if summary:
         tokens = ["strategy", "performance", "business", "highlights", "growth", "priorities"]
-        query_text = "Business operations and financial performance highlights, strategy and priorities"
+        query_text = (
+            "Business operations and financial performance highlights, strategy and priorities"
+        )
     query = " OR ".join('"' + t + '"' for t in tokens)
     where = " WHERE r.status='ready' AND (? IS NULL OR r.id=?)"
     params = (report, report)
