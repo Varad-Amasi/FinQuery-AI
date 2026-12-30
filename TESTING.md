@@ -64,3 +64,18 @@ Verified on AMD Ryzen 9 8945HS + NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM):
 - `qwen2.5:3b` loaded **100% GPU** (`llamacpp`, `CONTEXT 4096`, `2.2 GB` VRAM reported by `ollama ps`; GPU memory rose from 1,088 MiB to 3,245 MiB).
 - `tests.live_model` (cold start including upload, MiniLM embedding, and live generation): **passed in 4.71 s**.
 - Warm live RAG generation: **0.94–1.01 s** (TCS summary RAG, Infosys risk RAG, EBITDA tutor prompt).
+
+## 200-Question QA Audit
+
+Full audit report: [QUESTION_ANSWERING_AUDIT.md](QUESTION_ANSWERING_AUDIT.md) · Dataset: [qa_benchmark_200.json](evaluation/qa_benchmark_200.json) · Runner: [run_qa_audit.py](evaluation/run_qa_audit.py).
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m evaluation.run_qa_audit --out evaluation/qa_audit_live.json
+```
+
+| Metric | Before (Offline) | After (Live `qwen2.5:3b`) | Held-out 99 (Live) |
+|---|---:|---:|---:|
+| Passed | 144/200 (72.0%) | **200/200 (100.0%)** | **99/99 (100.0%)** |
+| Intent / Completeness / Numeric / Citation | 93.5% / 76.5% / 90.91% / 95.29% | **100% / 100% / 100% / 100%** | **100% / 100% / 100% / 100%** |
+| Fabricated financial figures | 0 | **0** | **0** |
+| Avg / Median / P95 (ms) | 47.45 / 0.56 / 2.24 | 72.35 / 0.72 / 5.64 | 85.35 / 0.48 / 523.68 |
