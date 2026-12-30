@@ -37,6 +37,7 @@ test('lookup, follow-up, calculation, citation, saved chat and reload',async({pa
  await expect(page.locator('article')).toHaveCount(3)
 })
 test('comparison, chart, search and rename',async({page})=>{
+ await page.setViewportSize({width:1440,height:1100})
  await page.goto('/')
  await ask(page,'Compare Infosys and TCS revenue growth.')
  await expect(page.locator('table')).toContainText('5.99%')
