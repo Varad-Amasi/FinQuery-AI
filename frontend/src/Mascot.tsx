@@ -135,10 +135,35 @@ export function FinBadge({ size = 28 }: { size?: number }) {
       className="brand-mark"
       aria-hidden="true"
     >
-      <rect x="2" y="2" width="36" height="36" rx="11" fill="#D5FF3B" stroke="#14121A" strokeWidth="3" />
-      <circle cx="15" cy="17.5" r="3" fill="#14121A" />
-      <circle cx="25" cy="17.5" r="3" fill="#14121A" />
-      <path d="M13 24.5C16.5 29 23.5 29 27 24.5" stroke="#14121A" strokeWidth="3" strokeLinecap="round" />
+      <rect x="2" y="2" width="36" height="36" rx="11" fill="#D5FF3B" stroke="#14121A" strokeWidth="2.6" />
+      <path
+        d="M14.5 29V12.5H27.5"
+        stroke="#14121A"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M14.5 21H23.5" stroke="#14121A" strokeWidth="3.8" strokeLinecap="round" />
+      <circle cx="27" cy="27.5" r="3" fill="#6C3BF5" />
     </svg>
+  );
+}
+
+export function FinLoadingMark() {
+  return (
+    <span className="fq-brand-loader" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 40 40" fill="none">
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="#D5FF3B" stroke="#14121A" strokeWidth="2.8" />
+        <path
+          d="M14.5 29V12.5H27.5"
+          stroke="#14121A"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M14.5 21H23.5" stroke="#14121A" strokeWidth="3.8" strokeLinecap="round" />
+        <circle cx="27" cy="27.5" r="3" fill="#6C3BF5" />
+      </svg>
+    </span>
   );
 }

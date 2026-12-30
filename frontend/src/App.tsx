@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, lazy, Suspense, type DragEvent } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense, type DragEvent, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import {
   ArrowDown,
   ArrowUp,
@@ -32,7 +33,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -55,48 +56,51 @@ import {
   QuickActions,
   introLine,
 } from './Cards';
-import { FinBadge, FinMascot } from './Mascot';
+import { FinBadge, FinLoadingMark } from './Mascot';
+import { MobileWelcomePhotos, WelcomeCollage } from './WelcomeCollage';
 import { Calculator, Documents, Icon, Modal, Settings } from './Panels';
 
 const Chart = lazy(() => import('./Chart'));
 const Pdf = lazy(() => import('./Pdf'));
+
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 const BENTO_STARTERS = [
   {
     id: 'breakdown',
     tag: 'Reports',
     label: 'Break down the numbers.',
-    sub: 'Infosys FY25 revenue, profit & growth',
+    sub: 'Infosys FY25',
     query: "Analyse Infosys's financial performance.",
     icon: ChartNoAxesCombined,
-    tone: 'bento-lime',
+    tone: 'starter-lime',
   },
   {
     id: 'compare',
     tag: 'Head-to-head',
-    label: 'Put two companies head-to-head.',
-    sub: 'Infosys vs TCS',
+    label: 'Infosys vs TCS',
+    sub: 'Revenue & growth',
     query: 'Compare Infosys and TCS revenue growth.',
     icon: Columns2,
-    tone: 'bento-violet',
+    tone: 'starter-violet',
   },
   {
     id: 'concept',
     tag: 'Explainer',
     label: 'Make finance make sense.',
-    sub: 'EBITDA & profit waterfalls',
+    sub: 'EBITDA & profit flow',
     query: 'Explain EBITDA in simple terms.',
     icon: BookOpen,
-    tone: 'bento-sky',
+    tone: 'starter-sky',
   },
   {
     id: 'calc',
     tag: 'Math & EMI',
-    label: 'Crunch the numbers for me.',
-    sub: 'EMI sliders, SIP, CAGR, margins & ratios',
+    label: 'Crunch the numbers.',
+    sub: 'Margins, ratios & EMI',
     query: 'Calculate the net profit margin.',
     icon: Percent,
-    tone: 'bento-coral',
+    tone: 'starter-coral',
   },
 ] as const;
 
@@ -165,6 +169,40 @@ export default function App() {
   const selected = docs.find((d) => d.id === report);
   const active = threads.find((t) => t.id === id);
   const empty = !messages.length;
+  const prefersReduced = useReducedMotion();
+
+  const toggleTheme = (e: MouseEvent<HTMLButtonElement>) => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    document.documentElement.style.setProperty('--vt-x', `${x}px`);
+    document.documentElement.style.setProperty('--vt-y', `${y}px`);
+    document.documentElement.style.setProperty('--vt-r', `${endRadius}px`);
+
+    const applyTheme = () => {
+      document.documentElement.dataset.theme = nextTheme;
+      preferences({ ...prefs, theme: nextTheme });
+    };
+
+    if (!prefersReduced && typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(() => {
+        flushSync(applyTheme);
+      });
+    } else {
+      applyTheme();
+    }
+    api<Prefs>('settings', 'PUT', { ...prefs, theme: nextTheme })
+      .then(preferences)
+      .catch((err) => warn(formatFriendlyError(String(err))));
+  };
 
   const reload = async () => {
     setDocs(await api('reports'));
@@ -505,8 +543,13 @@ export default function App() {
     if (!m.body) {
       return (
         <div className="fq-loading" role="status">
-          <span className="fq-loading-dot" />
+          <FinLoadingMark />
           <span>{busy || 'Thinking through the numbers…'}</span>
+          <span className="fq-pulse-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
         </div>
       );
     }
@@ -686,11 +729,11 @@ export default function App() {
 
         {open && <button aria-label="Dismiss menu" className="scrim" onClick={() => toggle(false)} />}
 
-        {/* Bold dark-ink neo-brutalist command sidebar */}
+        {/* Seamless integrated sidebar sharing the workspace canvas */}
         <aside inert={!open}>
           <div className="side">
             <div className="brand">
-              <FinBadge size={30} />
+              <FinBadge size={28} />
               <div className="wordmark-sticker">
                 finquery<span className="dot">.</span>
               </div>
@@ -703,22 +746,16 @@ export default function App() {
                 <SquarePen />
                 New chat
               </button>
-              <div className="nav-grid">
-                <button
-                  className="nav-tile"
-                  onClick={() => {
-                    find('');
-                    panel('Search chats');
-                  }}
-                >
-                  <Search />
-                  <span>Search chats</span>
-                </button>
-                <button className="nav-tile" onClick={() => panel('Saved conversations')}>
-                  <Bookmark />
-                  <span>Saved conversations</span>
-                </button>
-              </div>
+              <button
+                className="row side-link"
+                onClick={() => {
+                  find('');
+                  panel('Search chats');
+                }}
+              >
+                <Search />
+                Search chats
+              </button>
               <button className="row side-link" onClick={() => panel('Financial documents')}>
                 <Files />
                 Financial documents
@@ -732,6 +769,10 @@ export default function App() {
               >
                 <Calc />
                 Financial tools
+              </button>
+              <button className="row side-link" onClick={() => panel('Saved conversations')}>
+                <Bookmark />
+                Saved conversations
               </button>
             </nav>
 
@@ -820,21 +861,22 @@ export default function App() {
                   <Bookmark fill={active.saved ? 'currentColor' : 'none'} />
                 </Icon>
               )}
-              <Icon
-                label="Toggle theme"
-                onClick={() =>
-                  change({
-                    ...prefs,
-                    theme: document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark',
-                  })
-                }
+              <button
+                type="button"
+                className="icon theme-btn"
+                aria-label="Toggle theme"
+                onClick={toggleTheme}
               >
                 {dark ? <Sun /> : <Moon />}
-              </Icon>
+              </button>
             </div>
           </header>
 
           <div className={'conversation ' + (empty ? 'welcome' : '')}>
+            <AnimatePresence>
+              {empty && <WelcomeCollage key="welcome-collage" />}
+            </AnimatePresence>
+
             {!empty && (
               <div
                 ref={scroller}
@@ -851,16 +893,16 @@ export default function App() {
                       <motion.div
                         key={i}
                         className="bubble"
-                        initial={{ opacity: 0, y: 10, rotate: 0.5 }}
-                        animate={{ opacity: 1, y: 0, rotate: 0 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                       >
                         {m.body}
                       </motion.div>
                     ) : (
                       <article key={i}>
                         <div className="byline">
-                          <FinBadge size={26} />
+                          <FinBadge size={24} />
                           <span className="wordmark-sm">
                             finquery<span className="dot">.</span>
                           </span>
@@ -942,34 +984,59 @@ export default function App() {
               </div>
             )}
 
-            <div className="measure relative">
-              {empty && (
-                <section className="hero-split" aria-label="Welcome to FinQuery AI">
-                  <motion.div
-                    className="hero-copy"
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+            <div className={'measure relative ' + (empty ? 'welcome-core' : 'active-dock')}>
+              <AnimatePresence>
+                {empty && (
+                  <motion.section
+                    key="welcome-hero"
+                    className="hero-editorial"
+                    aria-label="Welcome to FinQuery AI"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{
+                      opacity: 0,
+                      y: -18,
+                      transition: { duration: 0.24, ease: EASE_EDITORIAL },
+                    }}
+                    transition={{ duration: 0.3 }}
                   >
+                    <MobileWelcomePhotos />
                     <span className="hero-kicker">
-                      <span className="kicker-dot" /> finquery. · verified finance AI
+                      <span className="kicker-dot" /> money made clear
                     </span>
                     <h1>
-                      Money <span className="hl-lime">talks.</span>
-                      <br />
-                      Let’s make
-                      <br />
-                      sense of <span className="hl-coral">it.</span>
+                      <span className="mask-line">
+                        <motion.span
+                          className="mask-inner"
+                          initial={prefersReduced ? false : { y: '110%' }}
+                          animate={{ y: '0%' }}
+                          transition={{ duration: 0.56, delay: 0.04, ease: EASE_EDITORIAL }}
+                        >
+                          Money <span className="hl-lime">talks.</span>
+                        </motion.span>
+                      </span>
+                      <span className="mask-line">
+                        <motion.span
+                          className="mask-inner"
+                          initial={prefersReduced ? false : { y: '110%' }}
+                          animate={{ y: '0%' }}
+                          transition={{ duration: 0.58, delay: 0.14, ease: EASE_EDITORIAL }}
+                        >
+                          Let’s make sense of <span className="hl-coral">it.</span>
+                        </motion.span>
+                      </span>
                     </h1>
-                    <p className="hero-sub">
-                      Annual reports, real ratios, zero guesswork. Ask in plain English and check every single source.
-                    </p>
-                  </motion.div>
-                  <div className="hero-art">
-                    <FinMascot size={208} mood={busy ? 'thinking' : 'happy'} />
-                  </div>
-                </section>
-              )}
+                    <motion.p
+                      className="hero-sub"
+                      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.44, delay: 0.24, ease: EASE_EDITORIAL }}
+                    >
+                      Ask about company reports, check real ratios, or drop in a PDF — every number cites its page.
+                    </motion.p>
+                  </motion.section>
+                )}
+              </AnimatePresence>
 
               {!empty && down && (
                 <Icon
@@ -996,7 +1063,15 @@ export default function App() {
                 </p>
               )}
 
-              <div className="composer">
+              <motion.div
+                layout="position"
+                transition={
+                  prefersReduced
+                    ? { duration: 0 }
+                    : { layout: { type: 'spring', stiffness: 320, damping: 32 } }
+                }
+                className="composer"
+              >
                 {progress >= 0 && (
                   <motion.div
                     initial={{ opacity: 0, y: 4 }}
@@ -1090,42 +1165,60 @@ export default function App() {
                     </Icon>
                   )}
                 </div>
-              </div>
+              </motion.div>
 
-              {empty ? (
-                <div className="bento-starters" aria-label="Suggested questions">
-                  {BENTO_STARTERS.map((s, idx) => {
-                    const I = s.icon;
-                    return (
-                      <motion.button
-                        key={s.id}
-                        type="button"
-                        disabled={progress >= 0}
-                        className={'bento-card ' + s.tone}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.28, delay: 0.06 * idx, ease: [0.16, 1, 0.3, 1] }}
-                        onClick={() => pick(s.query)}
-                      >
-                        <div className="bento-top">
-                          <span className="bento-tag">{s.tag}</span>
-                          <span className="bento-icon">
+              <AnimatePresence>
+                {empty && (
+                  <motion.div
+                    key="welcome-starters"
+                    className="starter-strip"
+                    aria-label="Suggested questions"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{
+                      opacity: 0,
+                      y: 10,
+                      transition: { duration: 0.22, ease: EASE_EDITORIAL },
+                    }}
+                  >
+                    {BENTO_STARTERS.map((s, idx) => {
+                      const I = s.icon;
+                      return (
+                        <motion.button
+                          key={s.id}
+                          type="button"
+                          disabled={progress >= 0}
+                          className={'starter-chip ' + s.tone}
+                          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          whileHover={prefersReduced ? undefined : { y: -2 }}
+                          whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                          transition={{
+                            duration: 0.36,
+                            delay: 0.28 + 0.055 * idx,
+                            ease: EASE_EDITORIAL,
+                          }}
+                          onClick={() => pick(s.query)}
+                        >
+                          <span className="starter-icon">
                             <I />
                           </span>
-                        </div>
-                        <strong>{s.label}</strong>
-                        <small>{s.sub}</small>
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              ) : (
-                !!ctx.companies?.length && (
-                  <p className="context">
-                    {ctx.companies.join(' + ')} · {ctx.scope} ·{' '}
-                    {ctx.years?.map((y) => 'FY' + y).join(' / ')}
-                  </p>
-                )
+                          <span className="starter-text">
+                            <strong>{s.label}</strong>
+                            <small>{s.sub}</small>
+                          </span>
+                        </motion.button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {!empty && !!ctx.companies?.length && (
+                <p className="context">
+                  {ctx.companies.join(' + ')} · {ctx.scope} ·{' '}
+                  {ctx.years?.map((y) => 'FY' + y).join(' / ')}
+                </p>
               )}
             </div>
           </div>
